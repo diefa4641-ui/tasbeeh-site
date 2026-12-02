@@ -6,7 +6,7 @@
   <title>المسبحة الإلكترونية | تصميم أحمد ضيف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-primary: #07221b;
@@ -22,4 +22,459 @@
     }
 
     * {
-      box-sizing: border
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top, rgba(229, 190, 82, 0.14), transparent 45%),
+        linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--pattern-color) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .dhikr-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dhikr-select-wrap label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: rgba(5, 24, 19, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      outline: none;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    .dhikr-display {
+      text-align: center;
+      padding: 12px 8px 6px;
+    }
+
+    .dhikr-phrase {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.45;
+      min-height: 62px;
+    }
+
+    .dhikr-virtue {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .counter-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 14px;
+    }
+
+    .progress-ring {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--deg, 0deg), rgba(255, 255, 255, 0.1) 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: background 0.15s ease-out;
+    }
+
+    .progress-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #072019;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(229, 190, 82, 0.25);
+    }
+
+    .count-num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .target-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tap-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f0cb63, #d4a62a);
+      color: #08231b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(229, 190, 82, 0.25);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.96);
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 8px;
+      cursor: pointer;
+    }
+
+    .btn-mini.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item {
+      background: rgba(5, 24, 19, 0.55);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .target-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .target-row span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+      padding-top: 8px;
+    }
+
+    .footer span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>المسبحة الإلكترونية</h1>
+      <p>ألا بذكر الله تطمئن القلوب</p>
+    </header>
+
+    <section class="card">
+      <div class="dhikr-select-wrap">
+        <label for="dhikrSelect">اختر الذكر</label>
+        <select id="dhikrSelect">
+          <option value="subhanallah">سبحان الله</option>
+          <option value="alhamdulillah">الحمد لله</option>
+          <option value="allahuakbar">الله أكبر</option>
+          <option value="istighfar">أستغفر الله العظيم</option>
+          <option value="tahlil">لا إله إلا الله وحده لا شريك له</option>
+          <option value="hawqala">لا حول ولا قوة إلا بالله</option>
+          <option value="salawat">اللهم صلِّ وسلم على نبينا محمد</option>
+        </select>
+      </div>
+
+      <div class="dhikr-display">
+        <div id="dhikrPhrase" class="dhikr-phrase">سبحان الله</div>
+        <div id="dhikrVirtue" class="dhikr-virtue">الهدف الافتراضي: 33 تسبيحة</div>
+      </div>
+
+      <div class="counter-box">
+        <div id="progressRing" class="progress-ring" style="--deg: 0deg;">
+          <div class="progress-inner">
+            <div id="countNum" class="count-num">0</div>
+            <div id="targetLabel" class="target-label">من 33</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="tapBtn" class="tap-btn" type="button">سبّح الآن</button>
+
+      <div class="secondary-actions">
+        <button id="resetBtn" class="btn-mini" type="button">تصفير</button>
+        <button id="vibrateBtn" class="btn-mini active" type="button">الاهتزاز: مفعل</button>
+        <button id="soundBtn" class="btn-mini active" type="button">الصوت: مفعل</button>
+      </div>
+
+      <div class="target-row">
+        <span>الهدف:</span>
+        <input id="targetInput" type="number" min="1" max="10000" value="33" />
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-label">إجمالي اليوم</div>
+          <div id="todayTotal" class="stat-val">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">الدورات المكتملة</div>
+          <div id="cyclesCount" class="stat-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    تصميم وتطوير <span>أحمد ضيف</span>
+  </footer>
+
+  <script>
+    const ADHKAR = {
+      subhanallah: { phrase: 'سبحان الله', target: 33 },
+      alhamdulillah: { phrase: 'الحمد لله', target: 33 },
+      allahuakbar: { phrase: 'الله أكبر', target: 33 },
+      istighfar: { phrase: 'أستغفر الله العظيم', target: 100 },
+      tahlil: { phrase: 'لا إله إلا الله وحده لا شريك له', target: 100 },
+      hawqala: { phrase: 'لا حول ولا قوة إلا بالله', target: 33 },
+      salawat: { phrase: 'اللهم صلِّ وسلم على نبينا محمد', target: 100 }
+    };
+
+    const todayKey = 'tasbeeh_today_' + new Date().toISOString().slice(0, 10);
+    let state = {
+      current: 'subhanallah',
+      count: 0,
+      target: 33,
+      todayTotal: Number(localStorage.getItem(todayKey) || 0),
+      cycles: Number(localStorage.getItem('tasbeeh_cycles') || 0),
+      vibrate: true,
+      sound: true
+    };
+
+    const dhikrSelect = document.getElementById('dhikrSelect');
+    const dhikrPhrase = document.getElementById('dhikrPhrase');
+    const dhikrVirtue = document.getElementById('dhikrVirtue');
+    const countNum = document.getElementById('countNum');
+    const targetLabel = document.getElementById('targetLabel');
+    const progressRing = document.getElementById('progressRing');
+    const tapBtn = document.getElementById('tapBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const vibrateBtn = document.getElementById('vibrateBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const targetInput = document.getElementById('targetInput');
+    const todayTotalEl = document.getElementById('todayTotal');
+    const cyclesCountEl = document.getElementById('cyclesCount');
+
+    let audioCtx = null;
+    function playClick(complete = false) {
+      if (!state.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = complete ? 740 : 440;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (complete ? 0.22 : 0.07));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (complete ? 0.23 : 0.08));
+      } catch (e) {}
+    }
+
+    function render() {
+      const item = ADHKAR[state.current];
+      dhikrPhrase.textContent = item.phrase;
+      dhikrVirtue.textContent = `الهدف الحالي: ${state.target} تسبيحة`;
+      countNum.textContent = state.count;
+      targetLabel.textContent = `من ${state.target}`;
+      targetInput.value = state.target;
+      todayTotalEl.textContent = state.todayTotal;
+      cyclesCountEl.textContent = state.cycles;
+
+      const ratio = Math.min(state.count / Math.max(state.target, 1), 1);
+      progressRing.style.setProperty('--deg', `${ratio * 360}deg`);
+
+      vibrateBtn.textContent = `الاهتزاز: ${state.vibrate ? 'مفعل' : 'مغلق'}`;
+      vibrateBtn.classList.toggle('active', state.vibrate);
+
+      soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
+      soundBtn.classList.toggle('active', state.sound);
+
+      localStorage.setItem(todayKey, String(state.todayTotal));
+      localStorage.setItem('tasbeeh_cycles', String(state.cycles));
+    }
+
+    tapBtn.addEventListener('click', () => {
+      state.count += 1;
+      state.todayTotal += 1;
+
+      if (state.count >= state.target) {
+        state.cycles += 1;
+        playClick(true);
+        if (state.vibrate && navigator.vibrate) navigator.vibrate([40, 50, 40]);
+        state.count = 0;
+      } else {
+        playClick(false);
+        if (state.vibrate && navigator.vibrate) navigator.vibrate(18);
+      }
+      render();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.count = 0;
+      render();
+    });
+
+    dhikrSelect.addEventListener('change', (e) => {
+      state.current = e.target.value;
+      state.target = ADHKAR[state.current].target;
+      state.count = 0;
+      render();
+    });
+
+    targetInput.addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (val > 0) {
+        state.target = val;
+        if (state.count > state.target) state.count = 0;
+        render();
+      }
+    });
+
+    vibrateBtn.addEventListener('click', () => {
+      state.vibrate = !state.vibrate;
+      render();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      state.sound = !state.sound;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
