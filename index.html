@@ -4,16 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المسبحة الإلكترونية | تصميم أحمد ضيف</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;font-family:'Cairo',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:linear-gradient(165deg,#241b10,#3b2b16 55%,#161009);transition:background .5s}
-.app{width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
-.header{text-align:center}
-.header h1{font-family:'Amiri',serif;font-size:2.3rem;color:#f7d574}
-.header p{font-size:.92rem;color:#faf6eb}
-label{font-size:.86rem;color:#faf6eb;display:block;margin-bottom:6px}
-select{width:100%;background:0 0;border:0;border-bottom:1.5px solid rgba(247,213,116,.85);color:#fff;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0}
+body{min-height:100vh;font-family:'Cairo',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:#1c1610;position:relative;overflow-x:hidden}
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transition:background-image .5s ease}
+.bg-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.38) 50%,rgba(0,0,0,.56) 100%)}
+.app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
+h1{font-family:'Amiri',serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
+p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 select option{background:#1a1510;color:#fff}
-.dhikr-box{text-align:center;padding:8px 0}
-.phrase{font-family:'Amiri',serif;font-size:2.55rem;font-weight:700
+.phrase{font-family:'Amiri',serif;font-size:2.55rem;font-weight:700;color:#f7d574;min-height:68px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,1)}
+.info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:10px;text-shadow:0 4px 22px rgba(0,0,0,1)}
+.inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.tap{width:100%;padding:18px;border:0;border-radius:18px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:800;cursor:pointer;margin-top:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.tap:active{transform:scale(.97)}
+.kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mini{background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',sans-serif;font-size:.84rem;font-weight:700;padding:10px 6px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.mini.on{border-color:#f7d574;background:rgba(247,213,116,.24);color:#f7d574}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
+.st-l{font-size:.82rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.st-v{font-size:1.35rem;font-weight:800;color:#f7d574;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.foot{width:100%;max-width:460px;position:relative;z-index:1;text-align:center;padding-top:16px;margin-top:10px;border-top:1px solid rgba(247,213,116,.35)}
+.credit{font-family:'Aref Ruqaa',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
+.dua{font-family:'Amiri',serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
+</style>
+</head>
+<body>
+<div id="bgLayer" class="bg-layer"></div>
+<div class="bg-overlay"></div>
+<main class="app">
+  <div>
+    <h1>المسبحة الإلكترونية</h1>
+    <p class="sub">ألا بذكر الله تطمئن القلوب</p>
+  </div>
+  <div>
+    <select id="sel" onchange="chg(this.value)">
+      <option>سبحان الله</option>
+      <option>الحمد لله</option>
+      <option>الله أكبر</option>
+      <option>أستغفر الله العظيم</option>
+      <option>لا إله إلا الله وحده لا شريك له</option>
+      <option>لا حول ولا قوة إلا بالله</option>
+      <option>اللهم صلِّ وسلم على نبينا محمد</option>
+    </select>
+  </div>
+  <div id="ph" class="phrase">سبحان الله</div>
+  <div id="bgI" class="info">الكعبة المشرفة · تبديل كل 50 (0/50)</div>
+  <div>
+    <div id="n" class="num">0</div>
+    <div class="inf">∞</div>
+  </div>
+  <button class="tap" type="button" onclick="add()">سبّح الآن</button>
+  <div class="kbd">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
+  <div class="row3">
+    <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
+    <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
+    <button id="sb" class="mini on" type="button" onclick="ts()">الصوت: مفعل</button>
+  </div>
+  <div class="stats">
+    <div><div class="st-l">إجمالي اليوم</div><div id="td" class="st-v">0</div></div>
+    <div><div class="st-l">إجمالي كل الأذكار</div><div id="gr" class="st-v">0</div></div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="credit">تصميم وتطوير : أحمد ضيف</div>
+  <p class="dua">اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.</p>
+</footer>
+<script>
+var d="سبحان الله",c={"سبحان الله":0,"الحمد لله":0,"الله أكبر":0,"أستغفر الله العظيم":0,"لا إله إلا الله وحده لا شريك له":0,"لا حول ولا قوة إلا بالله":0,"اللهم صلِّ وسلم على نبينا محمد":0},td=0,s50=0,bi=0,v=1,s=1;
+var bgs=[
+  ["الكعبة المشرفة","https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1200&q=80"],
+  ["المسجد الحرام","https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=80"],
+  ["قبة المسجد","https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1200&q=80"],
+  ["عمارة إسلامية وقبة","https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=80"]
+];
+try{
+  var o=JSON.parse(localStorage.getItem("mh_v5")||"null");
+  if(o){
+    if(o.c)for(var k in o.c)if(k in c)c[k]=+o.c[k]||0;
+    if(o.d&&(o.d in c))d=o.d;
+    td=+o.td||0;s50=(+o.s50||0)%50;bi=(+o.bi||0)%bgs.length;
+    if("v"in o)v=+o.v;if("s"in o)s=+o.s;
+  }
+}catch(e){}
+function sv(){try{localStorage.setItem("mh_v5",JSON.stringify({d:d,c:c,td:td,s50:s50,bi:bi,v:v,s:s}))}catch(e){}}
+function tot(){var x=0;for(var k in c)x+=c[k]||0;return x}
+function up(){
+  var el=document.getElementById("bgLayer");
+  if(el)el.style.backgroundImage='url("'+bgs[bi][1]+'")';
+  document.getElementById("sel").value=d;
+  document.getElementById("ph").textContent=d;
+  document.getElementById("n").textContent=c[d]||0;
+  document.getElementById("td").textContent=td;
+  document.getElementById("gr").textContent=tot();
+  document.getElementById("bgI").textContent=bgs[bi][0]+" · تبديل كل 50 ("+s50+"/50)";
+  var vb=document.getElementById("vb");vb.textContent="الاهتزاز: "+(v?"مفعل":"مغلق");vb.className="mini"+(v?" on":"");
+  var sb=document.getElementById("sb");sb.textContent="الصوت: "+(s?"مفعل":"مغلق");sb.className="mini"+(s?" on":"");
+  sv();
+}
+function snd(){
+  if(!s)return;
+  try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var x=new A(),o=x.createOscillator(),g=x.createGain();o.frequency.value=460;g.gain.value=.06;o.connect(g);g.connect(x.destination);o.start();setTimeout(function(){try{o.stop();x.close()}catch(e){}},70)}catch(e){}
+}
+function add(){
+  c[d]=(c[d]||0)+1;td++;s50++;
+  if(s50>=50){s50=0;bi=(bi+1)%bgs.length}
+  snd();
+  if(v&&navigator.vibrate)try{navigator.vibrate(18)}catch(e){}
+  up();
+}
+function rst(){c[d]=0;up()}
+function chg(val){if(val in c){d=val;up()}}
+function tv(){v=v?0:1;up()}
+function ts(){s=s?0:1;up()}
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"||e.keyCode===32){
+    var t=document.activeElement?document.activeElement.tagName:"";
+    if(t==="SELECT"||t==="INPUT"||t==="TEXTAREA")return;
+    e.preventDefault();if(!e.repeat)add();
+  }
+});
+up();
+</script>
+</body>
+</html>
