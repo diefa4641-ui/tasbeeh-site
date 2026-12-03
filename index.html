@@ -12,8 +12,8 @@
       --accent: #e5be52;
       --accent-soft: rgba(229, 190, 82, 0.22);
       --text-main: #ffffff;
-      --text-muted: #f0ece1;
-      --text-shadow-strong: 0 2px 14px rgba(0, 0, 0, 0.85);
+      --text-muted: #f5f1e6;
+      --shadow-text: 0 3px 16px rgba(0, 0, 0, 0.95);
     }
 
     * {
@@ -37,7 +37,6 @@
       background-color: #071c15;
     }
 
-    /* صورة الخلفية */
     .bg-photo {
       position: fixed;
       inset: 0;
@@ -46,18 +45,17 @@
       background-repeat: no-repeat;
       z-index: 0;
       transform: scale(1.02);
-      transition: background-image 0.5s ease;
+      transition: background-image 0.45s ease;
     }
 
-    /* طبقة تظليل خفيفة جداً للحفاظ على وضوح النص مع إظهار جمال الصورة */
     .bg-overlay {
       position: fixed;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.34) 0%,
-        rgba(0, 0, 0, 0.48) 55%,
-        rgba(0, 0, 0, 0.62) 100%
+        rgba(0, 0, 0, 0.25) 0%,
+        rgba(0, 0, 0, 0.38) 50%,
+        rgba(0, 0, 0, 0.55) 100%
       );
       z-index: 0;
       pointer-events: none;
@@ -80,17 +78,17 @@
 
     .header h1 {
       font-family: 'Amiri', serif;
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       color: var(--accent);
       line-height: 1.3;
-      text-shadow: var(--text-shadow-strong);
+      text-shadow: var(--shadow-text);
     }
 
     .header p {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-top: 2px;
-      text-shadow: var(--text-shadow-strong);
+      text-shadow: var(--shadow-text);
     }
 
     .bg-switcher {
@@ -102,17 +100,116 @@
     }
 
     .bg-chip {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(229, 190, 82, 0.45);
+      background: transparent;
+      border: 1px solid rgba(229, 190, 82, 0.55);
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
       font-size: 0.78rem;
       padding: 5px 12px;
       border-radius: 20px;
       cursor: pointer;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+      text-shadow: var(--shadow-text);
       transition: all 0.2s ease;
     }
 
     .bg-chip.active {
-      background: var
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .dhikr-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .dhikr-select-wrap label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-shadow: var(--shadow-text);
+    }
+
+    select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid rgba(229, 190, 82, 0.7);
+      border-radius: 0;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 6px;
+      outline: none;
+      text-shadow: var(--shadow-text);
+    }
+
+    select option {
+      background: #141414;
+      color: #ffffff;
+    }
+
+    .dhikr-display {
+      text-align: center;
+      padding: 12px 4px 4px;
+    }
+
+    .dhikr-phrase {
+      font-family: 'Amiri', serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.45;
+      min-height: 72px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
+    }
+
+    .dhikr-mode {
+      display: inline-block;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-top: 4px;
+      font-weight: 600;
+      text-shadow: var(--shadow-text);
+    }
+
+    .counter-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 14px;
+    }
+
+    .count-num {
+      font-size: 3.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.05;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.98);
+    }
+
+    .infinity-sub {
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-top: 2px;
+      font-weight: 700;
+      text-shadow: var(--shadow-text);
+    }
+
+    .tap-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f0cb63, #d4a62a);
+      color: #08231b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: transform
