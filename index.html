@@ -9,9 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #f3ce68;
+      --accent: #f7d574;
       --text-main: #ffffff;
-      --text-muted: #f5f1e6;
+      --text-muted: #faf6eb;
       --shadow-text: 0 3px 16px rgba(0, 0, 0, 0.96);
     }
 
@@ -33,7 +33,7 @@
       padding: 22px 16px 26px;
       position: relative;
       overflow-x: hidden;
-      background-color: #101010;
+      background-color: #1c1915;
     }
 
     .bg-photo {
@@ -43,7 +43,8 @@
       background-position: center;
       background-repeat: no-repeat;
       z-index: 0;
-      transition: background 0.6s ease, background-image 0.6s ease;
+      transform: scale(1.01);
+      transition: background-image 0.6s ease, background 0.6s ease;
     }
 
     .bg-overlay {
@@ -51,3 +52,32 @@
       inset: 0;
       background: linear-gradient(
         180deg,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.46) 100%
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.3rem;
+      color: var(--accent);
+      line-height: 1.3;
+      
