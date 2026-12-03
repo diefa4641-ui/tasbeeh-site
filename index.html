@@ -6,14 +6,14 @@
   <title>المسبحة الإلكترونية | تصميم أحمد ضيف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #e5be52;
-      --accent-soft: rgba(229, 190, 82, 0.24);
+      --accent: #f3ce68;
+      --accent-soft: rgba(243, 206, 104, 0.22);
       --text-main: #ffffff;
-      --text-muted: #f5f1e6;
-      --shadow-text: 0 3px 16px rgba(0, 0, 0, 0.95);
+      --text-muted: #f7f3e8;
+      --shadow-text: 0 3px 16px rgba(0, 0, 0, 0.96);
     }
 
     * {
@@ -31,10 +31,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 16px 24px;
+      padding: 22px 16px 26px;
       position: relative;
       overflow-x: hidden;
-      background: linear-gradient(160deg, #07221b, #0e3b2e);
+      background-color: #071914;
     }
 
     .bg-photo {
@@ -44,7 +44,8 @@
       background-position: center;
       background-repeat: no-repeat;
       z-index: 0;
-      transition: background-image 0.45s ease;
+      transform: scale(1.02);
+      transition: background-image 0.6s ease;
     }
 
     .bg-overlay {
@@ -54,7 +55,7 @@
         180deg,
         rgba(0, 0, 0, 0.28) 0%,
         rgba(0, 0, 0, 0.42) 50%,
-        rgba(0, 0, 0, 0.58) 100%
+        rgba(0, 0, 0, 0.65) 100%
       );
       z-index: 0;
       pointer-events: none;
@@ -67,7 +68,7 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .header {
@@ -77,105 +78,35 @@
 
     .header h1 {
       font-family: 'Amiri', serif;
-      font-size: 2.15rem;
+      font-size: 2.3rem;
       color: var(--accent);
       line-height: 1.3;
       text-shadow: var(--shadow-text);
     }
 
     .header p {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       margin-top: 2px;
       text-shadow: var(--shadow-text);
-    }
-
-    .bg-switcher {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .bg-chip {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(229, 190, 82, 0.55);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.76rem;
-      padding: 4px 11px;
-      border-radius: 20px;
-      cursor: pointer;
-      text-shadow: var(--shadow-text);
-      transition: all 0.2s ease;
-    }
-
-    .bg-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .auto-bg-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-    }
-
-    .auto-bg-btn {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.76rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-shadow: var(--shadow-text);
-      transition: all 0.2s ease;
-    }
-
-    .auto-bg-btn.active {
-      border-color: var(--accent);
-      background: rgba(229, 190, 82, 0.24);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .bg-toast {
-      min-height: 22px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 700;
-      text-shadow: var(--shadow-text);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .bg-toast.show {
-      opacity: 1;
     }
 
     .content-area {
       background: transparent;
       border: none;
       box-shadow: none;
-      padding: 2px 4px;
+      padding: 4px;
     }
 
     .dhikr-select-wrap {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .dhikr-select-wrap label {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       text-shadow: var(--shadow-text);
     }
@@ -184,11 +115,11 @@
       width: 100%;
       background: transparent;
       border: none;
-      border-bottom: 1.5px solid rgba(229, 190, 82, 0.7);
+      border-bottom: 1.5px solid rgba(243, 206, 104, 0.75);
       border-radius: 0;
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       padding: 10px 6px;
       outline: none;
@@ -206,22 +137,22 @@
 
     .dhikr-display {
       text-align: center;
-      padding: 10px 4px 4px;
+      padding: 12px 4px 4px;
     }
 
     .dhikr-phrase {
       font-family: 'Amiri', serif;
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       font-weight: 700;
       color: var(--accent);
       line-height: 1.45;
-      min-height: 70px;
+      min-height: 74px;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
     }
 
     .dhikr-mode {
       display: inline-block;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-main);
       margin-top: 4px;
       font-weight: 600;
@@ -232,11 +163,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 16px 0 12px;
+      margin: 18px 0 14px;
     }
 
     .count-num {
-      font-size: 3.7rem;
+      font-size: 3.9rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.05;
@@ -244,7 +175,7 @@
     }
 
     .infinity-sub {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: var(--accent);
       margin-top: 2px;
       font-weight: 700;
@@ -257,13 +188,13 @@
       padding: 16px;
       border: none;
       border-radius: 18px;
-      background: linear-gradient(135deg, #f0cb63, #d4a62a);
+      background: linear-gradient(135deg, #f5d372, #d4a62a);
       color: #08231b;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       transition: transform 0.08s ease, filter 0.15s ease;
     }
 
@@ -288,7 +219,7 @@
     }
 
     .btn-mini {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 14px;
       color: var(--text-main);
@@ -302,7 +233,7 @@
 
     .btn-mini.active {
       border-color: var(--accent);
-      background: rgba(229, 190, 82, 0.22);
+      background: rgba(243, 206, 104, 0.22);
       color: var(--accent);
     }
 
@@ -335,18 +266,33 @@
     }
 
     .footer {
+      width: 100%;
+      max-width: 460px;
       text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
       position: relative;
       z-index: 1;
-      padding-top: 8px;
-      text-shadow: var(--shadow-text);
+      padding-top: 18px;
+      margin-top: 10px;
+      border-top: 1px solid rgba(243, 206, 104, 0.3);
     }
 
-    .footer span {
-      color: var(--accent);
+    .designer-credit {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: 1.75rem;
       font-weight: 700;
+      color: var(--accent);
+      line-height: 1.5;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.98);
+    }
+
+    .designer-dua {
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      color: var(--text-main);
+      margin-top: 6px;
+      line-height: 1.75;
+      padding: 0 8px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
     }
   </style>
 </head>
@@ -358,22 +304,6 @@
     <header class="header">
       <h1>المسبحة الإلكترونية</h1>
       <p>ألا بذكر الله تطمئن القلوب</p>
-
-      <div class="bg-switcher" id="bgSwitcher">
-        <button type="button" class="bg-chip" data-bg="kaaba">الكعبة المشرفة</button>
-        <button type="button" class="bg-chip" data-bg="haram">المسجد الحرام</button>
-        <button type="button" class="bg-chip" data-bg="nabawi">المسجد النبوي</button>
-        <button type="button" class="bg-chip" data-bg="mataf">المطاف ليلاً</button>
-        <button type="button" class="bg-chip" data-bg="dome">قبة النبوي</button>
-        <button type="button" class="bg-chip" data-bg="courtyard">ساحة الحرم</button>
-      </div>
-
-      <div class="auto-bg-bar">
-        <button type="button" id="autoBgBtn" class="auto-bg-btn active">
-          تغيير تلقائي كل 50 تسبيحة: مفعل (0/50)
-        </button>
-      </div>
-      <div id="bgToast" class="bg-toast"></div>
     </header>
 
     <section class="content-area">
@@ -423,7 +353,10 @@
   </main>
 
   <footer class="footer">
-    تصميم وتطوير <span>أحمد ضيف</span>
+    <div class="designer-credit">تصميم وتطوير : أحمد ضيف</div>
+    <p class="designer-dua">
+      اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.
+    </p>
   </footer>
 
   <script>
@@ -438,36 +371,15 @@
     };
 
     const BACKGROUNDS = [
-      {
-        key: 'kaaba',
-        label: 'الكعبة المشرفة',
-        url: 'https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1200&q=75'
-      },
-      {
-        key: 'haram',
-        label: 'المسجد الحرام',
-        url: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=75'
-      },
-      {
-        key: 'nabawi',
-        label: 'المسجد النبوي',
-        url: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1200&q=75'
-      },
-      {
-        key: 'mataf',
-        label: 'المطاف ليلاً',
-        url: 'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=75'
-      },
-      {
-        key: 'dome',
-        label: 'قبة النبوي',
-        url: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=75'
-      },
-      {
-        key: 'courtyard',
-        label: 'ساحة الحرم',
-        url: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=75'
-      }
+      'IMG-20261203-WA0003.jpg',
+      'IMG-20261203-WA0005.jpg',
+      'IMG-20261203-WA0007.jpg',
+      'IMG-20261203-WA0006.jpg',
+      'IMG-20261203-WA0008.jpg',
+      'IMG-20261203-WA0009.jpg',
+      'IMG-20261203-WA0011.jpg',
+      'IMG-20261203-WA0010.jpg',
+      'IMG-20261203-WA0004.jpg'
     ];
 
     const AUTO_BG_STEP = 50;
@@ -482,26 +394,18 @@
       return Object.keys(ADHKAR).reduce((sum, key) => sum + getDhikrCount(key), 0);
     }
 
-    function findBgIndex(key) {
-      const idx = BACKGROUNDS.findIndex(b => b.key === key);
-      return idx >= 0 ? idx : 0;
-    }
-
     let state = {
       current: localStorage.getItem('tasbeeh_current_dhikr') || 'subhanallah',
       todayTotal: Number(localStorage.getItem(todayKey) || 0),
       autoBgCounter: Number(localStorage.getItem('tasbeeh_auto_bg_counter') || 0) % AUTO_BG_STEP,
       vibrate: localStorage.getItem('tasbeeh_vibrate') !== 'false',
       sound: localStorage.getItem('tasbeeh_sound') !== 'false',
-      autoBg: localStorage.getItem('tasbeeh_auto_bg') !== 'false',
-      bgIndex: findBgIndex(localStorage.getItem('tasbeeh_bg_photo'))
+      bgIndex: Number(localStorage.getItem('tasbeeh_custom_bg_index') || 0) % BACKGROUNDS.length
     };
 
     if (!ADHKAR[state.current]) state.current = 'subhanallah';
 
     const bgPhoto = document.getElementById('bgPhoto');
-    const bgToast = document.getElementById('bgToast');
-    const autoBgBtn = document.getElementById('autoBgBtn');
     const dhikrSelect = document.getElementById('dhikrSelect');
     const dhikrPhrase = document.getElementById('dhikrPhrase');
     const countNum = document.getElementById('countNum');
@@ -511,7 +415,6 @@
     const soundBtn = document.getElementById('soundBtn');
     const todayTotalEl = document.getElementById('todayTotal');
     const grandTotalEl = document.getElementById('grandTotal');
-    const bgChips = document.querySelectorAll('.bg-chip');
 
     let audioCtx = null;
     function playClick() {
@@ -531,27 +434,10 @@
       } catch (e) {}
     }
 
-    let toastTimer = null;
-    function showBgToast(message) {
-      bgToast.textContent = message;
-      bgToast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        bgToast.classList.remove('show');
-      }, 2500);
-    }
-
-    function applyBackground(index, notify = false) {
+    function applyBackground(index) {
       state.bgIndex = ((index % BACKGROUNDS.length) + BACKGROUNDS.length) % BACKGROUNDS.length;
-      const item = BACKGROUNDS[state.bgIndex];
-      bgPhoto.style.backgroundImage = `url("${item.url}")`;
-      localStorage.setItem('tasbeeh_bg_photo', item.key);
-      bgChips.forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.bg === item.key);
-      });
-      if (notify) {
-        showBgToast(`تم تغيير الخلفية تلقائياً إلى: ${item.label}`);
-      }
+      bgPhoto.style.backgroundImage = `url("${BACKGROUNDS[state.bgIndex]}")`;
+      localStorage.setItem('tasbeeh_custom_bg_index', String(state.bgIndex));
     }
 
     function saveAll() {
@@ -561,7 +447,7 @@
       localStorage.setItem('tasbeeh_auto_bg_counter', String(state.autoBgCounter));
       localStorage.setItem('tasbeeh_vibrate', String(state.vibrate));
       localStorage.setItem('tasbeeh_sound', String(state.sound));
-      localStorage.setItem('tasbeeh_auto_bg', String(state.autoBg));
+      localStorage.setItem('tasbeeh_custom_bg_index', String(state.bgIndex));
     }
 
     function render() {
@@ -577,11 +463,6 @@
       soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
       soundBtn.classList.toggle('active', state.sound);
 
-      autoBgBtn.textContent = state.autoBg
-        ? `تغيير تلقائي كل ${AUTO_BG_STEP} تسبيحة: مفعل (${state.autoBgCounter}/${AUTO_BG_STEP})`
-        : `تغيير تلقائي كل ${AUTO_BG_STEP} تسبيحة: مغلق`;
-      autoBgBtn.classList.toggle('active', state.autoBg);
-
       saveAll();
     }
 
@@ -589,12 +470,10 @@
       savedCounts[state.current] = getDhikrCount(state.current) + 1;
       state.todayTotal += 1;
 
-      if (state.autoBg) {
-        state.autoBgCounter += 1;
-        if (state.autoBgCounter >= AUTO_BG_STEP) {
-          state.autoBgCounter = 0;
-          applyBackground(state.bgIndex + 1, true);
-        }
+      state.autoBgCounter += 1;
+      if (state.autoBgCounter >= AUTO_BG_STEP) {
+        state.autoBgCounter = 0;
+        applyBackground(state.bgIndex + 1);
       }
 
       playClick();
@@ -621,19 +500,6 @@
       }
     });
 
-    bgChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        const idx = findBgIndex(chip.dataset.bg);
-        applyBackground(idx, false);
-        saveAll();
-      });
-    });
-
-    autoBgBtn.addEventListener('click', () => {
-      state.autoBg = !state.autoBg;
-      render();
-    });
-
     resetBtn.addEventListener('click', () => {
       savedCounts[state.current] = 0;
       render();
@@ -654,7 +520,7 @@
       render();
     });
 
-    applyBackground(state.bgIndex, false);
+    applyBackground(state.bgIndex);
     render();
   </script>
 </body>
