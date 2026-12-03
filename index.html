@@ -33,31 +33,22 @@
       padding: 22px 16px 26px;
       position: relative;
       overflow-x: hidden;
-      background: linear-gradient(165deg, #1f1a14 0%, #34291b 55%, #14110d 100%);
+      background: linear-gradient(165deg, #241b10 0%, #3b2b16 55%, #161009 100%);
+      transition: background 0.5s ease;
     }
 
-    .bg-photo {
+    .bg-scene {
       position: fixed;
       inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       z-index: 0;
-      transition: background-image 0.5s ease;
       pointer-events: none;
+      overflow: hidden;
     }
 
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.25) 0%,
-        rgba(0, 0, 0, 0.36) 50%,
-        rgba(0, 0, 0, 0.54) 100%
-      );
-      z-index: 0;
-      pointer-events: none;
+    .bg-scene svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .app {
@@ -158,11 +149,19 @@
       text-shadow: var(--shadow-text);
     }
 
+    .bg-status {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 4px;
+      font-weight: 700;
+      text-shadow: var(--shadow-text);
+    }
+
     .counter-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 18px 0 14px;
+      margin: 16px 0 14px;
     }
 
     .count-num {
@@ -171,12 +170,6 @@
       color: var(--text-main);
       line-height: 1.05;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 1);
-      transition: transform 0.1s ease;
-    }
-
-    .count-num.bump {
-      transform: scale(1.08);
-      color: var(--accent);
     }
 
     .infinity-sub {
@@ -189,7 +182,7 @@
 
     .tap-btn {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 17px;
       border: none;
       border-radius: 18px;
@@ -305,8 +298,7 @@
   </style>
 </head>
 <body>
-  <div id="bgPhoto" class="bg-photo"></div>
-  <div class="bg-overlay"></div>
+  <div class="bg-scene" id="bgScene"></div>
 
   <main class="app">
     <header class="header">
@@ -331,6 +323,7 @@
       <div class="dhikr-display">
         <div id="dhikrPhrase" class="dhikr-phrase">سبحان الله</div>
         <div class="dhikr-mode">العدّ مفتوح · ما لا نهاية ∞</div>
+        <div id="bgStatus" class="bg-status">الخلفية 1 من 6 · التبديل كل 50 (0/50)</div>
       </div>
 
       <div class="counter-box">
@@ -371,4 +364,294 @@
     const ADHKAR = {
       subhanallah: 'سبحان الله',
       alhamdulillah: 'الحمد لله',
-      allahuakbar: 'الله أكبر
+      allahuakbar: 'الله أكبر',
+      istighfar: 'أستغفر الله العظيم',
+      tahlil: 'لا إله إلا الله وحده لا شريك له',
+      hawqala: 'لا حول ولا قوة إلا بالله',
+      salawat: 'اللهم صلِّ وسلم على نبينا محمد'
+    };
+
+    // 6 خلفيات إسلامية متنوعة (قباب وأقواس وهلال ونجمة وفانوس) تتبدل تلقائياً كل 50 تسبيحة
+    const SCENES = [
+      {
+        name: 'قبة وهلال ذهبي',
+        bg: 'linear-gradient(165deg, #261c10 0%, #423017 55%, #171008 100%)',
+        color: '#f7d574',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="400" cy="230" r="54" fill="#f7d574" fill-opacity="0.18"/>
+            <circle cx="422" cy="218" r="46" fill="#2b2012"/>
+            <path d="M110 1200 L110 520 Q110 310 400 260 Q690 310 690 520 L690 1200" fill="none" stroke="#f7d574" stroke-opacity="0.34" stroke-width="3"/>
+            <path d="M180 1200 L180 550 Q180 370 400 325 Q620 370 620 550 L620 1200" fill="none" stroke="#f7d574" stroke-opacity="0.24" stroke-width="2"/>
+            <g transform="translate(400,620)">
+              <polygon points="0,-130 38,-38 130,0 38,38 0,130 -38,38 -130,0 -38,-38" fill="#f7d574" fill-opacity="0.08" stroke="#f7d574" stroke-opacity="0.35" stroke-width="2"/>
+              <polygon points="0,-130 38,-38 130,0 38,38 0,130 -38,38 -130,0 -38,-38" transform="rotate(45)" fill="none" stroke="#f7d574" stroke-opacity="0.28" stroke-width="1.8"/>
+            </g>
+          </svg>`
+      },
+      {
+        name: 'أقواس المحراب الفيروزي',
+        bg: 'linear-gradient(165deg, #10252e 0%, #1b3d4b 55%, #09151b 100%)',
+        color: '#8de3d5',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <path d="M80 1200 L80 480 Q240 280 400 480 Q560 280 720 480 L720 1200" fill="none" stroke="#8de3d5" stroke-opacity="0.32" stroke-width="3"/>
+            <path d="M220 1200 L220 540 Q400 330 580 540 L580 1200" fill="none" stroke="#f7d574" stroke-opacity="0.3" stroke-width="2.5"/>
+            <circle cx="400" cy="240" r="70" fill="none" stroke="#8de3d5" stroke-opacity="0.25" stroke-width="2"/>
+            <circle cx="400" cy="240" r="35" fill="none" stroke="#f7d574" stroke-opacity="0.25" stroke-width="1.5"/>
+          </svg>`
+      },
+      {
+        name: 'نجمة إسلامية مثمنة',
+        bg: 'linear-gradient(165deg, #2a1419 0%, #472029 55%, #180b0e 100%)',
+        color: '#f5be82',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(400,520)">
+              <circle r="240" fill="none" stroke="#f5be82" stroke-opacity="0.2" stroke-width="2"/>
+              <circle r="190" fill="none" stroke="#f7d574" stroke-opacity="0.25" stroke-width="1.8"/>
+              <polygon points="0,-175 50,-50 175,0 50,50 0,175 -50,50 -175,0 -50,-50" fill="#f5be82" fill-opacity="0.08" stroke="#f5be82" stroke-opacity="0.38" stroke-width="2.4"/>
+              <polygon points="0,-175 50,-50 175,0 50,50 0,175 -50,50 -175,0 -50,-50" transform="rotate(45)" fill="#f7d574" fill-opacity="0.06" stroke="#f7d574" stroke-opacity="0.32" stroke-width="2"/>
+            </g>
+          </svg>`
+      },
+      {
+        name: 'فانوس ومآذن النور',
+        bg: 'linear-gradient(165deg, #17142b 0%, #272247 55%, #0d0b1a 100%)',
+        color: '#f7d574',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <line x1="400" y1="0" x2="400" y2="270" stroke="#f7d574" stroke-opacity="0.35" stroke-width="2.5"/>
+            <polygon points="400,270 355,340 445,340" fill="#f7d574" fill-opacity="0.18" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
+            <rect x="362" y="340" width="76" height="110" rx="18" fill="#f7d574" fill-opacity="0.12" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
+            <polygon points="362,450 438,450 400,505" fill="#f7d574" fill-opacity="0.18" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
+            <path d="M140 1200 L140 760 Q270 640 400 760 Q530 640 660 760 L660 1200" fill="none" stroke="#c8b6ff" stroke-opacity="0.25" stroke-width="2.5"/>
+          </svg>`
+      },
+      {
+        name: 'زخرفة أندلسية ذهبية',
+        bg: 'linear-gradient(165deg, #1f1a12 0%, #362c1c 55%, #120f0a 100%)',
+        color: '#f7d574',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#f7d574" stroke-opacity="0.24" stroke-width="2">
+              <circle cx="200" cy="300" r="110"/>
+              <circle cx="600" cy="300" r="110"/>
+              <circle cx="400" cy="520" r="150"/>
+              <circle cx="200" cy="760" r="110"/>
+              <circle cx="600" cy="760" r="110"/>
+            </g>
+          </svg>`
+      },
+      {
+        name: 'قبة السماء والنجوم',
+        bg: 'linear-gradient(165deg, #0f2129 0%, #193642 55%, #081217 100%)',
+        color: '#a3e4d7',
+        svg: `
+          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 720 Q400 220 740 720" fill="none" stroke="#f7d574" stroke-opacity="0.34" stroke-width="3"/>
+            <path d="M130 720 Q400 310 670 720" fill="none" stroke="#a3e4d7" stroke-opacity="0.28" stroke-width="2"/>
+            <circle cx="220" cy="210" r="5" fill="#f7d574" fill-opacity="0.45"/>
+            <circle cx="580" cy="190" r="6" fill="#f7d574" fill-opacity="0.45"/>
+            <circle cx="400" cy="150" r="7" fill="#f7d574" fill-opacity="0.5"/>
+          </svg>`
+      }
+    ];
+
+    const AUTO_BG_STEP = 50;
+    const todayKey = 'tasbeeh_today_' + new Date().toISOString().slice(0, 10);
+
+    function safeGet(key, fallback = '') {
+      try {
+        const val = localStorage.getItem(key);
+        return val === null ? fallback : val;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, String(val));
+      } catch (e) {}
+    }
+
+    let savedCounts = {};
+    try {
+      savedCounts = JSON.parse(safeGet('tasbeeh_counts_by_dhikr', '{}')) || {};
+    } catch (e) {
+      savedCounts = {};
+    }
+
+    function getDhikrCount(key) {
+      return Number(savedCounts[key] || 0);
+    }
+
+    function calcGrandTotal() {
+      return Object.keys(ADHKAR).reduce((sum, key) => sum + getDhikrCount(key), 0);
+    }
+
+    let state = {
+      current: safeGet('tasbeeh_current_dhikr', 'subhanallah') || 'subhanallah',
+      todayTotal: Number(safeGet(todayKey, '0')) || 0,
+      autoBgCounter: (Number(safeGet('tasbeeh_auto_bg_counter', '0')) || 0) % AUTO_BG_STEP,
+      vibrate: safeGet('tasbeeh_vibrate', 'true') !== 'false',
+      sound: safeGet('tasbeeh_sound', 'true') !== 'false',
+      sceneIndex: (Number(safeGet('tasbeeh_scene_index', '0')) || 0) % SCENES.length
+    };
+
+    if (!ADHKAR[state.current]) state.current = 'subhanallah';
+
+    const bgScene = document.getElementById('bgScene');
+    const bgStatus = document.getElementById('bgStatus');
+    const dhikrSelect = document.getElementById('dhikrSelect');
+    const dhikrPhrase = document.getElementById('dhikrPhrase');
+    const countNum = document.getElementById('countNum');
+    const tapBtn = document.getElementById('tapBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const vibrateBtn = document.getElementById('vibrateBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const todayTotalEl = document.getElementById('todayTotal');
+    const grandTotalEl = document.getElementById('grandTotal');
+
+    let audioCtx = null;
+    function playClick() {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (audioCtx) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 460;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function applyScene(index) {
+      state.sceneIndex = ((index % SCENES.length) + SCENES.length) % SCENES.length;
+      const scene = SCENES[state.sceneIndex];
+      document.body.style.background = scene.bg;
+      if (bgScene) bgScene.innerHTML = scene.svg;
+      safeSet('tasbeeh_scene_index', state.sceneIndex);
+    }
+
+    function saveAll() {
+      safeSet('tasbeeh_current_dhikr', state.current);
+      try {
+        safeSet('tasbeeh_counts_by_dhikr', JSON.stringify(savedCounts));
+      } catch (e) {}
+      safeSet(todayKey, state.todayTotal);
+      safeSet('tasbeeh_auto_bg_counter', state.autoBgCounter);
+      safeSet('tasbeeh_vibrate', state.vibrate);
+      safeSet('tasbeeh_sound', state.sound);
+      safeSet('tasbeeh_scene_index', state.sceneIndex);
+    }
+
+    function render() {
+      const scene = SCENES[state.sceneIndex];
+      if (dhikrSelect) dhikrSelect.value = state.current;
+      if (dhikrPhrase) dhikrPhrase.textContent = ADHKAR[state.current];
+      if (countNum) countNum.textContent = getDhikrCount(state.current);
+      if (todayTotalEl) todayTotalEl.textContent = state.todayTotal;
+      if (grandTotalEl) grandTotalEl.textContent = calcGrandTotal();
+      if (bgStatus) {
+        bgStatus.textContent = `الخلفية ${state.sceneIndex + 1} من ${SCENES.length} (${scene.name}) · التبديل كل ${AUTO_BG_STEP} (${state.autoBgCounter}/${AUTO_BG_STEP})`;
+      }
+
+      if (vibrateBtn) {
+        vibrateBtn.textContent = `الاهتزاز: ${state.vibrate ? 'مفعل' : 'مغلق'}`;
+        vibrateBtn.classList.toggle('active', state.vibrate);
+      }
+
+      if (soundBtn) {
+        soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
+        soundBtn.classList.toggle('active', state.sound);
+      }
+
+      saveAll();
+    }
+
+    function doTasbeeh() {
+      savedCounts[state.current] = getDhikrCount(state.current) + 1;
+      state.todayTotal += 1;
+
+      state.autoBgCounter += 1;
+      if (state.autoBgCounter >= AUTO_BG_STEP) {
+        state.autoBgCounter = 0;
+        applyScene(state.sceneIndex + 1);
+      }
+
+      playClick();
+      if (state.vibrate && navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (e) {}
+      }
+      render();
+    }
+
+    if (tapBtn) {
+      tapBtn.addEventListener('click', doTasbeeh);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        if (e.repeat) return;
+        if (tapBtn) tapBtn.classList.add('pressed');
+        doTasbeeh();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        if (tapBtn) tapBtn.classList.remove('pressed');
+      }
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        savedCounts[state.current] = 0;
+        render();
+      });
+    }
+
+    if (dhikrSelect) {
+      dhikrSelect.addEventListener('change', (e) => {
+        state.current = e.target.value;
+        render();
+      });
+    }
+
+    if (vibrateBtn) {
+      vibrateBtn.addEventListener('click', () => {
+        state.vibrate = !state.vibrate;
+        render();
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        render();
+      });
+    }
+
+    applyScene(state.sceneIndex);
+    render();
+  </script>
+</body>
+</html>
