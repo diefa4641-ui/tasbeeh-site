@@ -33,22 +33,31 @@
       padding: 22px 16px 26px;
       position: relative;
       overflow-x: hidden;
-      background: linear-gradient(165deg, #2a1f12 0%, #423019 50%, #1c140b 100%);
-      transition: background 0.6s ease;
+      background: linear-gradient(165deg, #1f1a14 0%, #34291b 55%, #14110d 100%);
     }
 
-    .islamic-bg-layer {
+    .bg-photo {
       position: fixed;
       inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       z-index: 0;
+      transition: background-image 0.5s ease;
       pointer-events: none;
-      overflow: hidden;
     }
 
-    .islamic-bg-layer svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.25) 0%,
+        rgba(0, 0, 0, 0.36) 50%,
+        rgba(0, 0, 0, 0.54) 100%
+      );
+      z-index: 0;
+      pointer-events: none;
     }
 
     .app {
@@ -162,6 +171,12 @@
       color: var(--text-main);
       line-height: 1.05;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 1);
+      transition: transform 0.1s ease;
+    }
+
+    .count-num.bump {
+      transform: scale(1.08);
+      color: var(--accent);
     }
 
     .infinity-sub {
@@ -175,22 +190,24 @@
     .tap-btn {
       width: 100%;
       margin-top: 10px;
-      padding: 16px;
+      padding: 17px;
       border: none;
       border-radius: 18px;
       background: linear-gradient(135deg, #f7d87c, #d4a62a);
       color: #08231b;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      transition: transform 0.08s ease, filter 0.15s ease;
+      transition: transform 0.07s ease, filter 0.12s ease;
     }
 
     .tap-btn:active, .tap-btn.pressed {
-      transform: scale(0.97);
-      filter: brightness(0.94);
+      transform: scale(0.96);
+      filter: brightness(0.93);
     }
 
     .kbd-hint {
@@ -209,7 +226,7 @@
     }
 
     .btn-mini {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.38);
       border-radius: 14px;
       color: var(--text-main);
@@ -218,6 +235,7 @@
       font-weight: 600;
       padding: 10px 8px;
       cursor: pointer;
+      touch-action: manipulation;
       text-shadow: var(--shadow-text);
     }
 
@@ -287,38 +305,8 @@
   </style>
 </head>
 <body>
-  <div class="islamic-bg-layer" id="islamicBgLayer">
-    <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="arabesquePattern" width="160" height="160" patternUnits="userSpaceOnUse">
-          <path d="M80 8 L102 58 L152 80 L102 102 L80 152 L58 102 L8 80 L58 58 Z"
-                fill="none" id="patStar" stroke="#f7d574" stroke-opacity="0.34" stroke-width="1.6" />
-          <polygon points="80,26 122,42 138,80 122,118 80,134 38,118 22,80 38,42"
-                   fill="none" id="patOct" stroke="#f7d574" stroke-opacity="0.25" stroke-width="1.3" />
-          <circle cx="80" cy="80" r="24" fill="none" id="patCircle" stroke="#f7d574" stroke-opacity="0.28" stroke-width="1.3" />
-          <circle cx="80" cy="80" r="8" fill="#f7d574" fill-opacity="0.2" id="patDot" />
-        </pattern>
-      </defs>
-
-      <rect width="800" height="1200" fill="url(#arabesquePattern)" />
-
-      <!-- قبة وأقواس إسلامية زخرفية في الخلفية -->
-      <path d="M120 1200 L120 460 Q120 260 400 150 Q680 260 680 460 L680 1200"
-            fill="none" id="archOuter" stroke="#f7d574" stroke-opacity="0.26" stroke-width="3" />
-      <path d="M180 1200 L180 490 Q180 315 400 220 Q620 315 620 490 L620 1200"
-            fill="none" id="archInner" stroke="#f7d574" stroke-opacity="0.22" stroke-width="2" />
-
-      <!-- نجمة إسلامية كبيرة في المنتصف -->
-      <g transform="translate(400, 560)">
-        <polygon points="0,-160 46,-46 160,0 46,46 0,160 -46,46 -160,0 -46,-46"
-                 fill="#f7d574" fill-opacity="0.06" stroke="#f7d574" stroke-opacity="0.32" stroke-width="2.2" id="centerStar1" />
-        <polygon points="0,-160 46,-46 160,0 46,46 0,160 -46,46 -160,0 -46,-46"
-                 transform="rotate(45)"
-                 fill="#f7d574" fill-opacity="0.05" stroke="#f7d574" stroke-opacity="0.28" stroke-width="2" id="centerStar2" />
-        <circle r="68" fill="none" stroke="#f7d574" stroke-opacity="0.3" stroke-width="2" id="centerRing" />
-      </g>
-    </svg>
-  </div>
+  <div id="bgPhoto" class="bg-photo"></div>
+  <div class="bg-overlay"></div>
 
   <main class="app">
     <header class="header">
@@ -383,146 +371,4 @@
     const ADHKAR = {
       subhanallah: 'سبحان الله',
       alhamdulillah: 'الحمد لله',
-      allahuakbar: 'الله أكبر',
-      istighfar: 'أستغفر الله العظيم',
-      tahlil: 'لا إله إلا الله وحده لا شريك له',
-      hawqala: 'لا حول ولا قوة إلا بالله',
-      salawat: 'اللهم صلِّ وسلم على نبينا محمد'
-    };
-
-    // خلفيات ونقوش إسلامية متعددة الألوان والزخارف تتبدل تلقائياً كل 50 تسبيحة
-    const THEMES = [
-      {
-        bodyBg: 'linear-gradient(165deg, #2b1f12 0%, #463218 55%, #1c140a 100%)',
-        stroke: '#f7d574',
-        accent: '#f7d574'
-      },
-      {
-        bodyBg: 'linear-gradient(165deg, #12262f 0%, #1d3c4a 55%, #0b171d 100%)',
-        stroke: '#8ce0d0',
-        accent: '#f7d574'
-      },
-      {
-        bodyBg: 'linear-gradient(165deg, #2e151b 0%, #4a212a 55%, #1c0c10 100%)',
-        stroke: '#f2b57c',
-        accent: '#f7d574'
-      },
-      {
-        bodyBg: 'linear-gradient(165deg, #1b172e 0%, #2c254a 55%, #100d1c 100%)',
-        stroke: '#d4b8ff',
-        accent: '#f7d574'
-      }
-    ];
-
-    const AUTO_BG_STEP = 50;
-    const todayKey = 'tasbeeh_today_' + new Date().toISOString().slice(0, 10);
-    const savedCounts = JSON.parse(localStorage.getItem('tasbeeh_counts_by_dhikr') || '{}');
-
-    function getDhikrCount(key) {
-      return Number(savedCounts[key] || 0);
-    }
-
-    function calcGrandTotal() {
-      return Object.keys(ADHKAR).reduce((sum, key) => sum + getDhikrCount(key), 0);
-    }
-
-    let state = {
-      current: localStorage.getItem('tasbeeh_current_dhikr') || 'subhanallah',
-      todayTotal: Number(localStorage.getItem(todayKey) || 0),
-      autoBgCounter: Number(localStorage.getItem('tasbeeh_auto_bg_counter') || 0) % AUTO_BG_STEP,
-      vibrate: localStorage.getItem('tasbeeh_vibrate') !== 'false',
-      sound: localStorage.getItem('tasbeeh_sound') !== 'false',
-      themeIndex: Number(localStorage.getItem('tasbeeh_svg_theme_index') || 0) % THEMES.length
-    };
-
-    if (!ADHKAR[state.current]) state.current = 'subhanallah';
-
-    const dhikrSelect = document.getElementById('dhikrSelect');
-    const dhikrPhrase = document.getElementById('dhikrPhrase');
-    const countNum = document.getElementById('countNum');
-    const tapBtn = document.getElementById('tapBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const vibrateBtn = document.getElementById('vibrateBtn');
-    const soundBtn = document.getElementById('soundBtn');
-    const todayTotalEl = document.getElementById('todayTotal');
-    const grandTotalEl = document.getElementById('grandTotal');
-
-    const svgStrokes = [
-      document.getElementById('patStar'),
-      document.getElementById('patOct'),
-      document.getElementById('patCircle'),
-      document.getElementById('archOuter'),
-      document.getElementById('archInner'),
-      document.getElementById('centerStar1'),
-      document.getElementById('centerStar2'),
-      document.getElementById('centerRing')
-    ];
-    const patDot = document.getElementById('patDot');
-
-    let audioCtx = null;
-    function playClick() {
-      if (!state.sound) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 460;
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-      } catch (e) {}
-    }
-
-    function applyTheme(index) {
-      state.themeIndex = ((index % THEMES.length) + THEMES.length) % THEMES.length;
-      const theme = THEMES[state.themeIndex];
-      document.body.style.background = theme.bodyBg;
-      svgStrokes.forEach(el => {
-        if (el) el.setAttribute('stroke', theme.stroke);
-      });
-      if (patDot) patDot.setAttribute('fill', theme.stroke);
-      localStorage.setItem('tasbeeh_svg_theme_index', String(state.themeIndex));
-    }
-
-    function saveAll() {
-      localStorage.setItem('tasbeeh_current_dhikr', state.current);
-      localStorage.setItem('tasbeeh_counts_by_dhikr', JSON.stringify(savedCounts));
-      localStorage.setItem(todayKey, String(state.todayTotal));
-      localStorage.setItem('tasbeeh_auto_bg_counter', String(state.autoBgCounter));
-      localStorage.setItem('tasbeeh_vibrate', String(state.vibrate));
-      localStorage.setItem('tasbeeh_sound', String(state.sound));
-      localStorage.setItem('tasbeeh_svg_theme_index', String(state.themeIndex));
-    }
-
-    function render() {
-      dhikrSelect.value = state.current;
-      dhikrPhrase.textContent = ADHKAR[state.current];
-      countNum.textContent = getDhikrCount(state.current);
-      todayTotalEl.textContent = state.todayTotal;
-      grandTotalEl.textContent = calcGrandTotal();
-
-      vibrateBtn.textContent = `الاهتزاز: ${state.vibrate ? 'مفعل' : 'مغلق'}`;
-      vibrateBtn.classList.toggle('active', state.vibrate);
-
-      soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
-      soundBtn.classList.toggle('active', state.sound);
-
-      saveAll();
-    }
-
-    function doTasbeeh() {
-      savedCounts[state.current] = getDhikrCount(state.current) + 1;
-      state.todayTotal += 1;
-
-      state.autoBgCounter += 1;
-      if (state.autoBgCounter >= AUTO_BG_STEP) {
-        state.autoBgCounter = 0;
-        applyTheme(state.themeIndex + 1);
-      }
-
-      playClick();
-      if (state.vibrate && navigator.vibrate
+      allahuakbar: 'الله أكبر
