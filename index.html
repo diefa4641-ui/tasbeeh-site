@@ -17,13 +17,15 @@ select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;colo
 select option{background:#1a1510;color:#fff}
 .phrase{font-family:'Amiri',Georgia,serif;font-size:2.55rem;font-weight:700;color:#f7d574;min-height:68px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,1)}
 .info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:10px;text-shadow:0 4px 22px rgba(0,0,0,1)}
+.salawat-msg{min-height:38px;margin-top:6px;padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(247,213,116,.55);font-family:'Amiri',Georgia,serif;font-size:1.35rem;font-weight:700;color:#ffe699;text-shadow:0 3px 14px rgba(0,0,0,1);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.salawat-msg.show{opacity:1;transform:translateY(0)}
+.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:8px;text-shadow:0 4px 22px rgba(0,0,0,1)}
 .inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .tap{width:70%;max-width:250px;align-self:center;padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
 .tap:active{transform:scale(.97)}
 .kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.84rem;font-weight:700;padding:10px 6px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.86rem;font-weight:700;padding:10px 8px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .mini.on{border-color:#f7d574;background:rgba(247,213,116,.24);color:#f7d574}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
 .st-l{font-size:.82rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
@@ -54,16 +56,16 @@ select option{background:#1a1510;color:#fff}
   </div>
   <div id="ph" class="phrase">سبحان الله</div>
   <div id="bgI" class="info">الكعبة المشرفة · تبديل كل 33 (0/33)</div>
+  <div id="salawatMsg" class="salawat-msg">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
   <div>
     <div id="n" class="num">0</div>
     <div class="inf">∞</div>
   </div>
   <button class="tap" type="button" onclick="add()">سبّح الآن</button>
   <div class="kbd">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
-  <div class="row3">
+  <div class="row2">
     <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
     <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
-    <button id="sb" class="mini on" type="button" onclick="ts()">الصوت: مفعل</button>
   </div>
   <div class="stats">
     <div><div class="st-l">إجمالي اليوم</div><div id="td" class="st-v">0</div></div>
@@ -74,7 +76,6 @@ select option{background:#1a1510;color:#fff}
   <div class="credit">تصميم وتطوير : أحمد ضيف</div>
   <p class="dua">اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.</p>
 </footer>
-<audio id="salawatAudio" src="salawat.mp3" preload="none"></audio>
 <script>
 var STEP = 33;
 var d = "سبحان الله";
@@ -87,7 +88,7 @@ var c = {
   "لا حول ولا قوة إلا بالله": 0,
   "اللهم صلِّ وسلم على نبينا محمد": 0
 };
-var td = 0, s33 = 0, bi = 0, v = 1, s = 1, selectedSheikhVoice = null;
+var td = 0, s33 = 0, bi = 0, v = 1, salawatTimer = null;
 
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
@@ -97,7 +98,7 @@ var bgs = [
 ];
 
 try {
-  var o = JSON.parse(localStorage.getItem("mh_haram_33") || "null");
+  var o = JSON.parse(localStorage.getItem("mh_haram_silent_33") || "null");
   if (o) {
     if (o.c) for (var k in o.c) if (k in c) c[k] = +o.c[k] || 0;
     if (o.d && (o.d in c)) d = o.d;
@@ -105,13 +106,12 @@ try {
     s33 = (+o.s33 || 0) % STEP;
     bi = (+o.bi || 0) % bgs.length;
     if ("v" in o) v = +o.v;
-    if ("s" in o) s = +o.s;
   }
 } catch (e) {}
 
 function sv() {
   try {
-    localStorage.setItem("mh_haram_33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v, s: s }));
+    localStorage.setItem("mh_haram_silent_33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v }));
   } catch (e) {}
 }
 
@@ -133,149 +133,29 @@ function up() {
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
-  var sb = document.getElementById("sb");
-  sb.textContent = "الصوت: " + (s ? "مفعل" : "مغلق");
-  sb.className = "mini" + (s ? " on" : "");
   sv();
 }
 
-function snd() {
-  if (!s) return;
-  try {
-    var A = window.AudioContext || window.webkitAudioContext;
-    if (!A) return;
-    var x = new A(), o = x.createOscillator(), g = x.createGain();
-    o.frequency.value = 440;
-    g.gain.value = 0.06;
-    o.connect(g);
-    g.connect(x.destination);
-    o.start();
-    setTimeout(function () { try { o.stop(); x.close(); } catch (e) {} }, 70);
-  } catch (e) {}
-}
-
-function loadSheikhVoice() {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    if (!voices || !voices.length) return;
-
-    var femaleHints = ["female", "woman", "girl", "salma", "laila", "hoda", "nahed", "fatima", "amira", "zainab", "mariam", "sara", "yasmin", "lina", "zira", "heba", "rania"];
-    var maleHints = ["male", "man", "tariq", "tarik", "hamdan", "majed", "omar", "ahmed", "ali", "mahmoud", "hassan", "youssef", "karim", "hamed", "ar-xa", "ar-sa", "ar-eg"];
-
-    var arVoices = [];
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
-        arVoices.push(voices[i]);
-      }
-    }
-
-    for (var j = 0; j < arVoices.length; j++) {
-      var nameL = (arVoices[j].name || "").toLowerCase();
-      var isFemale = false;
-      for (var f = 0; f < femaleHints.length; f++) {
-        if (nameL.indexOf(femaleHints[f]) !== -1) { isFemale = true; break; }
-      }
-      if (isFemale) continue;
-      for (var m = 0; m < maleHints.length; m++) {
-        if (nameL.indexOf(maleHints[m]) !== -1) {
-          selectedSheikhVoice = arVoices[j];
-          return;
-        }
-      }
-    }
-
-    for (var k = 0; k < arVoices.length; k++) {
-      var n2 = (arVoices[k].name || "").toLowerCase();
-      var fem2 = false;
-      for (var f2 = 0; f2 < femaleHints.length; f2++) {
-        if (n2.indexOf(femaleHints[f2]) !== -1) { fem2 = true; break; }
-      }
-      if (!fem2) {
-        selectedSheikhVoice = arVoices[k];
-        return;
-      }
-    }
-  } catch (e) {}
-}
-
-if ("speechSynthesis" in window) {
-  loadSheikhVoice();
-  if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-    window.speechSynthesis.onvoiceschanged = loadSheikhVoice;
-  }
-}
-
-function playReverentChime() {
-  try {
-    var A = window.AudioContext || window.webkitAudioContext;
-    if (!A) return;
-    var x = new A();
-    var chord = [293.66, 440.0, 587.33];
-    chord.forEach(function (freq, idx) {
-      var o = x.createOscillator();
-      var g = x.createGain();
-      o.type = "sine";
-      var startAt = x.currentTime + idx * 0.16;
-      o.frequency.setValueAtTime(freq, startAt);
-      g.gain.setValueAtTime(0.001, startAt);
-      g.gain.exponentialRampToValueAtTime(0.11, startAt + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.65);
-      o.connect(g);
-      g.connect(x.destination);
-      o.start(startAt);
-      o.stop(startAt + 0.68);
-    });
-    setTimeout(function () { try { x.close(); } catch (e) {} }, 1200);
-  } catch (e) {}
-}
-
-function speakSalawatSheikh() {
-  if (!s) return;
-  loadSheikhVoice();
-  playReverentChime();
-
-  try {
-    var aud = document.getElementById("salawatAudio");
-    if (aud && aud.getAttribute("src")) {
-      aud.currentTime = 0;
-      aud.volume = 1;
-      var p = aud.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(function () {});
-      }
-    }
-  } catch (e) {}
-
-  try {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      var utter = new SpeechSynthesisUtterance("اللهم صل وسلم على نبينا محمد");
-      utter.lang = "ar-SA";
-      utter.rate = 0.85;
-      utter.pitch = 0.78;
-      utter.volume = 1.0;
-      if (selectedSheikhVoice) utter.voice = selectedSheikhVoice;
-      window.speechSynthesis.speak(utter);
-    }
-  } catch (e) {}
+function showSalawatSentence() {
+  var box = document.getElementById("salawatMsg");
+  if (!box) return;
+  box.classList.add("show");
+  clearTimeout(salawatTimer);
+  salawatTimer = setTimeout(function () {
+    box.classList.remove("show");
+  }, 4500);
 }
 
 function add() {
   c[d] = (c[d] || 0) + 1;
   td++;
   s33++;
-  var completed33 = false;
   if (s33 >= STEP) {
     s33 = 0;
     bi = (bi + 1) % bgs.length;
-    completed33 = true;
-  }
-  if (completed33) {
-    speakSalawatSheikh();
-    if (v && navigator.vibrate) try { navigator.vibrate([50, 70, 50]); } catch (e) {}
+    showSalawatSentence();
+    if (v && navigator.vibrate) try { navigator.vibrate([45, 60, 45]); } catch (e) {}
   } else {
-    snd();
     if (v && navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
   }
   up();
@@ -284,7 +164,6 @@ function add() {
 function rst() { c[d] = 0; up(); }
 function chg(val) { if (val in c) { d = val; up(); } }
 function tv() { v = v ? 0 : 1; up(); }
-function ts() { s = s ? 0 : 1; up(); }
 
 document.addEventListener("keydown", function (e) {
   if (e.code === "Space" || e.keyCode === 32) {
