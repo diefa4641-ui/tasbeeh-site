@@ -19,7 +19,7 @@ select option{background:#1a1510;color:#fff}
 .info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:10px;text-shadow:0 4px 22px rgba(0,0,0,1)}
 .inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.tap{width:100%;padding:18px;border:0;border-radius:18px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1.25rem;font-weight:800;cursor:pointer;margin-top:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.tap{width:84%;max-width:320px;align-self:center;padding:13px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1.08rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 7px 20px rgba(0,0,0,.5)}
 .tap:active{transform:scale(.97)}
 .kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -89,7 +89,6 @@ var c = {
 };
 var td = 0, s33 = 0, bi = 0, v = 1, s = 1;
 
-// خلفيات الكعبة المشرفة، المسجد الحرام، القبة، وساحة الحرم
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
   ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=85"],
@@ -146,7 +145,7 @@ function snd() {
     var A = window.AudioContext || window.webkitAudioContext;
     if (!A) return;
     var x = new A(), o = x.createOscillator(), g = x.createGain();
-    o.frequency.value = 460;
+    o.frequency.value = 440;
     g.gain.value = 0.06;
     o.connect(g);
     g.connect(x.destination);
@@ -155,10 +154,44 @@ function snd() {
   } catch (e) {}
 }
 
-// نطق جهري بالصلاة على النبي بعد إتمام 33 تسبيحة (مع دعم ملف salawat.mp3 إن وُجد)
-function speakSalawatLoud() {
+function pickMaleArabicVoice(voices) {
+  var femaleHints = ["female", "woman", "girl", "salma", "laila", "hoda", "nahed", "fatima", "amira", "zainab", "mariam", "sara", "yasmin", "lina"];
+  var maleHints = ["male", "man", "tariq", "tarik", "hamdan", "majed", "omar", "ahmed", "ali", "mahmoud", "hassan", "youssef", "karim", "hamed", "ar-xa", "ar-sa"];
+
+  var arVoices = [];
+  for (var i = 0; i < voices.length; i++) {
+    if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
+      arVoices.push(voices[i]);
+    }
+  }
+
+  for (var j = 0; j < arVoices.length; j++) {
+    var nameL = (arVoices[j].name || "").toLowerCase();
+    var isFemale = false;
+    for (var f = 0; f < femaleHints.length; f++) {
+      if (nameL.indexOf(femaleHints[f]) !== -1) { isFemale = true; break; }
+    }
+    if (isFemale) continue;
+    for (var m = 0; m < maleHints.length; m++) {
+      if (nameL.indexOf(maleHints[m]) !== -1) return arVoices[j];
+    }
+  }
+
+  for (var k = 0; k < arVoices.length; k++) {
+    var n2 = (arVoices[k].name || "").toLowerCase();
+    var fem2 = false;
+    for (var f2 = 0; f2 < femaleHints.length; f2++) {
+      if (n2.indexOf(femaleHints[f2]) !== -1) { fem2 = true; break; }
+    }
+    if (!fem2) return arVoices[k];
+  }
+
+  return null;
+}
+
+// نطق جهري بصوت وقور/رجالي بعد إتمام 33 تسبيحة
+function speakSalawatSheikh() {
   if (!s) return;
-  var playedAudioFile = false;
   try {
     var aud = document.getElementById("salawatAudio");
     if (aud && aud.currentSrc) {
@@ -166,7 +199,7 @@ function speakSalawatLoud() {
       aud.volume = 1;
       var p = aud.play();
       if (p && typeof p.then === "function") {
-        p.then(function () { playedAudioFile = true; }).catch(function () {});
+        p.then(function () { return; }).catch(function () {});
       }
     }
   } catch (e) {}
@@ -176,19 +209,13 @@ function speakSalawatLoud() {
       window.speechSynthesis.cancel();
       var utter = new SpeechSynthesisUtterance("اللهم صل وسلم على نبينا محمد");
       utter.lang = "ar-SA";
-      utter.rate = 0.95;
-      utter.pitch = 1.0;
+      utter.rate = 0.88;
+      utter.pitch = 0.82;
       utter.volume = 1.0;
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      for (var i = 0; i < voices.length; i++) {
-        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
-          utter.voice = voices[i];
-          break;
-        }
-      }
-      if (!playedAudioFile) {
-        window.speechSynthesis.speak(utter);
-      }
+      var chosen = pickMaleArabicVoice(voices);
+      if (chosen) utter.voice = chosen;
+      window.speechSynthesis.speak(utter);
     }
   } catch (e) {}
 }
@@ -204,7 +231,7 @@ function add() {
     completed33 = true;
   }
   if (completed33) {
-    speakSalawatLoud();
+    speakSalawatSheikh();
     if (v && navigator.vibrate) try { navigator.vibrate([50, 70, 50]); } catch (e) {}
   } else {
     snd();
