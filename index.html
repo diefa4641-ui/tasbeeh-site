@@ -19,7 +19,7 @@ select option{background:#1a1510;color:#fff}
 .info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:10px;text-shadow:0 4px 22px rgba(0,0,0,1)}
 .inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.tap{width:84%;max-width:320px;align-self:center;padding:13px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1.08rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 7px 20px rgba(0,0,0,.5)}
+.tap{width:70%;max-width:250px;align-self:center;padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
 .tap:active{transform:scale(.97)}
 .kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -87,7 +87,7 @@ var c = {
   "لا حول ولا قوة إلا بالله": 0,
   "اللهم صلِّ وسلم على نبينا محمد": 0
 };
-var td = 0, s33 = 0, bi = 0, v = 1, s = 1;
+var td = 0, s33 = 0, bi = 0, v = 1, s = 1, selectedSheikhVoice = null;
 
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
@@ -154,52 +154,95 @@ function snd() {
   } catch (e) {}
 }
 
-function pickMaleArabicVoice(voices) {
-  var femaleHints = ["female", "woman", "girl", "salma", "laila", "hoda", "nahed", "fatima", "amira", "zainab", "mariam", "sara", "yasmin", "lina"];
-  var maleHints = ["male", "man", "tariq", "tarik", "hamdan", "majed", "omar", "ahmed", "ali", "mahmoud", "hassan", "youssef", "karim", "hamed", "ar-xa", "ar-sa"];
+function loadSheikhVoice() {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    if (!voices || !voices.length) return;
 
-  var arVoices = [];
-  for (var i = 0; i < voices.length; i++) {
-    if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
-      arVoices.push(voices[i]);
-    }
-  }
+    var femaleHints = ["female", "woman", "girl", "salma", "laila", "hoda", "nahed", "fatima", "amira", "zainab", "mariam", "sara", "yasmin", "lina", "zira", "heba", "rania"];
+    var maleHints = ["male", "man", "tariq", "tarik", "hamdan", "majed", "omar", "ahmed", "ali", "mahmoud", "hassan", "youssef", "karim", "hamed", "ar-xa", "ar-sa", "ar-eg"];
 
-  for (var j = 0; j < arVoices.length; j++) {
-    var nameL = (arVoices[j].name || "").toLowerCase();
-    var isFemale = false;
-    for (var f = 0; f < femaleHints.length; f++) {
-      if (nameL.indexOf(femaleHints[f]) !== -1) { isFemale = true; break; }
+    var arVoices = [];
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
+        arVoices.push(voices[i]);
+      }
     }
-    if (isFemale) continue;
-    for (var m = 0; m < maleHints.length; m++) {
-      if (nameL.indexOf(maleHints[m]) !== -1) return arVoices[j];
-    }
-  }
 
-  for (var k = 0; k < arVoices.length; k++) {
-    var n2 = (arVoices[k].name || "").toLowerCase();
-    var fem2 = false;
-    for (var f2 = 0; f2 < femaleHints.length; f2++) {
-      if (n2.indexOf(femaleHints[f2]) !== -1) { fem2 = true; break; }
+    for (var j = 0; j < arVoices.length; j++) {
+      var nameL = (arVoices[j].name || "").toLowerCase();
+      var isFemale = false;
+      for (var f = 0; f < femaleHints.length; f++) {
+        if (nameL.indexOf(femaleHints[f]) !== -1) { isFemale = true; break; }
+      }
+      if (isFemale) continue;
+      for (var m = 0; m < maleHints.length; m++) {
+        if (nameL.indexOf(maleHints[m]) !== -1) {
+          selectedSheikhVoice = arVoices[j];
+          return;
+        }
+      }
     }
-    if (!fem2) return arVoices[k];
-  }
 
-  return null;
+    for (var k = 0; k < arVoices.length; k++) {
+      var n2 = (arVoices[k].name || "").toLowerCase();
+      var fem2 = false;
+      for (var f2 = 0; f2 < femaleHints.length; f2++) {
+        if (n2.indexOf(femaleHints[f2]) !== -1) { fem2 = true; break; }
+      }
+      if (!fem2) {
+        selectedSheikhVoice = arVoices[k];
+        return;
+      }
+    }
+  } catch (e) {}
 }
 
-// نطق جهري بصوت وقور/رجالي بعد إتمام 33 تسبيحة
+if ("speechSynthesis" in window) {
+  loadSheikhVoice();
+  if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+    window.speechSynthesis.onvoiceschanged = loadSheikhVoice;
+  }
+}
+
+function playReverentChime() {
+  try {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
+    var x = new A();
+    var chord = [293.66, 440.0, 587.33];
+    chord.forEach(function (freq, idx) {
+      var o = x.createOscillator();
+      var g = x.createGain();
+      o.type = "sine";
+      var startAt = x.currentTime + idx * 0.16;
+      o.frequency.setValueAtTime(freq, startAt);
+      g.gain.setValueAtTime(0.001, startAt);
+      g.gain.exponentialRampToValueAtTime(0.11, startAt + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.65);
+      o.connect(g);
+      g.connect(x.destination);
+      o.start(startAt);
+      o.stop(startAt + 0.68);
+    });
+    setTimeout(function () { try { x.close(); } catch (e) {} }, 1200);
+  } catch (e) {}
+}
+
 function speakSalawatSheikh() {
   if (!s) return;
+  loadSheikhVoice();
+  playReverentChime();
+
   try {
     var aud = document.getElementById("salawatAudio");
-    if (aud && aud.currentSrc) {
+    if (aud && aud.getAttribute("src")) {
       aud.currentTime = 0;
       aud.volume = 1;
       var p = aud.play();
-      if (p && typeof p.then === "function") {
-        p.then(function () { return; }).catch(function () {});
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {});
       }
     }
   } catch (e) {}
@@ -209,12 +252,10 @@ function speakSalawatSheikh() {
       window.speechSynthesis.cancel();
       var utter = new SpeechSynthesisUtterance("اللهم صل وسلم على نبينا محمد");
       utter.lang = "ar-SA";
-      utter.rate = 0.88;
-      utter.pitch = 0.82;
+      utter.rate = 0.85;
+      utter.pitch = 0.78;
       utter.volume = 1.0;
-      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      var chosen = pickMaleArabicVoice(voices);
-      if (chosen) utter.voice = chosen;
+      if (selectedSheikhVoice) utter.voice = selectedSheikhVoice;
       window.speechSynthesis.speak(utter);
     }
   } catch (e) {}
