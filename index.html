@@ -6,15 +6,8 @@
   <title>المسبحة الإلكترونية | تصميم أحمد ضيف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --accent: #f7d574;
-      --text-main: #ffffff;
-      --text-muted: #faf6eb;
-      --shadow-text: 0 3px 16px rgba(0, 0, 0, 0.96);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -25,37 +18,19 @@
     body {
       min-height: 100vh;
       font-family: 'Cairo', sans-serif;
-      color: var(--text-main);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 22px 16px 26px;
-      position: relative;
-      overflow-x: hidden;
       background: linear-gradient(165deg, #241b10 0%, #3b2b16 55%, #161009 100%);
       transition: background 0.5s ease;
-    }
-
-    .bg-scene {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .bg-scene svg {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     .app {
       width: 100%;
       max-width: 460px;
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -63,42 +38,31 @@
 
     .header {
       text-align: center;
-      padding-top: 4px;
     }
 
     .header h1 {
       font-family: 'Amiri', serif;
       font-size: 2.3rem;
-      color: var(--accent);
-      line-height: 1.3;
-      text-shadow: var(--shadow-text);
+      color: #f7d574;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
     }
 
     .header p {
       font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      text-shadow: var(--shadow-text);
-    }
-
-    .content-area {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 4px;
+      color: #faf6eb;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .dhikr-select-wrap {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .dhikr-select-wrap label {
       font-size: 0.88rem;
-      color: var(--text-muted);
-      text-shadow: var(--shadow-text);
+      color: #faf6eb;
     }
 
     select {
@@ -106,14 +70,12 @@
       background: transparent;
       border: none;
       border-bottom: 1.5px solid rgba(247, 213, 116, 0.85);
-      border-radius: 0;
-      color: var(--text-main);
+      color: #ffffff;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       padding: 10px 6px;
       outline: none;
-      text-shadow: var(--shadow-text);
     }
 
     select option {
@@ -121,68 +83,57 @@
       color: #ffffff;
     }
 
-    select:focus {
-      border-bottom-color: var(--accent);
-    }
-
     .dhikr-display {
       text-align: center;
-      padding: 12px 4px 4px;
+      padding: 8px 4px;
     }
 
     .dhikr-phrase {
       font-family: 'Amiri', serif;
-      font-size: 2.65rem;
+      font-size: 2.6rem;
       font-weight: 700;
-      color: var(--accent);
-      line-height: 1.45;
-      min-height: 74px;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 1);
+      color: #f7d574;
+      line-height: 1.4;
+      min-height: 70px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
     }
 
     .dhikr-mode {
-      display: inline-block;
-      font-size: 0.86rem;
-      color: var(--text-main);
+      font-size: 0.85rem;
+      color: #ffffff;
       margin-top: 4px;
-      font-weight: 600;
-      text-shadow: var(--shadow-text);
     }
 
     .bg-status {
       font-size: 0.78rem;
-      color: var(--accent);
-      margin-top: 4px;
+      color: #f7d574;
       font-weight: 700;
-      text-shadow: var(--shadow-text);
+      margin-top: 4px;
     }
 
     .counter-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 16px 0 14px;
+      margin: 14px 0;
     }
 
     .count-num {
       font-size: 3.9rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #ffffff;
       line-height: 1.05;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 1);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
     }
 
     .infinity-sub {
       font-size: 1.4rem;
-      color: var(--accent);
-      margin-top: 2px;
+      color: #f7d574;
       font-weight: 700;
-      text-shadow: var(--shadow-text);
     }
 
     .tap-btn {
       width: 100%;
-      margin-top: 8px;
       padding: 17px;
       border: none;
       border-radius: 18px;
@@ -192,23 +143,18 @@
       font-size: 1.24rem;
       font-weight: 800;
       cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      transition: transform 0.07s ease, filter 0.12s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
 
-    .tap-btn:active, .tap-btn.pressed {
-      transform: scale(0.96);
-      filter: brightness(0.93);
+    .tap-btn:active {
+      transform: scale(0.97);
     }
 
     .kbd-hint {
       text-align: center;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: #faf6eb;
       margin-top: 8px;
-      text-shadow: var(--shadow-text);
     }
 
     .secondary-actions {
@@ -219,23 +165,21 @@
     }
 
     .btn-mini {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 14px;
-      color: var(--text-main);
+      color: #ffffff;
       font-family: 'Cairo', sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
       padding: 10px 8px;
       cursor: pointer;
-      touch-action: manipulation;
-      text-shadow: var(--shadow-text);
     }
 
     .btn-mini.active {
-      border-color: var(--accent);
-      background: rgba(247, 213, 116, 0.24);
-      color: var(--accent);
+      border-color: #f7d574;
+      background: rgba(247, 213, 116, 0.22);
+      color: #f7d574;
     }
 
     .stats-row {
@@ -244,414 +188,76 @@
       gap: 12px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .stat-item {
-      padding: 6px 8px;
       text-align: center;
     }
 
     .stat-label {
       font-size: 0.82rem;
-      color: var(--text-muted);
-      text-shadow: var(--shadow-text);
+      color: #faf6eb;
     }
 
     .stat-val {
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--accent);
+      color: #f7d574;
       margin-top: 2px;
-      text-shadow: var(--shadow-text);
     }
 
     .footer {
       width: 100%;
       max-width: 460px;
       text-align: center;
-      position: relative;
-      z-index: 1;
-      padding-top: 18px;
+      padding-top: 16px;
       margin-top: 10px;
       border-top: 1px solid rgba(247, 213, 116, 0.35);
     }
 
     .designer-credit {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
-      color: var(--accent);
-      line-height: 1.5;
-      text-shadow: 0 3px 18px rgba(0, 0, 0, 1);
+      color: #f7d574;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
     }
 
     .designer-dua {
       font-family: 'Amiri', serif;
-      font-size: 1.15rem;
-      color: var(--text-main);
+      font-size: 1.12rem;
+      color: #ffffff;
       margin-top: 6px;
-      line-height: 1.75;
-      padding: 0 8px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 1);
+      line-height: 1.7;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
   </style>
 </head>
 <body>
-  <div class="bg-scene" id="bgScene"></div>
-
   <main class="app">
     <header class="header">
       <h1>المسبحة الإلكترونية</h1>
       <p>ألا بذكر الله تطمئن القلوب</p>
     </header>
 
-    <section class="content-area">
-      <div class="dhikr-select-wrap">
-        <label for="dhikrSelect">اختر الذكر</label>
-        <select id="dhikrSelect">
-          <option value="subhanallah">سبحان الله</option>
-          <option value="alhamdulillah">الحمد لله</option>
-          <option value="allahuakbar">الله أكبر</option>
-          <option value="istighfar">أستغفر الله العظيم</option>
-          <option value="tahlil">لا إله إلا الله وحده لا شريك له</option>
-          <option value="hawqala">لا حول ولا قوة إلا بالله</option>
-          <option value="salawat">اللهم صلِّ وسلم على نبينا محمد</option>
-        </select>
-      </div>
+    <div class="dhikr-select-wrap">
+      <label for="dhikrSelect">اختر الذكر</label>
+      <select id="dhikrSelect" onchange="changeDhikr(this.value)">
+        <option value="سبحان الله">سبحان الله</option>
+        <option value="الحمد لله">الحمد لله</option>
+        <option value="الله أكبر">الله أكبر</option>
+        <option value="أستغفر الله العظيم">أستغفر الله العظيم</option>
+        <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+        <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+        <option value="اللهم صلِّ وسلم على نبينا محمد">اللهم صلِّ وسلم على نبينا محمد</option>
+      </select>
+    </div>
 
-      <div class="dhikr-display">
-        <div id="dhikrPhrase" class="dhikr-phrase">سبحان الله</div>
-        <div class="dhikr-mode">العدّ مفتوح · ما لا نهاية ∞</div>
-        <div id="bgStatus" class="bg-status">الخلفية 1 من 6 · التبديل كل 50 (0/50)</div>
-      </div>
+    <div class="dhikr-display">
+      <div id="dhikrPhrase" class="dhikr-phrase">سبحان الله</div>
+      <div class="dhikr-mode">العدّ مفتوح · ما لا نهاية ∞</div>
+      <div id="bgStatus" class="bg-status">خلفية ذهبية · تبديل كل 50 (0/50)</div>
+    </div>
 
-      <div class="counter-box">
-        <div id="countNum" class="count-num">0</div>
-        <div class="infinity-sub">∞</div>
-      </div>
-
-      <button id="tapBtn" class="tap-btn" type="button">سبّح الآن</button>
-      <div class="kbd-hint">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
-
-      <div class="secondary-actions">
-        <button id="resetBtn" class="btn-mini" type="button">تصفير الذكر</button>
-        <button id="vibrateBtn" class="btn-mini active" type="button">الاهتزاز: مفعل</button>
-        <button id="soundBtn" class="btn-mini active" type="button">الصوت: مفعل</button>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-item">
-          <div class="stat-label">إجمالي اليوم</div>
-          <div id="todayTotal" class="stat-val">0</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">إجمالي كل الأذكار</div>
-          <div id="grandTotal" class="stat-val">0</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="designer-credit">تصميم وتطوير : أحمد ضيف</div>
-    <p class="designer-dua">
-      اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.
-    </p>
-  </footer>
-
-  <script>
-    const ADHKAR = {
-      subhanallah: 'سبحان الله',
-      alhamdulillah: 'الحمد لله',
-      allahuakbar: 'الله أكبر',
-      istighfar: 'أستغفر الله العظيم',
-      tahlil: 'لا إله إلا الله وحده لا شريك له',
-      hawqala: 'لا حول ولا قوة إلا بالله',
-      salawat: 'اللهم صلِّ وسلم على نبينا محمد'
-    };
-
-    // 6 خلفيات إسلامية متنوعة (قباب وأقواس وهلال ونجمة وفانوس) تتبدل تلقائياً كل 50 تسبيحة
-    const SCENES = [
-      {
-        name: 'قبة وهلال ذهبي',
-        bg: 'linear-gradient(165deg, #261c10 0%, #423017 55%, #171008 100%)',
-        color: '#f7d574',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="400" cy="230" r="54" fill="#f7d574" fill-opacity="0.18"/>
-            <circle cx="422" cy="218" r="46" fill="#2b2012"/>
-            <path d="M110 1200 L110 520 Q110 310 400 260 Q690 310 690 520 L690 1200" fill="none" stroke="#f7d574" stroke-opacity="0.34" stroke-width="3"/>
-            <path d="M180 1200 L180 550 Q180 370 400 325 Q620 370 620 550 L620 1200" fill="none" stroke="#f7d574" stroke-opacity="0.24" stroke-width="2"/>
-            <g transform="translate(400,620)">
-              <polygon points="0,-130 38,-38 130,0 38,38 0,130 -38,38 -130,0 -38,-38" fill="#f7d574" fill-opacity="0.08" stroke="#f7d574" stroke-opacity="0.35" stroke-width="2"/>
-              <polygon points="0,-130 38,-38 130,0 38,38 0,130 -38,38 -130,0 -38,-38" transform="rotate(45)" fill="none" stroke="#f7d574" stroke-opacity="0.28" stroke-width="1.8"/>
-            </g>
-          </svg>`
-      },
-      {
-        name: 'أقواس المحراب الفيروزي',
-        bg: 'linear-gradient(165deg, #10252e 0%, #1b3d4b 55%, #09151b 100%)',
-        color: '#8de3d5',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <path d="M80 1200 L80 480 Q240 280 400 480 Q560 280 720 480 L720 1200" fill="none" stroke="#8de3d5" stroke-opacity="0.32" stroke-width="3"/>
-            <path d="M220 1200 L220 540 Q400 330 580 540 L580 1200" fill="none" stroke="#f7d574" stroke-opacity="0.3" stroke-width="2.5"/>
-            <circle cx="400" cy="240" r="70" fill="none" stroke="#8de3d5" stroke-opacity="0.25" stroke-width="2"/>
-            <circle cx="400" cy="240" r="35" fill="none" stroke="#f7d574" stroke-opacity="0.25" stroke-width="1.5"/>
-          </svg>`
-      },
-      {
-        name: 'نجمة إسلامية مثمنة',
-        bg: 'linear-gradient(165deg, #2a1419 0%, #472029 55%, #180b0e 100%)',
-        color: '#f5be82',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <g transform="translate(400,520)">
-              <circle r="240" fill="none" stroke="#f5be82" stroke-opacity="0.2" stroke-width="2"/>
-              <circle r="190" fill="none" stroke="#f7d574" stroke-opacity="0.25" stroke-width="1.8"/>
-              <polygon points="0,-175 50,-50 175,0 50,50 0,175 -50,50 -175,0 -50,-50" fill="#f5be82" fill-opacity="0.08" stroke="#f5be82" stroke-opacity="0.38" stroke-width="2.4"/>
-              <polygon points="0,-175 50,-50 175,0 50,50 0,175 -50,50 -175,0 -50,-50" transform="rotate(45)" fill="#f7d574" fill-opacity="0.06" stroke="#f7d574" stroke-opacity="0.32" stroke-width="2"/>
-            </g>
-          </svg>`
-      },
-      {
-        name: 'فانوس ومآذن النور',
-        bg: 'linear-gradient(165deg, #17142b 0%, #272247 55%, #0d0b1a 100%)',
-        color: '#f7d574',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <line x1="400" y1="0" x2="400" y2="270" stroke="#f7d574" stroke-opacity="0.35" stroke-width="2.5"/>
-            <polygon points="400,270 355,340 445,340" fill="#f7d574" fill-opacity="0.18" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
-            <rect x="362" y="340" width="76" height="110" rx="18" fill="#f7d574" fill-opacity="0.12" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
-            <polygon points="362,450 438,450 400,505" fill="#f7d574" fill-opacity="0.18" stroke="#f7d574" stroke-opacity="0.4" stroke-width="2"/>
-            <path d="M140 1200 L140 760 Q270 640 400 760 Q530 640 660 760 L660 1200" fill="none" stroke="#c8b6ff" stroke-opacity="0.25" stroke-width="2.5"/>
-          </svg>`
-      },
-      {
-        name: 'زخرفة أندلسية ذهبية',
-        bg: 'linear-gradient(165deg, #1f1a12 0%, #362c1c 55%, #120f0a 100%)',
-        color: '#f7d574',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke="#f7d574" stroke-opacity="0.24" stroke-width="2">
-              <circle cx="200" cy="300" r="110"/>
-              <circle cx="600" cy="300" r="110"/>
-              <circle cx="400" cy="520" r="150"/>
-              <circle cx="200" cy="760" r="110"/>
-              <circle cx="600" cy="760" r="110"/>
-            </g>
-          </svg>`
-      },
-      {
-        name: 'قبة السماء والنجوم',
-        bg: 'linear-gradient(165deg, #0f2129 0%, #193642 55%, #081217 100%)',
-        color: '#a3e4d7',
-        svg: `
-          <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <path d="M60 720 Q400 220 740 720" fill="none" stroke="#f7d574" stroke-opacity="0.34" stroke-width="3"/>
-            <path d="M130 720 Q400 310 670 720" fill="none" stroke="#a3e4d7" stroke-opacity="0.28" stroke-width="2"/>
-            <circle cx="220" cy="210" r="5" fill="#f7d574" fill-opacity="0.45"/>
-            <circle cx="580" cy="190" r="6" fill="#f7d574" fill-opacity="0.45"/>
-            <circle cx="400" cy="150" r="7" fill="#f7d574" fill-opacity="0.5"/>
-          </svg>`
-      }
-    ];
-
-    const AUTO_BG_STEP = 50;
-    const todayKey = 'tasbeeh_today_' + new Date().toISOString().slice(0, 10);
-
-    function safeGet(key, fallback = '') {
-      try {
-        const val = localStorage.getItem(key);
-        return val === null ? fallback : val;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function safeSet(key, val) {
-      try {
-        localStorage.setItem(key, String(val));
-      } catch (e) {}
-    }
-
-    let savedCounts = {};
-    try {
-      savedCounts = JSON.parse(safeGet('tasbeeh_counts_by_dhikr', '{}')) || {};
-    } catch (e) {
-      savedCounts = {};
-    }
-
-    function getDhikrCount(key) {
-      return Number(savedCounts[key] || 0);
-    }
-
-    function calcGrandTotal() {
-      return Object.keys(ADHKAR).reduce((sum, key) => sum + getDhikrCount(key), 0);
-    }
-
-    let state = {
-      current: safeGet('tasbeeh_current_dhikr', 'subhanallah') || 'subhanallah',
-      todayTotal: Number(safeGet(todayKey, '0')) || 0,
-      autoBgCounter: (Number(safeGet('tasbeeh_auto_bg_counter', '0')) || 0) % AUTO_BG_STEP,
-      vibrate: safeGet('tasbeeh_vibrate', 'true') !== 'false',
-      sound: safeGet('tasbeeh_sound', 'true') !== 'false',
-      sceneIndex: (Number(safeGet('tasbeeh_scene_index', '0')) || 0) % SCENES.length
-    };
-
-    if (!ADHKAR[state.current]) state.current = 'subhanallah';
-
-    const bgScene = document.getElementById('bgScene');
-    const bgStatus = document.getElementById('bgStatus');
-    const dhikrSelect = document.getElementById('dhikrSelect');
-    const dhikrPhrase = document.getElementById('dhikrPhrase');
-    const countNum = document.getElementById('countNum');
-    const tapBtn = document.getElementById('tapBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const vibrateBtn = document.getElementById('vibrateBtn');
-    const soundBtn = document.getElementById('soundBtn');
-    const todayTotalEl = document.getElementById('todayTotal');
-    const grandTotalEl = document.getElementById('grandTotal');
-
-    let audioCtx = null;
-    function playClick() {
-      if (!state.sound) return;
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        if (audioCtx) {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = 460;
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.08);
-        }
-      } catch (e) {}
-    }
-
-    function applyScene(index) {
-      state.sceneIndex = ((index % SCENES.length) + SCENES.length) % SCENES.length;
-      const scene = SCENES[state.sceneIndex];
-      document.body.style.background = scene.bg;
-      if (bgScene) bgScene.innerHTML = scene.svg;
-      safeSet('tasbeeh_scene_index', state.sceneIndex);
-    }
-
-    function saveAll() {
-      safeSet('tasbeeh_current_dhikr', state.current);
-      try {
-        safeSet('tasbeeh_counts_by_dhikr', JSON.stringify(savedCounts));
-      } catch (e) {}
-      safeSet(todayKey, state.todayTotal);
-      safeSet('tasbeeh_auto_bg_counter', state.autoBgCounter);
-      safeSet('tasbeeh_vibrate', state.vibrate);
-      safeSet('tasbeeh_sound', state.sound);
-      safeSet('tasbeeh_scene_index', state.sceneIndex);
-    }
-
-    function render() {
-      const scene = SCENES[state.sceneIndex];
-      if (dhikrSelect) dhikrSelect.value = state.current;
-      if (dhikrPhrase) dhikrPhrase.textContent = ADHKAR[state.current];
-      if (countNum) countNum.textContent = getDhikrCount(state.current);
-      if (todayTotalEl) todayTotalEl.textContent = state.todayTotal;
-      if (grandTotalEl) grandTotalEl.textContent = calcGrandTotal();
-      if (bgStatus) {
-        bgStatus.textContent = `الخلفية ${state.sceneIndex + 1} من ${SCENES.length} (${scene.name}) · التبديل كل ${AUTO_BG_STEP} (${state.autoBgCounter}/${AUTO_BG_STEP})`;
-      }
-
-      if (vibrateBtn) {
-        vibrateBtn.textContent = `الاهتزاز: ${state.vibrate ? 'مفعل' : 'مغلق'}`;
-        vibrateBtn.classList.toggle('active', state.vibrate);
-      }
-
-      if (soundBtn) {
-        soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
-        soundBtn.classList.toggle('active', state.sound);
-      }
-
-      saveAll();
-    }
-
-    function doTasbeeh() {
-      savedCounts[state.current] = getDhikrCount(state.current) + 1;
-      state.todayTotal += 1;
-
-      state.autoBgCounter += 1;
-      if (state.autoBgCounter >= AUTO_BG_STEP) {
-        state.autoBgCounter = 0;
-        applyScene(state.sceneIndex + 1);
-      }
-
-      playClick();
-      if (state.vibrate && navigator.vibrate) {
-        try { navigator.vibrate(18); } catch (e) {}
-      }
-      render();
-    }
-
-    if (tapBtn) {
-      tapBtn.addEventListener('click', doTasbeeh);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        const tag = document.activeElement && document.activeElement.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        e.preventDefault();
-        if (e.repeat) return;
-        if (tapBtn) tapBtn.classList.add('pressed');
-        doTasbeeh();
-      }
-    });
-
-    document.addEventListener('keyup', (e) => {
-      if (e.code === 'Space') {
-        if (tapBtn) tapBtn.classList.remove('pressed');
-      }
-    });
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        savedCounts[state.current] = 0;
-        render();
-      });
-    }
-
-    if (dhikrSelect) {
-      dhikrSelect.addEventListener('change', (e) => {
-        state.current = e.target.value;
-        render();
-      });
-    }
-
-    if (vibrateBtn) {
-      vibrateBtn.addEventListener('click', () => {
-        state.vibrate = !state.vibrate;
-        render();
-      });
-    }
-
-    if (soundBtn) {
-      soundBtn.addEventListener('click', () => {
-        state.sound = !state.sound;
-        render();
-      });
-    }
-
-    applyScene(state.sceneIndex);
-    render();
-  </script>
-</body>
-</html>
+    <div class="counter
