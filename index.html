@@ -9,15 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: #07221b;
-      --bg-secondary: #0e3b2e;
-      --card-bg: rgba(11, 44, 35, 0.82);
-      --card-border: rgba(212, 175, 55, 0.35);
+      --card-bg: rgba(7, 24, 19, 0.72);
+      --card-border: rgba(229, 190, 82, 0.35);
       --accent: #e5be52;
-      --accent-soft: rgba(229, 190, 82, 0.16);
+      --accent-soft: rgba(229, 190, 82, 0.18);
       --text-main: #f8f5ec;
-      --text-muted: #c8d6d0;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      --text-muted: #d6dfd9;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -31,9 +29,6 @@
       min-height: 100vh;
       font-family: 'Cairo', sans-serif;
       color: var(--text-main);
-      background:
-        radial-gradient(circle at top, rgba(229, 190, 82, 0.15), transparent 50%),
-        linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -41,43 +36,30 @@
       padding: 20px 16px 24px;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.4s ease;
+      background-color: #071c15;
     }
 
-    body::before {
-      content: "";
+    /* صورة الخلفية */
+    .bg-photo {
       position: fixed;
       inset: 0;
-      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       z-index: 0;
-      opacity: 0.14;
-      background-repeat: repeat;
-      transition: opacity 0.3s ease;
+      transform: scale(1.03);
+      transition: background-image 0.5s ease;
     }
 
-    body.bg-andalus::before {
-      background-size: 80px 80px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e5be52' stroke-width='1.2'%3E%3Cpolygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/%3E%3Crect x='18' y='18' width='44' height='44'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    body.bg-mashrabiya::before {
-      background-size: 64px 64px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e5be52' stroke-width='1.2'%3E%3Cpath d='M0,32 Q16,0 32,32 T64,32'/%3E%3Cpath d='M0,32 Q16,64 32,32 T64,32'/%3E%3Cpath d='M32,0 Q0,16 32,32 T32,64'/%3E%3Cpath d='M32,0 Q64,16 32,32 T32,64'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    body.bg-night {
-      --bg-primary: #071326;
-      --bg-secondary: #102a4c;
-      --card-bg: rgba(11, 27, 52, 0.84);
-    }
-    body.bg-night::before {
-      opacity: 0.2;
-      background-size: 100px 100px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23e5be52'%3E%3Ccircle cx='20' cy='25' r='1.5'/%3E%3Ccircle cx='75' cy='18' r='1.2'/%3E%3Ccircle cx='85' cy='70' r='1.8'/%3E%3Ccircle cx='30' cy='80' r='1.2'/%3E%3Cpath d='M55,35 A12,12 0 1,0 67,50 A9,9 0 1,1 55,35 Z' fill='none' stroke='%23e5be52' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    body.bg-minimal::before {
-      opacity: 0;
+    /* طبقة تظليل لقراءة مريحة وواضحة */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(229, 190, 82, 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(4, 15, 11, 0.72) 0%, rgba(4, 15, 11, 0.84) 100%);
+      z-index: 0;
+      pointer-events: none;
     }
 
     .app {
@@ -97,15 +79,17 @@
 
     .header h1 {
       font-family: 'Amiri', serif;
-      font-size: 2rem;
+      font-size: 2.05rem;
       color: var(--accent);
       line-height: 1.3;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
     .header p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-top: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
 
     .bg-switcher {
@@ -113,18 +97,19 @@
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .bg-chip {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(229, 190, 82, 0.25);
+      background: rgba(7, 24, 19, 0.72);
+      border: 1px solid rgba(229, 190, 82, 0.3);
       color: var(--text-muted);
       font-family: 'Cairo', sans-serif;
       font-size: 0.76rem;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 20px;
       cursor: pointer;
+      backdrop-filter: blur(6px);
       transition: all 0.2s ease;
     }
 
@@ -141,7 +126,7 @@
       border-radius: 24px;
       padding: 20px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
 
     .dhikr-select-wrap {
@@ -156,9 +141,9 @@
       color: var(--text-muted);
     }
 
-    select, input[type="number"] {
+    select {
       width: 100%;
-      background: rgba(5, 20, 18, 0.85);
+      background: rgba(5, 19, 15, 0.88);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       color: var(--text-main);
@@ -168,7 +153,7 @@
       outline: none;
     }
 
-    select:focus, input[type="number"]:focus {
+    select:focus {
       border-color: var(--accent);
     }
 
@@ -179,61 +164,58 @@
 
     .dhikr-phrase {
       font-family: 'Amiri', serif;
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--accent);
       line-height: 1.45;
       min-height: 62px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
-    .dhikr-virtue {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .dhikr-mode {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 190, 82, 0.3);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+      font-weight: 600;
     }
 
     .counter-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 16px 0 12px;
+      margin: 18px 0 12px;
     }
 
-    .progress-ring {
+    .counter-circle {
       width: 176px;
       height: 176px;
       border-radius: 50%;
-      background: conic-gradient(var(--accent) var(--deg, 0deg), rgba(255, 255, 255, 0.1) 0deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      transition: background 0.15s ease-out;
-    }
-
-    .progress-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: rgba(6, 22, 24, 0.95);
+      background: rgba(5, 19, 15, 0.9);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 28px rgba(229, 190, 82, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(229, 190, 82, 0.25);
     }
 
     .count-num {
-      font-size: 2.8rem;
+      font-size: 2.9rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.1;
     }
 
-    .target-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .infinity-sub {
+      font-size: 1.15rem;
+      color: var(--accent);
       margin-top: 4px;
+      font-weight: 700;
     }
 
     .tap-btn {
@@ -248,7 +230,7 @@
       font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(229, 190, 82, 0.25);
+      box-shadow: 0 10px 24px rgba(229, 190, 82, 0.28);
       transition: transform 0.08s ease, filter 0.15s ease;
     }
 
@@ -261,8 +243,8 @@
       text-align: center;
       font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 6px;
-      opacity: 0.85;
+      margin-top: 7px;
+      opacity: 0.9;
     }
 
     .secondary-actions {
@@ -273,8 +255,8 @@
     }
 
     .btn-mini {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
@@ -296,11 +278,11 @@
       gap: 12px;
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .stat-item {
-      background: rgba(5, 20, 18, 0.55);
+      background: rgba(5, 19, 15, 0.65);
       border-radius: 14px;
       padding: 10px 12px;
       text-align: center;
@@ -318,19 +300,6 @@
       margin-top: 2px;
     }
 
-    .target-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .target-row span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
     .footer {
       text-align: center;
       font-size: 0.82rem;
@@ -338,6 +307,7 @@
       position: relative;
       z-index: 1;
       padding-top: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
 
     .footer span {
@@ -346,16 +316,18 @@
     }
   </style>
 </head>
-<body class="bg-andalus">
+<body>
+  <div id="bgPhoto" class="bg-photo"></div>
+  <div class="bg-overlay"></div>
+
   <main class="app">
     <header class="header">
       <h1>المسبحة الإلكترونية</h1>
       <p>ألا بذكر الله تطمئن القلوب</p>
       <div class="bg-switcher" id="bgSwitcher">
-        <button type="button" class="bg-chip active" data-bg="bg-andalus">زخرفة أندلسية</button>
-        <button type="button" class="bg-chip" data-bg="bg-mashrabiya">مشربية</button>
-        <button type="button" class="bg-chip" data-bg="bg-night">ليل وهلال</button>
-        <button type="button" class="bg-chip" data-bg="bg-minimal">هادئة</button>
+        <button type="button" class="bg-chip active" data-bg="kaaba">الكعبة المشرفة</button>
+        <button type="button" class="bg-chip" data-bg="haram">المسجد الحرام</button>
+        <button type="button" class="bg-chip" data-bg="nabawi">المسجد النبوي</button>
       </div>
     </header>
 
@@ -375,15 +347,13 @@
 
       <div class="dhikr-display">
         <div id="dhikrPhrase" class="dhikr-phrase">سبحان الله</div>
-        <div id="dhikrVirtue" class="dhikr-virtue">الهدف الافتراضي: 33 تسبيحة</div>
+        <div class="dhikr-mode">العدّ مفتوح · ما لا نهاية ∞</div>
       </div>
 
       <div class="counter-box">
-        <div id="progressRing" class="progress-ring" style="--deg: 0deg;">
-          <div class="progress-inner">
-            <div id="countNum" class="count-num">0</div>
-            <div id="targetLabel" class="target-label">من 33</div>
-          </div>
+        <div class="counter-circle">
+          <div id="countNum" class="count-num">0</div>
+          <div class="infinity-sub">∞</div>
         </div>
       </div>
 
@@ -391,14 +361,9 @@
       <div class="kbd-hint">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
 
       <div class="secondary-actions">
-        <button id="resetBtn" class="btn-mini" type="button">تصفير</button>
+        <button id="resetBtn" class="btn-mini" type="button">تصفير الذكر</button>
         <button id="vibrateBtn" class="btn-mini active" type="button">الاهتزاز: مفعل</button>
         <button id="soundBtn" class="btn-mini active" type="button">الصوت: مفعل</button>
-      </div>
-
-      <div class="target-row">
-        <span>الهدف:</span>
-        <input id="targetInput" type="number" min="1" max="10000" value="33" />
       </div>
 
       <div class="stats-row">
@@ -407,8 +372,8 @@
           <div id="todayTotal" class="stat-val">0</div>
         </div>
         <div class="stat-item">
-          <div class="stat-label">الدورات المكتملة</div>
-          <div id="cyclesCount" class="stat-val">0</div>
+          <div class="stat-label">إجمالي كل الأذكار</div>
+          <div id="grandTotal" class="stat-val">0</div>
         </div>
       </div>
     </section>
@@ -420,81 +385,97 @@
 
   <script>
     const ADHKAR = {
-      subhanallah: { phrase: 'سبحان الله', target: 33 },
-      alhamdulillah: { phrase: 'الحمد لله', target: 33 },
-      allahuakbar: { phrase: 'الله أكبر', target: 33 },
-      istighfar: { phrase: 'أستغفر الله العظيم', target: 100 },
-      tahlil: { phrase: 'لا إله إلا الله وحده لا شريك له', target: 100 },
-      hawqala: { phrase: 'لا حول ولا قوة إلا بالله', target: 33 },
-      salawat: { phrase: 'اللهم صلِّ وسلم على نبينا محمد', target: 100 }
+      subhanallah: 'سبحان الله',
+      alhamdulillah: 'الحمد لله',
+      allahuakbar: 'الله أكبر',
+      istighfar: 'أستغفر الله العظيم',
+      tahlil: 'لا إله إلا الله وحده لا شريك له',
+      hawqala: 'لا حول ولا قوة إلا بالله',
+      salawat: 'اللهم صلِّ وسلم على نبينا محمد'
+    };
+
+    const BACKGROUNDS = {
+      kaaba: 'https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=80',
+      haram: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=80',
+      nabawi: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=80'
     };
 
     const todayKey = 'tasbeeh_today_' + new Date().toISOString().slice(0, 10);
+    const savedCounts = JSON.parse(localStorage.getItem('tasbeeh_counts_by_dhikr') || '{}');
+
+    function getDhikrCount(key) {
+      return Number(savedCounts[key] || 0);
+    }
+
+    function calcGrandTotal() {
+      return Object.keys(ADHKAR).reduce((sum, key) => sum + getDhikrCount(key), 0);
+    }
+
     let state = {
-      current: 'subhanallah',
-      count: 0,
-      target: 33,
+      current: localStorage.getItem('tasbeeh_current_dhikr') || 'subhanallah',
       todayTotal: Number(localStorage.getItem(todayKey) || 0),
-      cycles: Number(localStorage.getItem('tasbeeh_cycles') || 0),
-      vibrate: true,
-      sound: true,
-      bg: localStorage.getItem('tasbeeh_bg') || 'bg-andalus'
+      vibrate: localStorage.getItem('tasbeeh_vibrate') !== 'false',
+      sound: localStorage.getItem('tasbeeh_sound') !== 'false',
+      bg: localStorage.getItem('tasbeeh_bg_photo') || 'kaaba'
     };
 
+    if (!ADHKAR[state.current]) state.current = 'subhanallah';
+    if (!BACKGROUNDS[state.bg]) state.bg = 'kaaba';
+
+    const bgPhoto = document.getElementById('bgPhoto');
     const dhikrSelect = document.getElementById('dhikrSelect');
     const dhikrPhrase = document.getElementById('dhikrPhrase');
-    const dhikrVirtue = document.getElementById('dhikrVirtue');
     const countNum = document.getElementById('countNum');
-    const targetLabel = document.getElementById('targetLabel');
-    const progressRing = document.getElementById('progressRing');
     const tapBtn = document.getElementById('tapBtn');
     const resetBtn = document.getElementById('resetBtn');
     const vibrateBtn = document.getElementById('vibrateBtn');
     const soundBtn = document.getElementById('soundBtn');
-    const targetInput = document.getElementById('targetInput');
     const todayTotalEl = document.getElementById('todayTotal');
-    const cyclesCountEl = document.getElementById('cyclesCount');
+    const grandTotalEl = document.getElementById('grandTotal');
     const bgChips = document.querySelectorAll('.bg-chip');
 
     let audioCtx = null;
-    function playClick(complete = false) {
+    function playClick() {
       if (!state.sound) return;
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.value = complete ? 740 : 440;
+        osc.frequency.value = 460;
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (complete ? 0.22 : 0.07));
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + (complete ? 0.23 : 0.08));
+        osc.stop(audioCtx.currentTime + 0.08);
       } catch (e) {}
     }
 
-    function applyBackground(bgClass) {
-      document.body.className = bgClass;
-      state.bg = bgClass;
-      localStorage.setItem('tasbeeh_bg', bgClass);
+    function applyBackground(bgKey) {
+      const url = BACKGROUNDS[bgKey] || BACKGROUNDS.kaaba;
+      bgPhoto.style.backgroundImage = `url("${url}")`;
+      state.bg = bgKey;
+      localStorage.setItem('tasbeeh_bg_photo', bgKey);
       bgChips.forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.bg === bgClass);
+        chip.classList.toggle('active', chip.dataset.bg === bgKey);
       });
     }
 
-    function render() {
-      const item = ADHKAR[state.current];
-      dhikrPhrase.textContent = item.phrase;
-      dhikrVirtue.textContent = `الهدف الحالي: ${state.target} تسبيحة`;
-      countNum.textContent = state.count;
-      targetLabel.textContent = `من ${state.target}`;
-      targetInput.value = state.target;
-      todayTotalEl.textContent = state.todayTotal;
-      cyclesCountEl.textContent = state.cycles;
+    function saveAll() {
+      localStorage.setItem('tasbeeh_current_dhikr', state.current);
+      localStorage.setItem('tasbeeh_counts_by_dhikr', JSON.stringify(savedCounts));
+      localStorage.setItem(todayKey, String(state.todayTotal));
+      localStorage.setItem('tasbeeh_vibrate', String(state.vibrate));
+      localStorage.setItem('tasbeeh_sound', String(state.sound));
+    }
 
-      const ratio = Math.min(state.count / Math.max(state.target, 1), 1);
-      progressRing.style.setProperty('--deg', `${ratio * 360}deg`);
+    function render() {
+      dhikrSelect.value = state.current;
+      dhikrPhrase.textContent = ADHKAR[state.current];
+      countNum.textContent = getDhikrCount(state.current);
+      todayTotalEl.textContent = state.todayTotal;
+      grandTotalEl.textContent = calcGrandTotal();
 
       vibrateBtn.textContent = `الاهتزاز: ${state.vibrate ? 'مفعل' : 'مغلق'}`;
       vibrateBtn.classList.toggle('active', state.vibrate);
@@ -502,23 +483,14 @@
       soundBtn.textContent = `الصوت: ${state.sound ? 'مفعل' : 'مغلق'}`;
       soundBtn.classList.toggle('active', state.sound);
 
-      localStorage.setItem(todayKey, String(state.todayTotal));
-      localStorage.setItem('tasbeeh_cycles', String(state.cycles));
+      saveAll();
     }
 
     function doTasbeeh() {
-      state.count += 1;
+      savedCounts[state.current] = getDhikrCount(state.current) + 1;
       state.todayTotal += 1;
-
-      if (state.count >= state.target) {
-        state.cycles += 1;
-        playClick(true);
-        if (state.vibrate && navigator.vibrate) navigator.vibrate([40, 50, 40]);
-        state.count = 0;
-      } else {
-        playClick(false);
-        if (state.vibrate && navigator.vibrate) navigator.vibrate(18);
-      }
+      playClick();
+      if (state.vibrate && navigator.vibrate) navigator.vibrate(18);
       render();
     }
 
@@ -527,7 +499,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.code === 'Space') {
         const tag = document.activeElement.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         e.preventDefault();
         if (e.repeat) return;
         tapBtn.classList.add('pressed');
@@ -546,24 +518,13 @@
     });
 
     resetBtn.addEventListener('click', () => {
-      state.count = 0;
+      savedCounts[state.current] = 0;
       render();
     });
 
     dhikrSelect.addEventListener('change', (e) => {
       state.current = e.target.value;
-      state.target = ADHKAR[state.current].target;
-      state.count = 0;
       render();
-    });
-
-    targetInput.addEventListener('change', (e) => {
-      const val = parseInt(e.target.value, 10);
-      if (val > 0) {
-        state.target = val;
-        if (state.count > state.target) state.count = 0;
-        render();
-      }
     });
 
     vibrateBtn.addEventListener('click', () => {
