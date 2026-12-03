@@ -7,36 +7,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:#1a1510;position:relative;overflow-x:hidden;transition:background .5s ease}
-.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg-art svg{width:100%;height:100%;display:block}
+body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:#16120e;position:relative;overflow-x:hidden}
+.bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transition:background-image .55s ease}
+.bg-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.44) 50%,rgba(0,0,0,.62) 100%)}
 .app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
-h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.95)}
-p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
+p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 select option{background:#1a1510;color:#fff}
 .phrase{font-family:'Amiri',Georgia,serif;font-size:2.55rem;font-weight:700;color:#f7d574;min-height:68px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,1)}
-.info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.95)}
-.salawat-banner{min-height:34px;font-family:'Amiri',Georgia,serif;font-size:1.3rem;font-weight:700;color:#ffe699;text-shadow:0 3px 16px rgba(0,0,0,1);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
-.salawat-banner.show{opacity:1;transform:translateY(0)}
-.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:6px;text-shadow:0 4px 22px rgba(0,0,0,1)}
-.inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+.info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:10px;text-shadow:0 4px 22px rgba(0,0,0,1)}
+.inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .tap{width:100%;padding:18px;border:0;border-radius:18px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1.25rem;font-weight:800;cursor:pointer;margin-top:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .tap:active{transform:scale(.97)}
-.kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.84rem;font-weight:700;padding:10px 6px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.84rem;font-weight:700;padding:10px 6px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .mini.on{border-color:#f7d574;background:rgba(247,213,116,.24);color:#f7d574}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
-.st-l{font-size:.82rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-.st-v{font-size:1.35rem;font-weight:800;color:#f7d574;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.st-l{font-size:.82rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.st-v{font-size:1.35rem;font-weight:800;color:#f7d574;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .foot{width:100%;max-width:460px;position:relative;z-index:1;text-align:center;padding-top:16px;margin-top:10px;border-top:1px solid rgba(247,213,116,.35)}
 .credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
 .dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 </style>
 </head>
 <body>
-<div id="bgArt" class="bg-art"></div>
+<div id="bgPhoto" class="bg-photo"></div>
+<div class="bg-shade"></div>
 <main class="app">
   <div>
     <h1>المسبحة الإلكترونية</h1>
@@ -55,7 +54,6 @@ select option{background:#1a1510;color:#fff}
   </div>
   <div id="ph" class="phrase">سبحان الله</div>
   <div id="bgI" class="info">الكعبة المشرفة · تبديل كل 33 (0/33)</div>
-  <div id="salawatBanner" class="salawat-banner">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
   <div>
     <div id="n" class="num">0</div>
     <div class="inf">∞</div>
@@ -76,6 +74,7 @@ select option{background:#1a1510;color:#fff}
   <div class="credit">تصميم وتطوير : أحمد ضيف</div>
   <p class="dua">اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.</p>
 </footer>
+<audio id="salawatAudio" src="salawat.mp3" preload="none"></audio>
 <script>
 var STEP = 33;
 var d = "سبحان الله";
@@ -88,53 +87,18 @@ var c = {
   "لا حول ولا قوة إلا بالله": 0,
   "اللهم صلِّ وسلم على نبينا محمد": 0
 };
-var td = 0, s33 = 0, bi = 0, v = 1, s = 1, salawatTimer = null;
+var td = 0, s33 = 0, bi = 0, v = 1, s = 1;
 
-// خلفيات إسلامية مرسومة ومضمونة 100% بدون نت (الكعبة المشرفة، القبة، المحراب، النجمة)
+// خلفيات الكعبة المشرفة، المسجد الحرام، القبة، وساحة الحرم
 var bgs = [
-  {
-    title: "الكعبة المشرفة",
-    bg: "linear-gradient(175deg,#1d160e 0%,#2d2114 50%,#120d08 100%)",
-    svg: `<svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <rect x="250" y="520" width="300" height="290" rx="8" fill="#141414" stroke="#f7d574" stroke-opacity=".45" stroke-width="3"/>
-      <rect x="250" y="585" width="300" height="24" fill="#d4a62a" fill-opacity=".28" stroke="#f7d574" stroke-opacity=".5" stroke-width="1.5"/>
-      <rect x="365" y="650" width="66" height="110" rx="4" fill="none" stroke="#f7d574" stroke-opacity=".55" stroke-width="2.5"/>
-      <path d="M120 1200 L120 420 Q400 180 680 420 L680 1200" fill="none" stroke="#f7d574" stroke-opacity=".22" stroke-width="2.5"/>
-    </svg>`
-  },
-  {
-    title: "القبة والأقواس الإسلامية",
-    bg: "linear-gradient(175deg,#12242c 0%,#1c3946 50%,#091318 100%)",
-    svg: `<svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <path d="M130 1200 L130 560 Q130 310 400 220 Q670 310 670 560 L670 1200" fill="#8de3d5" fill-opacity=".05" stroke="#8de3d5" stroke-opacity=".35" stroke-width="3"/>
-      <path d="M210 1200 L210 590 Q210 380 400 305 Q590 380 590 590 L590 1200" fill="none" stroke="#f7d574" stroke-opacity=".3" stroke-width="2"/>
-      <circle cx="400" cy="180" r="24" fill="#f7d574" fill-opacity=".22" stroke="#f7d574" stroke-opacity=".5" stroke-width="2"/>
-    </svg>`
-  },
-  {
-    title: "النجمة الإسلامية المثمنة",
-    bg: "linear-gradient(175deg,#281419 0%,#421e27 50%,#160a0d 100%)",
-    svg: `<svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <g transform="translate(400,560)">
-        <circle r="230" fill="none" stroke="#f5be82" stroke-opacity=".2" stroke-width="2"/>
-        <polygon points="0,-165 48,-48 165,0 48,48 0,165 -48,48 -165,0 -48,-48" fill="#f5be82" fill-opacity=".08" stroke="#f5be82" stroke-opacity=".38" stroke-width="2.4"/>
-        <polygon points="0,-165 48,-48 165,0 48,48 0,165 -48,48 -165,0 -48,-48" transform="rotate(45)" fill="#f7d574" fill-opacity=".06" stroke="#f7d574" stroke-opacity=".3" stroke-width="2"/>
-      </g>
-    </svg>`
-  },
-  {
-    title: "محراب النور الذهبي",
-    bg: "linear-gradient(175deg,#181429 0%,#262042 50%,#0c0a17 100%)",
-    svg: `<svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <path d="M180 1200 L180 480 Q400 210 620 480 L620 1200" fill="#f7d574" fill-opacity=".05" stroke="#f7d574" stroke-opacity=".34" stroke-width="3"/>
-      <path d="M240 1200 L240 510 Q400 300 560 510 L560 1200" fill="none" stroke="#c8b6ff" stroke-opacity=".28" stroke-width="2"/>
-      <circle cx="400" cy="490" r="52" fill="none" stroke="#f7d574" stroke-opacity=".32" stroke-width="2"/>
-    </svg>`
-  }
+  ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
+  ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=85"],
+  ["القبة", "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=85"],
+  ["ساحة الحرم", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=85"]
 ];
 
 try {
-  var o = JSON.parse(localStorage.getItem("mh_v33") || "null");
+  var o = JSON.parse(localStorage.getItem("mh_haram_33") || "null");
   if (o) {
     if (o.c) for (var k in o.c) if (k in c) c[k] = +o.c[k] || 0;
     if (o.d && (o.d in c)) d = o.d;
@@ -148,7 +112,7 @@ try {
 
 function sv() {
   try {
-    localStorage.setItem("mh_v33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v, s: s }));
+    localStorage.setItem("mh_haram_33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v, s: s }));
   } catch (e) {}
 }
 
@@ -159,16 +123,14 @@ function tot() {
 }
 
 function up() {
-  var item = bgs[bi];
-  document.body.style.background = item.bg;
-  var art = document.getElementById("bgArt");
-  if (art) art.innerHTML = item.svg;
+  var el = document.getElementById("bgPhoto");
+  if (el) el.style.backgroundImage = 'url("' + bgs[bi][1] + '")';
   document.getElementById("sel").value = d;
   document.getElementById("ph").textContent = d;
   document.getElementById("n").textContent = c[d] || 0;
   document.getElementById("td").textContent = td;
   document.getElementById("gr").textContent = tot();
-  document.getElementById("bgI").textContent = item.title + " · تبديل كل " + STEP + " (" + s33 + "/" + STEP + ")";
+  document.getElementById("bgI").textContent = bgs[bi][0] + " · تبديل كل " + STEP + " (" + s33 + "/" + STEP + ")";
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
@@ -193,35 +155,41 @@ function snd() {
   } catch (e) {}
 }
 
-// نغمة صلاة على الرسول عالية وواضحة ومبهجة بعد إتمام 33 تسبيحة بدون إنترنت
-function playSalawatChime() {
-  var banner = document.getElementById("salawatBanner");
-  if (banner) {
-    banner.classList.add("show");
-    clearTimeout(salawatTimer);
-    salawatTimer = setTimeout(function () { banner.classList.remove("show"); }, 4200);
-  }
+// نطق جهري بالصلاة على النبي بعد إتمام 33 تسبيحة (مع دعم ملف salawat.mp3 إن وُجد)
+function speakSalawatLoud() {
   if (!s) return;
+  var playedAudioFile = false;
   try {
-    var A = window.AudioContext || window.webkitAudioContext;
-    if (!A) return;
-    var x = new A();
-    var notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach(function (freq, idx) {
-      var o = x.createOscillator();
-      var g = x.createGain();
-      o.type = "triangle";
-      var startAt = x.currentTime + idx * 0.14;
-      o.frequency.setValueAtTime(freq, startAt);
-      g.gain.setValueAtTime(0.001, startAt);
-      g.gain.exponentialRampToValueAtTime(0.18, startAt + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.001, startAt + 0.36);
-      o.connect(g);
-      g.connect(x.destination);
-      o.start(startAt);
-      o.stop(startAt + 0.38);
-    });
-    setTimeout(function () { try { x.close(); } catch (e) {} }, 1300);
+    var aud = document.getElementById("salawatAudio");
+    if (aud && aud.currentSrc) {
+      aud.currentTime = 0;
+      aud.volume = 1;
+      var p = aud.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () { playedAudioFile = true; }).catch(function () {});
+      }
+    }
+  } catch (e) {}
+
+  try {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance("اللهم صل وسلم على نبينا محمد");
+      utter.lang = "ar-SA";
+      utter.rate = 0.95;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) {
+          utter.voice = voices[i];
+          break;
+        }
+      }
+      if (!playedAudioFile) {
+        window.speechSynthesis.speak(utter);
+      }
+    }
   } catch (e) {}
 }
 
@@ -236,8 +204,8 @@ function add() {
     completed33 = true;
   }
   if (completed33) {
-    playSalawatChime();
-    if (v && navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {}
+    speakSalawatLoud();
+    if (v && navigator.vibrate) try { navigator.vibrate([50, 70, 50]); } catch (e) {}
   } else {
     snd();
     if (v && navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
