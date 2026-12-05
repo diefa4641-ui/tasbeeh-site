@@ -146,8 +146,11 @@ select option{background:#1a1510;color:#fff}
 .adhan-panel{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .adhan-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .adhan-btn-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prayer-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.18)}
+.prayer-row{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.18)}
 .prayer-row.next-prayer{border-color:#f7d574;background:rgba(247,213,116,.16)}
+.prayer-row-top{display:flex;justify-content:space-between;align-items:center}
+.prayer-sound-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.prayer-sound-select{background:#120f0b;border:1px solid rgba(247,213,116,.38);border-radius:8px;padding:6px 8px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.78rem;font-weight:700;outline:0}
 .prayer-name{font-weight:800;color:#f7d574;font-size:.94rem}
 .prayer-time{font-weight:800;color:#fff;font-size:.96rem;direction:ltr}
 .prayer-status{font-size:.82rem;color:#d8cfa8;margin-bottom:10px;line-height:1.55}
@@ -524,12 +527,12 @@ select option{background:#1a1510;color:#fff}
         <span class="ghazwa-label" style="font-size:.86rem">تنبيه وصوت الأذان عند دخول الوقت:</span>
         <button id="adhanToggleBtn" type="button" class="wall-mini-btn apply" onclick="toggleAdhanEnabled()">الأذان: مفعل</button>
       </div>
-      <div id="adhanAlertStatus" class="salah-note" style="margin-bottom:8px">يراقب المواقيت باستمرار في الخلفية أثناء فتح التطبيق.</div>
+      <div id="adhanAlertStatus" class="salah-note" style="margin-bottom:8px">يمكنك اختيار صوت مخصص لكل صلاة وتجربته من القائمة بالأسفل.</div>
       <div class="adhan-btn-group">
-        <button type="button" class="wall-mini-btn apply" onclick="playAdhanNow('تجربة الأذان')">🔊 استماع للأذان</button>
+        <button type="button" class="wall-mini-btn apply" onclick="playAdhanForPrayer('Dhuhr')">🔊 تجربة صوت الظهر</button>
         <button type="button" class="wall-mini-btn" onclick="stopAdhanAudio()">⏹ إيقاف الأذان</button>
       </div>
-      <audio id="adhanAudio" preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"></audio>
+      <audio id="adhanAudio" preload="none"></audio>
     </div>
 
     <div id="prayerLocationStatus" class="prayer-status">يتم تحديد موقعك لحساب المواقيت بدقة...</div>
@@ -632,6 +635,22 @@ var dailyGoal = 100;
 var adhanEnabled = true;
 var lastPlayedAdhanSlot = "";
 
+/* أصوات الأذان لكل صلاة */
+var ADHAN_VOICES = [
+  { id: "makkah", name: "أذان الحرم المكي", url: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3" },
+  { id: "madinah", name: "أذان المسجد النبوي", url: "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3" },
+  { id: "egypt", name: "أذان هادئ (تلاوة وخشوع)", url: "https://cdn.islamic.network/quran/audio/128/ar.minshawi/1.mp3" },
+  { id: "silent", name: "صامت لهذه الصلاة", url: "" }
+];
+
+var prayerAdhanVoices = {
+  Fajr: "madinah",
+  Dhuhr: "makkah",
+  Asr: "egypt",
+  Maghrib: "makkah",
+  Isha: "madinah"
+};
+
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1920&q=92"],
   ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1920&q=92"],
@@ -653,6 +672,11 @@ try {
     if (o.customWallpaperTitle) customWallpaperTitle = String(o.customWallpaperTitle);
     if (o.dailyGoal && +o.dailyGoal > 0) dailyGoal = +o.dailyGoal;
     if ("adhanEnabled" in o) adhanEnabled = !!o.adhanEnabled;
+    if (o.prayerAdhanVoices) {
+      for (var pk in o.prayerAdhanVoices) {
+        if (pk in prayerAdhanVoices) prayerAdhanVoices[pk] = String(o.prayerAdhanVoices[pk]);
+      }
+    }
   }
 } catch (e) {}
 
@@ -664,7 +688,8 @@ function sv() {
       customWallpaperUrl: customWallpaperUrl,
       customWallpaperTitle: customWallpaperTitle,
       dailyGoal: dailyGoal,
-      adhanEnabled: adhanEnabled
+      adhanEnabled: adhanEnabled,
+      prayerAdhanVoices: prayerAdhanVoices
     }));
   } catch (e) {}
 }
@@ -1471,7 +1496,7 @@ function updateQuranAudio() {
   audioEl.src = baseUrl + padded + ".mp3";
 }
 
-/* مواقيت الصلاة والأذان والعمل في الخلفية */
+/* مواقيت الصلاة والأذان المخصص لكل صلاة */
 var PRAYER_STORAGE_KEY = "mh_tasbeeh_prayer_times_v1";
 var currentTimings = null;
 var prayerCountdownTimer = null;
@@ -1484,6 +1509,52 @@ var PRAYER_NAMES = [
   { key: "Maghrib", label: "المغرب", adhan: true },
   { key: "Isha", label: "العشاء", adhan: true }
 ];
+
+function getVoiceById(voiceId) {
+  var found = ADHAN_VOICES.find(function (vItem) { return vItem.id === voiceId; });
+  return found || ADHAN_VOICES[0];
+}
+
+function getPrayerLabelByKey(key) {
+  var found = PRAYER_NAMES.find(function (p) { return p.key === key; });
+  return found ? found.label : key;
+}
+
+function setPrayerAdhanVoice(prayerKey, voiceId) {
+  if (!(prayerKey in prayerAdhanVoices)) return;
+  prayerAdhanVoices[prayerKey] = voiceId;
+  sv();
+  var stEl = document.getElementById("adhanAlertStatus");
+  var vObj = getVoiceById(voiceId);
+  if (stEl) {
+    stEl.textContent = "تم حفظ صوت صلاة " + getPrayerLabelByKey(prayerKey) + ": " + vObj.name;
+  }
+}
+
+function playAdhanForPrayer(prayerKey) {
+  var audioEl = document.getElementById("adhanAudio");
+  var stEl = document.getElementById("adhanAlertStatus");
+  if (!audioEl) return;
+  var voiceId = prayerAdhanVoices[prayerKey] || "makkah";
+  var vObj = getVoiceById(voiceId);
+  var pLabel = getPrayerLabelByKey(prayerKey);
+
+  if (!vObj.url || voiceId === "silent") {
+    if (stEl) stEl.textContent = "صلاة " + pLabel + " مضبوطة على «صامت» حالياً.";
+    return;
+  }
+
+  audioEl.src = vObj.url;
+  audioEl.currentTime = 0;
+  var p = audioEl.play();
+  if (p && typeof p.then === "function") {
+    p.then(function () {
+      if (stEl) stEl.textContent = "جاري تشغيل صوت أذان " + pLabel + " (" + vObj.name + ").";
+    }).catch(function () {
+      if (stEl) stEl.textContent = "تعذر التشغيل التلقائي؛ اضغط زر التجربة أو تأكد من الاتصال بالإنترنت.";
+    });
+  }
+}
 
 function cleanTimeStr(raw) {
   if (!raw) return "--:--";
@@ -1514,21 +1585,6 @@ function toggleAdhanEnabled() {
   sv();
 }
 
-function playAdhanNow(labelText) {
-  var audioEl = document.getElementById("adhanAudio");
-  var stEl = document.getElementById("adhanAlertStatus");
-  if (!audioEl) return;
-  audioEl.currentTime = 0;
-  var p = audioEl.play();
-  if (p && typeof p.then === "function") {
-    p.then(function () {
-      if (stEl) stEl.textContent = "جاري تشغيل الأذان الآن (" + (labelText || "دخول الوقت") + ").";
-    }).catch(function () {
-      if (stEl) stEl.textContent = "المتصفح يتطلب ضغطة لتشغيل الصوت؛ اضغط «استماع للأذان» أو تأكد من الاتصال بالإنترنت.";
-    });
-  }
-}
-
 function stopAdhanAudio() {
   var audioEl = document.getElementById("adhanAudio");
   var stEl = document.getElementById("adhanAlertStatus");
@@ -1556,7 +1612,7 @@ function checkPrayerAdhanTrigger(timings) {
       var slotId = dayKey + "_" + p.key;
       if (lastPlayedAdhanSlot !== slotId) {
         lastPlayedAdhanSlot = slotId;
-        playAdhanNow("أذان " + p.label);
+        playAdhanForPrayer(p.key);
       }
       break;
     }
@@ -1671,9 +1727,25 @@ function renderPrayerTimes(timings) {
   PRAYER_NAMES.forEach(function (p) {
     var hm = cleanTimeStr(timings[p.key]);
     var isNext = (nextInfo && nextInfo.key === p.key);
+    var soundControlsHtml = "";
+    if (p.adhan) {
+      var selectedVoice = prayerAdhanVoices[p.key] || "makkah";
+      var optsHtml = "";
+      ADHAN_VOICES.forEach(function (vItem) {
+        var selAttr = (vItem.id === selectedVoice) ? " selected" : "";
+        optsHtml += "<option value=\"" + vItem.id + "\"" + selAttr + ">" + vItem.name + "</option>";
+      });
+      soundControlsHtml = "<div class=\"prayer-sound-row\">" +
+        "<select class=\"prayer-sound-select\" onchange=\"setPrayerAdhanVoice('" + p.key + "', this.value)\">" + optsHtml + "</select>" +
+        "<button type=\"button\" class=\"wall-mini-btn apply\" onclick=\"playAdhanForPrayer('" + p.key + "')\">🔊 تجربة</button>" +
+        "</div>";
+    }
     html += "<div class=\"prayer-row" + (isNext ? " next-prayer" : "") + "\">" +
-      "<span class=\"prayer-name\">" + p.label + "</span>" +
-      "<span class=\"prayer-time\">" + format12hArabic(hm) + "</span>" +
+      "<div class=\"prayer-row-top\">" +
+        "<span class=\"prayer-name\">" + p.label + "</span>" +
+        "<span class=\"prayer-time\">" + format12hArabic(hm) + "</span>" +
+      "</div>" +
+      soundControlsHtml +
       "</div>";
   });
   listEl.innerHTML = html;
