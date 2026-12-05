@@ -20,8 +20,8 @@ body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:
 body.paper-mode{background:#efe5cf;color:#1f180e}
 body.paper-mode .bg-shade{background:linear-gradient(180deg,rgba(244,235,214,.72) 0%,rgba(236,223,194,.78) 50%,rgba(226,210,175,.86) 100%)}
 body.paper-mode h1,body.paper-mode .phrase,body.paper-mode .info,body.paper-mode .inf,body.paper-mode .st-v,body.paper-mode .credit,body.paper-mode .goal-label{color:#7c5308;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua,body.paper-mode .goal-pct,body.paper-mode .date-strip{color:#261d12;text-shadow:none}
-body.paper-mode .date-strip{background:rgba(255,250,238,.74);border-color:rgba(139,94,10,.45)}
+body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua,body.paper-mode .goal-pct,body.paper-mode .date-strip,body.paper-mode .streak-badge{color:#261d12;text-shadow:none}
+body.paper-mode .date-strip,body.paper-mode .streak-badge{background:rgba(255,250,238,.74);border-color:rgba(139,94,10,.45)}
 body.paper-mode select{color:#1f180e;border-bottom-color:#8b5e0a;text-shadow:none}
 body.paper-mode .benefits-btn{background:rgba(255,250,238,.78);color:#6e4906;border-color:rgba(139,94,10,.55);text-shadow:none}
 body.paper-mode .mini{background:rgba(255,250,238,.72);color:#261d12;border-color:rgba(124,83,8,.4);text-shadow:none}
@@ -30,12 +30,15 @@ body.paper-mode .goal-box{background:rgba(255,250,238,.74);border-color:rgba(139
 body.paper-mode .goal-bar-bg{background:rgba(124,83,8,.18)}
 body.paper-mode .num{color:#1b140b;text-shadow:none}
 body.paper-mode .foot{border-top-color:rgba(124,83,8,.3)}
+body.focus-mode .top-actions,body.focus-mode .goal-box,body.focus-mode .foot,body.focus-mode .date-strip{opacity:.18;transition:opacity .25s ease}
+body.focus-mode .top-actions:hover,body.focus-mode .goal-box:hover,body.focus-mode .foot:hover{opacity:1}
 .bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transition:background-image .55s ease}
 .bg-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.44) 50%,rgba(0,0,0,.62) 100%)}
 .app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
 h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
 p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.date-strip{background:rgba(0,0,0,.34);border:1px solid rgba(247,213,116,.4);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,.92);align-self:center}
+.meta-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center}
+.date-strip,.streak-badge{background:rgba(0,0,0,.34);border:1px solid rgba(247,213,116,.4);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,.92)}
 .top-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:2px}
 .benefits-btn{background:rgba(0,0,0,.38);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.82rem;font-weight:700;padding:7px 13px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
 .benefits-btn:hover{background:rgba(247,213,116,.18)}
@@ -44,7 +47,7 @@ select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;colo
 select option{background:#1a1510;color:#fff}
 .phrase{font-family:'Amiri',Georgia,serif;font-size:2.55rem;font-weight:700;color:#f7d574;min-height:68px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,1)}
 .info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.salawat-msg{min-height:38px;margin-top:6px;padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(247,213,116,.55);font-family:'Amiri',Georgia,serif;font-size:1.35rem;font-weight:700;color:#ffe699;text-shadow:0 3px 14px rgba(0,0,0,1);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.salawat-msg{min-height:38px;margin-top:6px;padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(247,213,116,.55);font-family:'Amiri',Georgia,serif;font-size:1.3rem;font-weight:700;color:#ffe699;text-shadow:0 3px 14px rgba(0,0,0,1);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
 .salawat-msg.show{opacity:1;transform:translateY(0)}
 .num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:8px;text-shadow:0 4px 22px rgba(0,0,0,1)}
 .inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
@@ -199,7 +202,10 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
     <h1>المسبحة الإلكترونية</h1>
     <p class="sub">ألا بذكر الله تطمئن القلوب</p>
   </div>
-  <div id="dualDateStrip" class="date-strip">جاري ضبط التاريخ الهجري والميلادي...</div>
+  <div class="meta-badges">
+    <div id="dualDateStrip" class="date-strip">جاري ضبط التاريخ الهجري والميلادي...</div>
+    <div id="streakBadge" class="streak-badge">🔥 المواظبة: 0 يوم</div>
+  </div>
   <div class="top-actions">
     <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
     <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
@@ -211,6 +217,7 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
     <button id="qiblaBtn" type="button" class="benefits-btn">🧭 القبلة</button>
     <button id="wallpapersBtn" type="button" class="benefits-btn">🖼️ خلفيات إسلامية</button>
     <button id="themeModeBtn" type="button" class="benefits-btn" onclick="toggleThemeMode()">☀️ وضع ورقي</button>
+    <button id="shareAppBtn" type="button" class="benefits-btn" onclick="shareTasbeehSite()">📤 مشاركة المسبحة</button>
   </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
@@ -256,6 +263,8 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
   <div class="row2">
     <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
     <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
+    <button id="focusBtn" class="mini" type="button" onclick="toggleFocusWakeLock()">🕯️ إبقاء الشاشة: مغلق</button>
+    <button type="button" class="mini" onclick="shareTasbeehSite()">🔗 نسخ رابط السبحة</button>
   </div>
   <div class="stats">
     <div><div class="st-l">إجمالي اليوم</div><div id="td" class="st-v">0</div></div>
@@ -651,6 +660,11 @@ var dailyGoal = 100;
 var adhanEnabled = true;
 var lastPlayedAdhanSlot = "";
 var tasbeehPanelOpen = false;
+var streakDays = 0;
+var lastActiveDayStr = "";
+var goalNotifiedDayStr = "";
+var wakeLockSentinel = null;
+var focusWakeOn = false;
 
 /* أصوات الأذان لكل صلاة */
 var ADHAN_VOICES = [
@@ -675,6 +689,17 @@ var bgs = [
   ["ساحة الحرم", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1920&q=92"]
 ];
 
+function getLocalDayKey(dateObj) {
+  var dt = dateObj || new Date();
+  return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+}
+
+function getYesterdayDayKey() {
+  var dt = new Date();
+  dt.setDate(dt.getDate() - 1);
+  return getLocalDayKey(dt);
+}
+
 try {
   var o = JSON.parse(localStorage.getItem("mh_haram_silent_33") || "null");
   if (o) {
@@ -690,6 +715,9 @@ try {
     if (o.dailyGoal && +o.dailyGoal > 0) dailyGoal = +o.dailyGoal;
     if ("adhanEnabled" in o) adhanEnabled = !!o.adhanEnabled;
     if ("tasbeehPanelOpen" in o) tasbeehPanelOpen = !!o.tasbeehPanelOpen;
+    if ("streakDays" in o) streakDays = Math.max(0, +o.streakDays || 0);
+    if (o.lastActiveDayStr) lastActiveDayStr = String(o.lastActiveDayStr);
+    if (o.goalNotifiedDayStr) goalNotifiedDayStr = String(o.goalNotifiedDayStr);
     if (o.prayerAdhanVoices) {
       for (var pk in o.prayerAdhanVoices) {
         if (pk in prayerAdhanVoices) prayerAdhanVoices[pk] = String(o.prayerAdhanVoices[pk]);
@@ -697,6 +725,18 @@ try {
     }
   }
 } catch (e) {}
+
+/* إعادة ضبط عداد اليوم إذا تغير اليوم التقويمي */
+(function checkCalendarDayRollover() {
+  var todayKey = getLocalDayKey();
+  if (lastActiveDayStr && lastActiveDayStr !== todayKey) {
+    if (lastActiveDayStr !== getYesterdayDayKey() && td === 0) {
+      streakDays = 0;
+    }
+    td = 0;
+    s33 = 0;
+  }
+})();
 
 function sv() {
   try {
@@ -708,9 +748,40 @@ function sv() {
       dailyGoal: dailyGoal,
       adhanEnabled: adhanEnabled,
       tasbeehPanelOpen: tasbeehPanelOpen,
+      streakDays: streakDays,
+      lastActiveDayStr: lastActiveDayStr,
+      goalNotifiedDayStr: goalNotifiedDayStr,
       prayerAdhanVoices: prayerAdhanVoices
     }));
   } catch (e) {}
+}
+
+function registerDailyStreakActivity() {
+  var todayKey = getLocalDayKey();
+  if (lastActiveDayStr === todayKey) return;
+  if (lastActiveDayStr === getYesterdayDayKey()) {
+    streakDays = Math.max(1, streakDays + 1);
+  } else {
+    streakDays = 1;
+  }
+  lastActiveDayStr = todayKey;
+}
+
+function updateStreakUI() {
+  var badge = document.getElementById("streakBadge");
+  if (!badge) return;
+  badge.textContent = "🔥 المواظبة: " + streakDays + (streakDays === 1 ? " يوم" : " أيام");
+}
+
+function showBannerMessage(msgText, durationMs) {
+  var box = document.getElementById("salawatMsg");
+  if (!box) return;
+  box.textContent = msgText;
+  box.classList.add("show");
+  clearTimeout(salawatTimer);
+  salawatTimer = setTimeout(function () {
+    box.classList.remove("show");
+  }, durationMs || 4500);
 }
 
 function updateTasbeehPanelUI() {
@@ -729,6 +800,74 @@ function toggleTasbeehPanel() {
   tasbeehPanelOpen = !tasbeehPanelOpen;
   updateTasbeehPanelUI();
   sv();
+}
+
+/* إبقاء الشاشة مضاءة ووضع التركيز */
+function updateFocusWakeUI() {
+  var btn = document.getElementById("focusBtn");
+  if (focusWakeOn) {
+    document.body.classList.add("focus-mode");
+    if (btn) {
+      btn.textContent = "🕯️ إبقاء الشاشة: مفعل";
+      btn.className = "mini on";
+    }
+  } else {
+    document.body.classList.remove("focus-mode");
+    if (btn) {
+      btn.textContent = "🕯️ إبقاء الشاشة: مغلق";
+      btn.className = "mini";
+    }
+  }
+}
+
+function requestWakeLockIfPossible() {
+  if (!focusWakeOn || !("wakeLock" in navigator)) return;
+  navigator.wakeLock.request("screen")
+    .then(function (sentinel) {
+      wakeLockSentinel = sentinel;
+    })
+    .catch(function () {});
+}
+
+function releaseWakeLockIfPossible() {
+  if (wakeLockSentinel) {
+    wakeLockSentinel.release().catch(function () {});
+    wakeLockSentinel = null;
+  }
+}
+
+function toggleFocusWakeLock() {
+  focusWakeOn = !focusWakeOn;
+  updateFocusWakeUI();
+  if (focusWakeOn) {
+    requestWakeLockIfPossible();
+    showBannerMessage("تم تفعيل وضع التركيز وإبقاء الشاشة مضاءة أثناء الذكر", 3200);
+  } else {
+    releaseWakeLockIfPossible();
+  }
+}
+
+/* مشاركة رابط المسبحة */
+function shareTasbeehSite() {
+  var shareUrl = window.location.href || "https://diefa4641-ui.github.io/tasbeeh-site/";
+  var shareText = "المسبحة الإلكترونية — أذكار وتسبيح والقرآن ومواقيت الصلاة: " + shareUrl;
+  if (navigator.share) {
+    navigator.share({
+      title: "المسبحة الإلكترونية",
+      text: "مسبحة إلكترونية للذكر والتسبيح مع القرآن ومواقيت الصلاة",
+      url: shareUrl
+    }).catch(function () {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareText).then(function () {
+      showBannerMessage("تم نسخ رابط المسبحة بنجاح؛ شاركه مع من تحب", 3500);
+    }).catch(function () {
+      showBannerMessage(shareUrl, 4500);
+    });
+  } else {
+    showBannerMessage(shareUrl, 4500);
+  }
 }
 
 /* التاريخ الهجري والميلادي */
@@ -830,34 +969,38 @@ function up() {
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
   updateTasbeehPanelUI();
+  updateStreakUI();
   updateDualDateUI();
   updateGoalUI();
   applyThemeMode();
+  updateFocusWakeUI();
   sv();
-}
-
-function showSalawatSentence() {
-  var box = document.getElementById("salawatMsg");
-  if (!box) return;
-  box.classList.add("show");
-  clearTimeout(salawatTimer);
-  salawatTimer = setTimeout(function () {
-    box.classList.remove("show");
-  }, 4500);
 }
 
 function add() {
   c[d] = (c[d] || 0) + 1;
   td++;
   s33++;
+  registerDailyStreakActivity();
+
+  var todayKey = getLocalDayKey();
+  var justCompletedGoal = (td >= dailyGoal && goalNotifiedDayStr !== todayKey);
+  if (justCompletedGoal) {
+    goalNotifiedDayStr = todayKey;
+    showBannerMessage("ما شاء الله! أتممت وردك اليومي (" + dailyGoal + ") 🌿", 4500);
+    if (v && navigator.vibrate) try { navigator.vibrate([60, 50, 60, 50, 80]); } catch (e) {}
+  }
+
   if (s33 >= STEP) {
     s33 = 0;
     if (!customWallpaperUrl) {
       bi = (bi + 1) % bgs.length;
     }
-    showSalawatSentence();
+    if (!justCompletedGoal) {
+      showBannerMessage("اللهم صلِّ وسلم على نبينا محمد ﷺ", 4500);
+    }
     if (v && navigator.vibrate) try { navigator.vibrate([45, 60, 45]); } catch (e) {}
-  } else {
+  } else if (!justCompletedGoal) {
     if (v && navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
   }
   up();
@@ -1636,7 +1779,7 @@ function stopAdhanAudio() {
 function checkPrayerAdhanTrigger(timings) {
   if (!adhanEnabled || !timings) return;
   var now = new Date();
-  var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+  var dayKey = getLocalDayKey(now);
   var nowMin = now.getHours() * 60 + now.getMinutes();
 
   for (var i = 0; i < PRAYER_NAMES.length; i++) {
@@ -1814,7 +1957,7 @@ function startPrayerCountdown() {
   prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
 }
 
-/* مراقبة المواقيت والأذان في الخلفية والعودة للتبويب */
+/* مراقبة المواقيت والأذان والشاشة عند العودة للتبويب */
 (function initBackgroundPrayerWatcher() {
   try {
     var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
@@ -1826,9 +1969,12 @@ function startPrayerCountdown() {
 
   document.addEventListener("visibilitychange", function () {
     updateDualDateUI();
-    if (!document.hidden && currentTimings) {
-      renderPrayerTimes(currentTimings);
-      updatePrayerCountdownUI();
+    if (!document.hidden) {
+      if (focusWakeOn) requestWakeLockIfPossible();
+      if (currentTimings) {
+        renderPrayerTimes(currentTimings);
+        updatePrayerCountdownUI();
+      }
     }
   });
 })();
