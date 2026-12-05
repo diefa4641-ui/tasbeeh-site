@@ -13,7 +13,8 @@ body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:
 body.paper-mode{background:#efe5cf;color:#1f180e}
 body.paper-mode .bg-shade{background:linear-gradient(180deg,rgba(244,235,214,.72) 0%,rgba(236,223,194,.78) 50%,rgba(226,210,175,.86) 100%)}
 body.paper-mode h1,body.paper-mode .phrase,body.paper-mode .info,body.paper-mode .inf,body.paper-mode .st-v,body.paper-mode .credit,body.paper-mode .goal-label{color:#7c5308;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua,body.paper-mode .goal-pct{color:#261d12;text-shadow:none}
+body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua,body.paper-mode .goal-pct,body.paper-mode .date-strip{color:#261d12;text-shadow:none}
+body.paper-mode .date-strip{background:rgba(255,250,238,.74);border-color:rgba(139,94,10,.45)}
 body.paper-mode select{color:#1f180e;border-bottom-color:#8b5e0a;text-shadow:none}
 body.paper-mode .benefits-btn{background:rgba(255,250,238,.78);color:#6e4906;border-color:rgba(139,94,10,.55);text-shadow:none}
 body.paper-mode .mini{background:rgba(255,250,238,.72);color:#261d12;border-color:rgba(124,83,8,.4);text-shadow:none}
@@ -27,6 +28,7 @@ body.paper-mode .foot{border-top-color:rgba(124,83,8,.3)}
 .app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
 h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
 p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.date-strip{background:rgba(0,0,0,.34);border:1px solid rgba(247,213,116,.4);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,.92);align-self:center}
 .top-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:2px}
 .benefits-btn{background:rgba(0,0,0,.38);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.82rem;font-weight:700;padding:7px 13px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
 .benefits-btn:hover{background:rgba(247,213,116,.18)}
@@ -136,11 +138,14 @@ select option{background:#1a1510;color:#fff}
 .salah-text{font-family:'Amiri',Georgia,serif;font-size:1.22rem;line-height:1.85;color:#fff;margin-bottom:6px}
 .salah-note{font-size:.8rem;color:#d8cfa8;line-height:1.55}
 
-/* مواقيت الصلاة والقبلة */
+/* مواقيت الصلاة والأذان والقبلة */
 .prayer-next-box{background:rgba(247,213,116,.12);border:1px solid rgba(247,213,116,.4);border-radius:12px;padding:11px 12px;margin-bottom:12px;text-align:center}
 .prayer-next-title{font-size:.82rem;color:#e6e0d2}
 .prayer-next-name{font-size:1.15rem;font-weight:800;color:#f7d574;margin:2px 0}
 .prayer-next-timer{font-size:.86rem;color:#ffe699;font-weight:700}
+.adhan-panel{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.adhan-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.adhan-btn-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .prayer-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.18)}
 .prayer-row.next-prayer{border-color:#f7d574;background:rgba(247,213,116,.16)}
 .prayer-name{font-weight:800;color:#f7d574;font-size:.94rem}
@@ -178,6 +183,7 @@ select option{background:#1a1510;color:#fff}
     <h1>المسبحة الإلكترونية</h1>
     <p class="sub">ألا بذكر الله تطمئن القلوب</p>
   </div>
+  <div id="dualDateStrip" class="date-strip">جاري ضبط التاريخ الهجري والميلادي...</div>
   <div class="top-actions">
     <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
     <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
@@ -497,18 +503,33 @@ select option{background:#1a1510;color:#fff}
   </div>
 </div>
 
-<!-- نافذة مواقيت الصلاة حسب الموقع الجغرافي -->
+<!-- نافذة مواقيت الصلاة والأذان والتاريخ -->
 <div id="prayerTimesModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'prayerTimesModal')">
   <div class="benefits-card" onclick="event.stopPropagation()">
     <div class="benefits-header">
-      <h3>مواقيت الصلاة</h3>
+      <h3>مواقيت الصلاة والأذان</h3>
       <button type="button" class="close-btn" onclick="toggleModal('prayerTimesModal', false)">✕</button>
     </div>
+
+    <div id="modalDateInfo" class="prayer-status" style="color:#ffe699;font-weight:700"></div>
 
     <div class="prayer-next-box">
       <div class="prayer-next-title">الصلاة القادمة</div>
       <div id="nextPrayerName" class="prayer-next-name">جاري التحديد...</div>
       <div id="nextPrayerCountdown" class="prayer-next-timer">--:--</div>
+    </div>
+
+    <div class="adhan-panel">
+      <div class="adhan-row">
+        <span class="ghazwa-label" style="font-size:.86rem">تنبيه وصوت الأذان عند دخول الوقت:</span>
+        <button id="adhanToggleBtn" type="button" class="wall-mini-btn apply" onclick="toggleAdhanEnabled()">الأذان: مفعل</button>
+      </div>
+      <div id="adhanAlertStatus" class="salah-note" style="margin-bottom:8px">يراقب المواقيت باستمرار في الخلفية أثناء فتح التطبيق.</div>
+      <div class="adhan-btn-group">
+        <button type="button" class="wall-mini-btn apply" onclick="playAdhanNow('تجربة الأذان')">🔊 استماع للأذان</button>
+        <button type="button" class="wall-mini-btn" onclick="stopAdhanAudio()">⏹ إيقاف الأذان</button>
+      </div>
+      <audio id="adhanAudio" preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"></audio>
     </div>
 
     <div id="prayerLocationStatus" class="prayer-status">يتم تحديد موقعك لحساب المواقيت بدقة...</div>
@@ -608,6 +629,8 @@ var paperThemeOn = false;
 var customWallpaperUrl = "";
 var customWallpaperTitle = "";
 var dailyGoal = 100;
+var adhanEnabled = true;
+var lastPlayedAdhanSlot = "";
 
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1920&q=92"],
@@ -629,6 +652,7 @@ try {
     if (o.customWallpaperUrl) customWallpaperUrl = String(o.customWallpaperUrl);
     if (o.customWallpaperTitle) customWallpaperTitle = String(o.customWallpaperTitle);
     if (o.dailyGoal && +o.dailyGoal > 0) dailyGoal = +o.dailyGoal;
+    if ("adhanEnabled" in o) adhanEnabled = !!o.adhanEnabled;
   }
 } catch (e) {}
 
@@ -639,9 +663,45 @@ function sv() {
       paperThemeOn: paperThemeOn,
       customWallpaperUrl: customWallpaperUrl,
       customWallpaperTitle: customWallpaperTitle,
-      dailyGoal: dailyGoal
+      dailyGoal: dailyGoal,
+      adhanEnabled: adhanEnabled
     }));
   } catch (e) {}
+}
+
+/* التاريخ الهجري والميلادي */
+function formatHijriAndGregorianDate() {
+  var now = new Date();
+  var gregorianStr = "";
+  var hijriStr = "";
+  try {
+    gregorianStr = new Intl.DateTimeFormat("ar-EG", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(now);
+  } catch (e) {
+    gregorianStr = now.toLocaleDateString("ar-EG");
+  }
+  try {
+    hijriStr = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(now);
+  } catch (e) {
+    hijriStr = "";
+  }
+  return hijriStr ? (hijriStr + " · " + gregorianStr) : gregorianStr;
+}
+
+function updateDualDateUI() {
+  var txt = formatHijriAndGregorianDate();
+  var strip = document.getElementById("dualDateStrip");
+  if (strip) strip.textContent = txt;
+  var modalDate = document.getElementById("modalDateInfo");
+  if (modalDate) modalDate.textContent = "التاريخ اليوم: " + txt;
 }
 
 function tot() {
@@ -707,6 +767,7 @@ function up() {
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
+  updateDualDateUI();
   updateGoalUI();
   applyThemeMode();
   sv();
@@ -1410,18 +1471,18 @@ function updateQuranAudio() {
   audioEl.src = baseUrl + padded + ".mp3";
 }
 
-/* مواقيت الصلاة حسب الموقع الجغرافي */
+/* مواقيت الصلاة والأذان والعمل في الخلفية */
 var PRAYER_STORAGE_KEY = "mh_tasbeeh_prayer_times_v1";
 var currentTimings = null;
 var prayerCountdownTimer = null;
 
 var PRAYER_NAMES = [
-  { key: "Fajr", label: "الفجر" },
-  { key: "Sunrise", label: "الشروق" },
-  { key: "Dhuhr", label: "الظهر" },
-  { key: "Asr", label: "العصر" },
-  { key: "Maghrib", label: "المغرب" },
-  { key: "Isha", label: "العشاء" }
+  { key: "Fajr", label: "الفجر", adhan: true },
+  { key: "Sunrise", label: "الشروق", adhan: false },
+  { key: "Dhuhr", label: "الظهر", adhan: true },
+  { key: "Asr", label: "العصر", adhan: true },
+  { key: "Maghrib", label: "المغرب", adhan: true },
+  { key: "Isha", label: "العشاء", adhan: true }
 ];
 
 function cleanTimeStr(raw) {
@@ -1441,7 +1502,70 @@ function format12hArabic(hm) {
   return h12 + ":" + min + " " + period;
 }
 
+function updateAdhanButtonUI() {
+  var btn = document.getElementById("adhanToggleBtn");
+  if (!btn) return;
+  btn.textContent = adhanEnabled ? "الأذان: مفعل" : "الأذان: متوقف";
+}
+
+function toggleAdhanEnabled() {
+  adhanEnabled = !adhanEnabled;
+  updateAdhanButtonUI();
+  sv();
+}
+
+function playAdhanNow(labelText) {
+  var audioEl = document.getElementById("adhanAudio");
+  var stEl = document.getElementById("adhanAlertStatus");
+  if (!audioEl) return;
+  audioEl.currentTime = 0;
+  var p = audioEl.play();
+  if (p && typeof p.then === "function") {
+    p.then(function () {
+      if (stEl) stEl.textContent = "جاري تشغيل الأذان الآن (" + (labelText || "دخول الوقت") + ").";
+    }).catch(function () {
+      if (stEl) stEl.textContent = "المتصفح يتطلب ضغطة لتشغيل الصوت؛ اضغط «استماع للأذان» أو تأكد من الاتصال بالإنترنت.";
+    });
+  }
+}
+
+function stopAdhanAudio() {
+  var audioEl = document.getElementById("adhanAudio");
+  var stEl = document.getElementById("adhanAlertStatus");
+  if (audioEl) {
+    audioEl.pause();
+    audioEl.currentTime = 0;
+  }
+  if (stEl) stEl.textContent = "تم إيقاف صوت الأذان.";
+}
+
+function checkPrayerAdhanTrigger(timings) {
+  if (!adhanEnabled || !timings) return;
+  var now = new Date();
+  var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+  var nowMin = now.getHours() * 60 + now.getMinutes();
+
+  for (var i = 0; i < PRAYER_NAMES.length; i++) {
+    var p = PRAYER_NAMES[i];
+    if (!p.adhan) continue;
+    var hm = cleanTimeStr(timings[p.key]);
+    var parts = hm.split(":");
+    if (parts.length < 2) continue;
+    var pMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (nowMin >= pMin && nowMin <= pMin + 2) {
+      var slotId = dayKey + "_" + p.key;
+      if (lastPlayedAdhanSlot !== slotId) {
+        lastPlayedAdhanSlot = slotId;
+        playAdhanNow("أذان " + p.label);
+      }
+      break;
+    }
+  }
+}
+
 function initPrayerTimesIfNeeded() {
+  updateAdhanButtonUI();
+  updateDualDateUI();
   try {
     var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
     if (saved && saved.timings) {
@@ -1558,6 +1682,7 @@ function renderPrayerTimes(timings) {
 
 function updatePrayerCountdownUI() {
   if (!currentTimings) return;
+  checkPrayerAdhanTrigger(currentTimings);
   var info = getNextPrayerInfo(currentTimings);
   var nameEl = document.getElementById("nextPrayerName");
   var timerEl = document.getElementById("nextPrayerCountdown");
@@ -1578,6 +1703,25 @@ function startPrayerCountdown() {
   updatePrayerCountdownUI();
   prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
 }
+
+/* مراقبة المواقيت والأذان في الخلفية والعودة للتبويب */
+(function initBackgroundPrayerWatcher() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
+    if (saved && saved.timings) {
+      currentTimings = saved.timings;
+      startPrayerCountdown();
+    }
+  } catch (e) {}
+
+  document.addEventListener("visibilitychange", function () {
+    updateDualDateUI();
+    if (!document.hidden && currentTimings) {
+      renderPrayerTimes(currentTimings);
+      updatePrayerCountdownUI();
+    }
+  });
+})();
 
 /* حساب اتجاه القبلة */
 var KAABA_LAT = 21.4225;
