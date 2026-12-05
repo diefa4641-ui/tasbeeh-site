@@ -1,373 +1,278 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المسبحة الإلكترونية</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#121212" />
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16120e">
+<link rel="manifest" href="./manifest.json">
+<title>المسبحة الإلكترونية | تصميم أحمد ضيف</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:#16120e;position:relative;overflow-x:hidden}
+.bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transition:background-image .55s ease}
+.bg-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.44) 50%,rgba(0,0,0,.62) 100%)}
+.app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
+h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
+p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.benefits-btn{align-self:center;background:rgba(0,0,0,.36);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.86rem;font-weight:700;padding:7px 16px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
+.benefits-btn:hover{background:rgba(247,213,116,.18)}
+.benefits-btn:active{transform:scale(.96)}
+select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+select option{background:#1a1510;color:#fff}
+.phrase{font-family:'Amiri',Georgia,serif;font-size:2.55rem;font-weight:700;color:#f7d574;min-height:68px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,1)}
+.info{font-size:.82rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.salawat-msg{min-height:38px;margin-top:6px;padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(247,213,116,.55);font-family:'Amiri',Georgia,serif;font-size:1.35rem;font-weight:700;color:#ffe699;text-shadow:0 3px 14px rgba(0,0,0,1);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.salawat-msg.show{opacity:1;transform:translateY(0)}
+.num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:8px;text-shadow:0 4px 22px rgba(0,0,0,1)}
+.inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.tap{width:70%;max-width:250px;align-self:center;padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
+.tap:active{transform:scale(.97)}
+.kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.86rem;font-weight:700;padding:10px 8px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.mini.on{border-color:#f7d574;background:rgba(247,213,116,.24);color:#f7d574}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
+.st-l{font-size:.82rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.st-v{font-size:1.35rem;font-weight:800;color:#f7d574;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.foot{width:100%;max-width:460px;position:relative;z-index:1;text-align:center;padding-top:16px;margin-top:10px;border-top:1px solid rgba(247,213,116,.35)}
+.credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
+.dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1f1a10 0%, #121212 65%);
-      color: #f5f5f5;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 420px;
-      background: #181818;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-      text-align: center;
-    }
-
-    .app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .app-title {
-      margin: 0;
-      font-size: 20px;
-      color: #e5c158;
-    }
-
-    .benefits-btn {
-      background: linear-gradient(135deg, #d4af37, #b8860b);
-      color: #121212;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 22px;
-      font-size: 13.5px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
-      transition: transform 0.15s ease;
-    }
-
-    .benefits-btn:active {
-      transform: scale(0.96);
-    }
-
-    .dhikr-select {
-      width: 100%;
-      background: #232323;
-      color: #f5f5f5;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 16px;
-      margin-bottom: 20px;
-      outline: none;
-    }
-
-    .counter-ring {
-      width: 190px;
-      height: 190px;
-      margin: 0 auto 22px;
-      border-radius: 50%;
-      background: #202020;
-      border: 3px solid rgba(212, 175, 55, 0.55);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .counter-label {
-      font-size: 13px;
-      color: #b8b8b8;
-      margin-bottom: 6px;
-    }
-
-    .counter-value {
-      font-size: 48px;
-      font-weight: bold;
-      color: #e5c158;
-      line-height: 1.1;
-    }
-
-    .tasbeeh-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #e5c158, #c59b27);
-      color: #121212;
-      border: none;
-      border-radius: 18px;
-      padding: 16px;
-      font-size: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
-      transition: transform 0.12s ease;
-      margin-bottom: 12px;
-    }
-
-    .tasbeeh-btn:active {
-      transform: scale(0.98);
-    }
-
-    .reset-btn {
-      width: 100%;
-      background: transparent;
-      color: #cccccc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 11px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    /* نافذة فوائد الذكر */
-    .benefits-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      direction: rtl;
-    }
-
-    .benefits-modal.active {
-      display: flex;
-    }
-
-    .benefits-card {
-      background: #1a1a1a;
-      color: #f5f5f5;
-      width: 100%;
-      max-width: 440px;
-      max-height: 82vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      text-align: right;
-    }
-
-    .benefits-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .benefits-header h3 {
-      margin: 0;
-      color: #e5c158;
-      font-size: 18px;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .benefits-intro {
-      background: rgba(212, 175, 55, 0.1);
-      border-right: 3px solid #d4af37;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 14px;
-      color: #e6e6e6;
-    }
-
-    .dhikr-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dhikr-item {
-      background: #242424;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .dhikr-item h4 {
-      margin: 0 0 5px;
-      color: #e5c158;
-      font-size: 16px;
-    }
-
-    .dhikr-item p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #cccccc;
-    }
-  </style>
+/* نافذة فوائد الذكر */
+.benefits-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;justify-content:center;align-items:center;padding:16px;direction:rtl}
+.benefits-modal.active{display:flex}
+.benefits-card{background:#18140f;color:#fff;width:100%;max-width:440px;max-height:82vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
+.benefits-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(247,213,116,.22);padding-bottom:10px;margin-bottom:12px}
+.benefits-header h3{margin:0;color:#f7d574;font-size:1.15rem;font-family:'Amiri',Georgia,serif}
+.close-btn{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+.benefits-intro{background:rgba(247,213,116,.1);border-right:3px solid #f7d574;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.65;margin-bottom:14px;color:#faf6eb}
+.dhikr-list{display:flex;flex-direction:column;gap:10px}
+.dhikr-item{background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(247,213,116,.18)}
+.dhikr-item h4{margin:0 0 5px;color:#f7d574;font-size:1rem}
+.dhikr-item p{margin:0;font-size:.86rem;line-height:1.65;color:#e6e0d2}
+</style>
 </head>
 <body>
-  <main class="app-container">
-    <div class="app-header">
-      <h1 class="app-title">المسبحة الإلكترونية</h1>
-      <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
-    </div>
-
-    <select id="dhikrSelect" class="dhikr-select" aria-label="اختر الذكر">
-      <option value="سبحان الله">سبحان الله</option>
-      <option value="الحمد لله">الحمد لله</option>
-      <option value="لا إله إلا الله">لا إله إلا الله</option>
-      <option value="الله أكبر">الله أكبر</option>
-      <option value="أستغفر الله">أستغفر الله</option>
-      <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+<div id="bgPhoto" class="bg-photo"></div>
+<div class="bg-shade"></div>
+<main class="app">
+  <div>
+    <h1>المسبحة الإلكترونية</h1>
+    <p class="sub">ألا بذكر الله تطمئن القلوب</p>
+  </div>
+  <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
+  <div>
+    <select id="sel" onchange="chg(this.value)">
+      <option>سبحان الله</option>
+      <option>الحمد لله</option>
+      <option>الله أكبر</option>
+      <option>أستغفر الله العظيم</option>
+      <option>لا إله إلا الله وحده لا شريك له</option>
+      <option>لا حول ولا قوة إلا بالله</option>
+      <option>اللهم صلِّ وسلم على نبينا محمد</option>
     </select>
+  </div>
+  <div id="ph" class="phrase">سبحان الله</div>
+  <div id="bgI" class="info">الكعبة المشرفة · تبديل كل 33 (0/33)</div>
+  <div id="salawatMsg" class="salawat-msg">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
+  <div>
+    <div id="n" class="num">0</div>
+    <div class="inf">∞</div>
+  </div>
+  <button class="tap" type="button" onclick="add()">سبّح الآن</button>
+  <div class="kbd">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
+  <div class="row2">
+    <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
+    <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
+  </div>
+  <div class="stats">
+    <div><div class="st-l">إجمالي اليوم</div><div id="td" class="st-v">0</div></div>
+    <div><div class="st-l">إجمالي كل الأذكار</div><div id="gr" class="st-v">0</div></div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="credit">تصميم وتطوير : أحمد ضيف</div>
+  <p class="dua">اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.</p>
+</footer>
 
-    <div class="counter-ring">
-      <span class="counter-label">عدد التسبيحات</span>
-      <span id="counterValue" class="counter-value">0</span>
+<!-- نافذة فوائد الذكر -->
+<div id="benefitsModal" class="benefits-modal" onclick="closeBenefits(event)">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>فضل الذكر وفوائده</h3>
+      <button type="button" class="close-btn" onclick="toggleBenefits(false)">✕</button>
     </div>
 
-    <button id="tasbeehBtn" type="button" class="tasbeeh-btn">سبّح الآن</button>
-    <button id="resetBtn" type="button" class="reset-btn">تصفير العداد</button>
-  </main>
+    <p class="benefits-intro">
+      <strong>«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</strong><br>
+      الذكر زاد القلب وراحة البال، وأيسر عبادة تملأ وقتك بالبركة والأجر أينما كنت.
+    </p>
 
-  <!-- نافذة فوائد الذكر -->
-  <div id="benefitsModal" class="benefits-modal" onclick="closeBenefits(event)">
-    <div class="benefits-card" onclick="event.stopPropagation()">
-      <div class="benefits-header">
-        <h3>فضل الذكر وفوائده</h3>
-        <button type="button" class="close-btn" onclick="toggleBenefits(false)">✕</button>
+    <div class="dhikr-list">
+      <div class="dhikr-item">
+        <h4>سبحان الله</h4>
+        <p>تنزيه لله عن كل نقص؛ تريح القلب وقت الضيق، وتغرس لك نخلة في الجنة، وتجدد صلتك بالله في وسط الزحام.</p>
       </div>
 
-      <p class="benefits-intro">
-        <strong>«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</strong><br />
-        الذكر زاد القلب وراحة البال، وأيسر عبادة تملأ وقتك بالبركة والأجر أينما كنت.
-      </p>
+      <div class="dhikr-item">
+        <h4>الحمد لله</h4>
+        <p>شكر ورضا بنعم الله؛ تملأ الميزان، وتزيد البركة في الرزق، وتبدّل شعور الضيق بالامتنان.</p>
+      </div>
 
-      <div class="dhikr-list">
-        <div class="dhikr-item">
-          <h4>سبحان الله</h4>
-          <p>تنزيه لله عن كل نقص؛ تريح القلب وقت الضيق، وتغرس لك نخلة في الجنة، وتجدد صلتك بالله في وسط الزحام.</p>
-        </div>
+      <div class="dhikr-item">
+        <h4>الله أكبر</h4>
+        <p>تعظيم لله فوق كل هم أو خوف؛ تصغّر في عينك أي مشكلة وتمنحك الطمأنينة والقوة.</p>
+      </div>
 
-        <div class="dhikr-item">
-          <h4>الحمد لله</h4>
-          <p>شكر ورضا بنعم الله؛ تملأ الميزان، وتزيد البركة في الرزق، وتبدّل شعور الضيق بالامتنان.</p>
-        </div>
+      <div class="dhikr-item">
+        <h4>أستغفر الله العظيم</h4>
+        <p>طلب للمغفرة وتطهير للقلب؛ تفتح أبواب الفرج والرزق وتشرح الصدر.</p>
+      </div>
 
-        <div class="dhikr-item">
-          <h4>لا إله إلا الله</h4>
-          <p>أعظم الذكر وأصل التوحيد؛ تجدد الإيمان في القلب وتمنحك اليقين والسكينة.</p>
-        </div>
+      <div class="dhikr-item">
+        <h4>لا إله إلا الله وحده لا شريك له</h4>
+        <p>أعظم الذكر وأصل التوحيد؛ تجدد الإيمان في القلب وتمنحك اليقين والسكينة.</p>
+      </div>
 
-        <div class="dhikr-item">
-          <h4>الله أكبر</h4>
-          <p>تعظيم لله فوق كل هم أو خوف؛ تصغّر في عينك أي مشكلة وتمنحك الطمأنينة والقوة.</p>
-        </div>
+      <div class="dhikr-item">
+        <h4>لا حول ولا قوة إلا بالله</h4>
+        <p>تفويض الأمر لله واستعانة به؛ كنز من كنوز الجنة وتعينك على تحمل المشاق.</p>
+      </div>
 
-        <div class="dhikr-item">
-          <h4>أستغفر الله</h4>
-          <p>طلب للمغفرة وتطهير للقلب؛ تفتح أبواب الفرج والرزق وتشرح الصدر.</p>
-        </div>
-
-        <div class="dhikr-item">
-          <h4>لا حول ولا قوة إلا بالله</h4>
-          <p>تفويض الأمر لله واستعانة به؛ كنز من كنوز الجنة وتعينك على تحمل المشاق.</p>
-        </div>
+      <div class="dhikr-item">
+        <h4>اللهم صلِّ وسلم على نبينا محمد</h4>
+        <p>سبب لصلاة الله عليك ورحمته، وتفريج للهموم، وزيادة في القرب والمحبة للنبي ﷺ.</p>
       </div>
     </div>
   </div>
+</div>
 
-  <script>
-    const STORAGE_KEY = "tasbeeh_counts_v1";
-    let counts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+<script>
+var STEP = 33;
+var d = "سبحان الله";
+var c = {
+  "سبحان الله": 0,
+  "الحمد لله": 0,
+  "الله أكبر": 0,
+  "أستغفر الله العظيم": 0,
+  "لا إله إلا الله وحده لا شريك له": 0,
+  "لا حول ولا قوة إلا بالله": 0,
+  "اللهم صلِّ وسلم على نبينا محمد": 0
+};
+var td = 0, s33 = 0, bi = 0, v = 1, salawatTimer = null;
 
-    const dhikrSelect = document.getElementById("dhikrSelect");
-    const counterValue = document.getElementById("counterValue");
-    const tasbeehBtn = document.getElementById("tasbeehBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const benefitsBtn = document.getElementById("benefitsBtn");
-    const benefitsModal = document.getElementById("benefitsModal");
+var bgs = [
+  ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
+  ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=85"],
+  ["القبة", "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=85"],
+  ["ساحة الحرم", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=85"]
+];
 
-    function saveCounts() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
-    }
+try {
+  var o = JSON.parse(localStorage.getItem("mh_haram_silent_33") || "null");
+  if (o) {
+    if (o.c) for (var k in o.c) if (k in c) c[k] = +o.c[k] || 0;
+    if (o.d && (o.d in c)) d = o.d;
+    td = +o.td || 0;
+    s33 = (+o.s33 || 0) % STEP;
+    bi = (+o.bi || 0) % bgs.length;
+    if ("v" in o) v = +o.v;
+  }
+} catch (e) {}
 
-    function renderCount() {
-      const currentDhikr = dhikrSelect.value;
-      counterValue.textContent = counts[currentDhikr] || 0;
-    }
+function sv() {
+  try {
+    localStorage.setItem("mh_haram_silent_33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v }));
+  } catch (e) {}
+}
 
-    tasbeehBtn.addEventListener("click", () => {
-      const currentDhikr = dhikrSelect.value;
-      counts[currentDhikr] = (counts[currentDhikr] || 0) + 1;
-      saveCounts();
-      renderCount();
-      if (navigator.vibrate) {
-        navigator.vibrate(20);
-      }
-    });
+function tot() {
+  var x = 0;
+  for (var k in c) x += c[k] || 0;
+  return x;
+}
 
-    resetBtn.addEventListener("click", () => {
-      const currentDhikr = dhikrSelect.value;
-      counts[currentDhikr] = 0;
-      saveCounts();
-      renderCount();
-    });
+function up() {
+  var el = document.getElementById("bgPhoto");
+  if (el) el.style.backgroundImage = 'url("' + bgs[bi][1] + '")';
+  document.getElementById("sel").value = d;
+  document.getElementById("ph").textContent = d;
+  document.getElementById("n").textContent = c[d] || 0;
+  document.getElementById("td").textContent = td;
+  document.getElementById("gr").textContent = tot();
+  document.getElementById("bgI").textContent = bgs[bi][0] + " · تبديل كل " + STEP + " (" + s33 + "/" + STEP + ")";
+  var vb = document.getElementById("vb");
+  vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
+  vb.className = "mini" + (v ? " on" : "");
+  sv();
+}
 
-    dhikrSelect.addEventListener("change", renderCount);
+function showSalawatSentence() {
+  var box = document.getElementById("salawatMsg");
+  if (!box) return;
+  box.classList.add("show");
+  clearTimeout(salawatTimer);
+  salawatTimer = setTimeout(function () {
+    box.classList.remove("show");
+  }, 4500);
+}
 
-    function toggleBenefits(show) {
-      if (show) {
-        benefitsModal.classList.add("active");
-      } else {
-        benefitsModal.classList.remove("active");
-      }
-    }
+function add() {
+  c[d] = (c[d] || 0) + 1;
+  td++;
+  s33++;
+  if (s33 >= STEP) {
+    s33 = 0;
+    bi = (bi + 1) % bgs.length;
+    showSalawatSentence();
+    if (v && navigator.vibrate) try { navigator.vibrate([45, 60, 45]); } catch (e) {}
+  } else {
+    if (v && navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+  }
+  up();
+}
 
-    function closeBenefits(e) {
-      if (e.target === benefitsModal) {
-        toggleBenefits(false);
-      }
-    }
+function rst() { c[d] = 0; up(); }
+function chg(val) { if (val in c) { d = val; up(); } }
+function tv() { v = v ? 0 : 1; up(); }
 
-    benefitsBtn.addEventListener("click", () => toggleBenefits(true));
+var benefitsModal = document.getElementById("benefitsModal");
+var benefitsBtn = document.getElementById("benefitsBtn");
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("service-worker.js").catch(() => {});
-      });
-    }
+function toggleBenefits(show) {
+  if (!benefitsModal) return;
+  if (show) benefitsModal.classList.add("active");
+  else benefitsModal.classList.remove("active");
+}
 
-    renderCount();
-  </script>
+function closeBenefits(e) {
+  if (e.target === benefitsModal) toggleBenefits(false);
+}
+
+if (benefitsBtn) {
+  benefitsBtn.addEventListener("click", function () {
+    toggleBenefits(true);
+  });
+}
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") toggleBenefits(false);
+  if (e.code === "Space" || e.keyCode === 32) {
+    var t = document.activeElement ? document.activeElement.tagName : "";
+    if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA" || t === "BUTTON") return;
+    e.preventDefault();
+    if (!e.repeat) add();
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js").catch(function () {});
+  });
+}
+
+up();
+</script>
 </body>
 </html>
