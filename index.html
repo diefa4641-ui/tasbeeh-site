@@ -50,7 +50,13 @@ select option{background:#1a1510;color:#fff}
 .goal-presets{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .goal-chip{background:rgba(247,213,116,.12);border:1px solid rgba(247,213,116,.38);color:#ffe699;border-radius:999px;padding:3px 9px;font-family:'Cairo',Tahoma,sans-serif;font-size:.72rem;font-weight:700;cursor:pointer}
 .goal-chip.active{background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;border-color:transparent;font-weight:800}
-.tap{width:70%;max-width:250px;align-self:center;padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
+.tasbeeh-open-btn{width:76%;max-width:270px;align-self:center;padding:10px 14px;border:1px solid rgba(247,213,116,.65);border-radius:14px;background:rgba(0,0,0,.45);color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.94rem;font-weight:800;cursor:pointer;margin-top:4px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.tasbeeh-open-btn:active{transform:scale(.97)}
+.tasbeeh-panel{display:none;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(247,213,116,.35)}
+.tasbeeh-panel.open{display:flex}
+body.paper-mode .tasbeeh-panel{background:rgba(255,250,238,.76);border-color:rgba(139,94,10,.45)}
+body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906;border-color:rgba(139,94,10,.55)}
+.tap{width:75%;max-width:265px;align-self:center;padding:13px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1.08rem;font-weight:800;cursor:pointer;margin-top:6px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
 .tap:active{transform:scale(.97)}
 .kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -231,12 +237,15 @@ select option{background:#1a1510;color:#fff}
     </div>
   </div>
 
-  <div>
+  <!-- زر فتح السبحة ومساحة التسبيح -->
+  <button id="openTasbeehBtn" class="tasbeeh-open-btn" type="button" onclick="toggleTasbeehPanel()">📿 فتح السبحة</button>
+  <div id="tasbeehPanel" class="tasbeeh-panel">
     <div id="n" class="num">0</div>
     <div class="inf">∞</div>
+    <button class="tap" type="button" onclick="add()">سبّح الآن</button>
+    <div class="kbd">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
   </div>
-  <button class="tap" type="button" onclick="add()">سبّح الآن</button>
-  <div class="kbd">على الكمبيوتر: يمكنك الضغط على زرار المسطرة (Space) للتسبيح</div>
+
   <div class="row2">
     <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
     <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
@@ -634,6 +643,7 @@ var customWallpaperTitle = "";
 var dailyGoal = 100;
 var adhanEnabled = true;
 var lastPlayedAdhanSlot = "";
+var tasbeehPanelOpen = false;
 
 /* أصوات الأذان لكل صلاة */
 var ADHAN_VOICES = [
@@ -672,6 +682,7 @@ try {
     if (o.customWallpaperTitle) customWallpaperTitle = String(o.customWallpaperTitle);
     if (o.dailyGoal && +o.dailyGoal > 0) dailyGoal = +o.dailyGoal;
     if ("adhanEnabled" in o) adhanEnabled = !!o.adhanEnabled;
+    if ("tasbeehPanelOpen" in o) tasbeehPanelOpen = !!o.tasbeehPanelOpen;
     if (o.prayerAdhanVoices) {
       for (var pk in o.prayerAdhanVoices) {
         if (pk in prayerAdhanVoices) prayerAdhanVoices[pk] = String(o.prayerAdhanVoices[pk]);
@@ -689,9 +700,28 @@ function sv() {
       customWallpaperTitle: customWallpaperTitle,
       dailyGoal: dailyGoal,
       adhanEnabled: adhanEnabled,
+      tasbeehPanelOpen: tasbeehPanelOpen,
       prayerAdhanVoices: prayerAdhanVoices
     }));
   } catch (e) {}
+}
+
+function updateTasbeehPanelUI() {
+  var panel = document.getElementById("tasbeehPanel");
+  var btn = document.getElementById("openTasbeehBtn");
+  if (panel) {
+    if (tasbeehPanelOpen) panel.classList.add("open");
+    else panel.classList.remove("open");
+  }
+  if (btn) {
+    btn.textContent = tasbeehPanelOpen ? "📿 إغلاق السبحة" : "📿 فتح السبحة";
+  }
+}
+
+function toggleTasbeehPanel() {
+  tasbeehPanelOpen = !tasbeehPanelOpen;
+  updateTasbeehPanelUI();
+  sv();
 }
 
 /* التاريخ الهجري والميلادي */
@@ -792,6 +822,7 @@ function up() {
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
+  updateTasbeehPanelUI();
   updateDualDateUI();
   updateGoalUI();
   applyThemeMode();
