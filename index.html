@@ -12,12 +12,14 @@
 body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;background:#16120e;position:relative;overflow-x:hidden;transition:background .3s ease,color .3s ease}
 body.paper-mode{background:#efe5cf;color:#1f180e}
 body.paper-mode .bg-shade{background:linear-gradient(180deg,rgba(244,235,214,.72) 0%,rgba(236,223,194,.78) 50%,rgba(226,210,175,.86) 100%)}
-body.paper-mode h1,body.paper-mode .phrase,body.paper-mode .info,body.paper-mode .inf,body.paper-mode .st-v,body.paper-mode .credit{color:#7c5308;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua{color:#261d12;text-shadow:none}
+body.paper-mode h1,body.paper-mode .phrase,body.paper-mode .info,body.paper-mode .inf,body.paper-mode .st-v,body.paper-mode .credit,body.paper-mode .goal-label{color:#7c5308;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+body.paper-mode p.sub,body.paper-mode .kbd,body.paper-mode .st-l,body.paper-mode .dua,body.paper-mode .goal-pct{color:#261d12;text-shadow:none}
 body.paper-mode select{color:#1f180e;border-bottom-color:#8b5e0a;text-shadow:none}
 body.paper-mode .benefits-btn{background:rgba(255,250,238,.78);color:#6e4906;border-color:rgba(139,94,10,.55);text-shadow:none}
 body.paper-mode .mini{background:rgba(255,250,238,.72);color:#261d12;border-color:rgba(124,83,8,.4);text-shadow:none}
 body.paper-mode .mini.on{background:rgba(212,166,42,.26);color:#5c3c03;border-color:#8b5e0a}
+body.paper-mode .goal-box{background:rgba(255,250,238,.74);border-color:rgba(139,94,10,.45)}
+body.paper-mode .goal-bar-bg{background:rgba(124,83,8,.18)}
 body.paper-mode .num{color:#1b140b;text-shadow:none}
 body.paper-mode .foot{border-top-color:rgba(124,83,8,.3)}
 .bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transition:background-image .55s ease}
@@ -37,6 +39,15 @@ select option{background:#1a1510;color:#fff}
 .salawat-msg.show{opacity:1;transform:translateY(0)}
 .num{font-size:4rem;font-weight:800;line-height:1.05;margin-top:8px;text-shadow:0 4px 22px rgba(0,0,0,1)}
 .inf{font-size:1.3rem;color:#f7d574;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.96)}
+.goal-box{background:rgba(0,0,0,.34);border:1px solid rgba(247,213,116,.42);border-radius:14px;padding:10px 12px;margin-top:6px}
+.goal-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;margin-bottom:7px;flex-wrap:wrap}
+.goal-label{color:#f7d574;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.goal-pct{color:#ffe699;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.goal-bar-bg{width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.goal-bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f7d87c,#d4a62a);transition:width .25s ease}
+.goal-presets{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.goal-chip{background:rgba(247,213,116,.12);border:1px solid rgba(247,213,116,.38);color:#ffe699;border-radius:999px;padding:3px 9px;font-family:'Cairo',Tahoma,sans-serif;font-size:.72rem;font-weight:700;cursor:pointer}
+.goal-chip.active{background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;border-color:transparent;font-weight:800}
 .tap{width:70%;max-width:250px;align-self:center;padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.48)}
 .tap:active{transform:scale(.97)}
 .kbd{font-size:.78rem;color:#faf6eb;margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.96)}
@@ -96,7 +107,7 @@ select option{background:#1a1510;color:#fff}
 .cert-canvas-wrap{margin-top:12px;text-align:center}
 #certCanvas{width:100%;max-width:410px;border-radius:14px;border:1px solid rgba(247,213,116,.5);display:none;margin:0 auto 10px}
 
-/* ركن القرآن الكريم: تقليب الصفحات + شرح الآيات + حفظ القرآن + وضع القراءة */
+/* ركن القرآن الكريم */
 .quran-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .quran-select{width:100%;background:#120f0b;border:1px solid rgba(247,213,116,.45);border-radius:10px;padding:9px 10px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;outline:0}
 .quran-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -121,11 +132,11 @@ select option{background:#1a1510;color:#fff}
 .quran-audio-wrap{margin-top:10px;background:rgba(247,213,116,.08);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px}
 .quran-audio-wrap audio{width:100%;margin-top:6px;height:36px}
 
-/* أذكار الصلاة */
+/* أذكار الصلاة والصباح والمساء */
 .salah-text{font-family:'Amiri',Georgia,serif;font-size:1.22rem;line-height:1.85;color:#fff;margin-bottom:6px}
 .salah-note{font-size:.8rem;color:#d8cfa8;line-height:1.55}
 
-/* مواقيت الصلاة حسب الموقع الجغرافي */
+/* مواقيت الصلاة والقبلة */
 .prayer-next-box{background:rgba(247,213,116,.12);border:1px solid rgba(247,213,116,.4);border-radius:12px;padding:11px 12px;margin-bottom:12px;text-align:center}
 .prayer-next-title{font-size:.82rem;color:#e6e0d2}
 .prayer-next-name{font-size:1.15rem;font-weight:800;color:#f7d574;margin:2px 0}
@@ -135,8 +146,13 @@ select option{background:#1a1510;color:#fff}
 .prayer-name{font-weight:800;color:#f7d574;font-size:.94rem}
 .prayer-time{font-weight:800;color:#fff;font-size:.96rem;direction:ltr}
 .prayer-status{font-size:.82rem;color:#d8cfa8;margin-bottom:10px;line-height:1.55}
+.qibla-compass-box{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.28);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px}
+.qibla-dial{width:136px;height:136px;margin:0 auto 10px;border-radius:50%;border:2px solid rgba(247,213,116,.65);background:radial-gradient(circle,rgba(247,213,116,.12),rgba(0,0,0,.35));position:relative;display:flex;align-items:center;justify-content:center}
+.qibla-arrow{font-size:2.1rem;color:#f7d574;display:inline-block;transition:transform .25s ease;text-shadow:0 3px 12px rgba(0,0,0,.85)}
+.qibla-deg{font-size:1.25rem;font-weight:800;color:#f7d574}
+.qibla-dir{font-size:.84rem;color:#e6e0d2;margin-top:4px}
 
-/* ركن الخلفيات الإسلامية عالية الجودة */
+/* ركن الخلفيات الإسلامية */
 .wall-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .wall-cat-btn{background:rgba(255,255,255,.05);border:1px solid rgba(247,213,116,.28);border-radius:999px;padding:6px 11px;color:#e6e0d2;font-family:'Cairo',Tahoma,sans-serif;font-size:.78rem;font-weight:700;cursor:pointer}
 .wall-cat-btn.active{background:rgba(247,213,116,.24);border-color:#f7d574;color:#f7d574}
@@ -168,7 +184,9 @@ select option{background:#1a1510;color:#fff}
     <button id="quizBtn" type="button" class="benefits-btn">🏆 الاختبارات</button>
     <button id="quranBtn" type="button" class="benefits-btn">📖 القرآن</button>
     <button id="salahBtn" type="button" class="benefits-btn">🕌 أذكار الصلاة</button>
+    <button id="sabahMasaBtn" type="button" class="benefits-btn">🌅 الصباح والمساء</button>
     <button id="prayerTimesBtn" type="button" class="benefits-btn">🕰️ مواقيت الصلاة</button>
+    <button id="qiblaBtn" type="button" class="benefits-btn">🧭 القبلة</button>
     <button id="wallpapersBtn" type="button" class="benefits-btn">🖼️ خلفيات إسلامية</button>
     <button id="themeModeBtn" type="button" class="benefits-btn" onclick="toggleThemeMode()">☀️ وضع ورقي</button>
   </div>
@@ -186,6 +204,24 @@ select option{background:#1a1510;color:#fff}
   <div id="ph" class="phrase">سبحان الله</div>
   <div id="bgI" class="info">الكعبة المشرفة · تبديل كل 33 (0/33)</div>
   <div id="salawatMsg" class="salawat-msg">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
+
+  <!-- الورد اليومي / هدف التسبيح -->
+  <div class="goal-box">
+    <div class="goal-top">
+      <span id="goalText" class="goal-label">الورد اليومي: 0 / 100</span>
+      <span id="goalPctText" class="goal-pct">0%</span>
+    </div>
+    <div class="goal-bar-bg">
+      <div id="goalBarFill" class="goal-bar-fill"></div>
+    </div>
+    <div class="goal-presets">
+      <button type="button" class="goal-chip" onclick="setDailyGoal(100)">100</button>
+      <button type="button" class="goal-chip" onclick="setDailyGoal(300)">300</button>
+      <button type="button" class="goal-chip" onclick="setDailyGoal(500)">500</button>
+      <button type="button" class="goal-chip" onclick="setDailyGoal(1000)">1000</button>
+    </div>
+  </div>
+
   <div>
     <div id="n" class="num">0</div>
     <div class="inf">∞</div>
@@ -345,7 +381,7 @@ select option{background:#1a1510;color:#fff}
   </div>
 </div>
 
-<!-- نافذة القرآن الكريم: تقليب الصفحات + شرح الآيات + حفظ القرآن + وضع القراءة -->
+<!-- نافذة القرآن الكريم -->
 <div id="quranModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'quranModal')">
   <div id="quranCard" class="benefits-card" onclick="event.stopPropagation()">
     <div class="benefits-header">
@@ -444,6 +480,23 @@ select option{background:#1a1510;color:#fff}
   </div>
 </div>
 
+<!-- نافذة أذكار الصباح والمساء -->
+<div id="sabahMasaModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'sabahMasaModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>أذكار الصباح والمساء</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('sabahMasaModal', false)">✕</button>
+    </div>
+
+    <div class="quiz-mode-row">
+      <button id="tabSabahBtn" type="button" class="mode-pill active" onclick="switchSabahMasaTab('sabah')">🌅 أذكار الصباح</button>
+      <button id="tabMasaBtn" type="button" class="mode-pill" onclick="switchSabahMasaTab('masa')">🌇 أذكار المساء</button>
+    </div>
+
+    <div id="sabahMasaList" class="dhikr-list"></div>
+  </div>
+</div>
+
 <!-- نافذة مواقيت الصلاة حسب الموقع الجغرافي -->
 <div id="prayerTimesModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'prayerTimesModal')">
   <div class="benefits-card" onclick="event.stopPropagation()">
@@ -478,6 +531,31 @@ select option{background:#1a1510;color:#fff}
     </div>
 
     <div id="prayerTimesList" class="dhikr-list"></div>
+  </div>
+</div>
+
+<!-- نافذة اتجاه القبلة -->
+<div id="qiblaModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'qiblaModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>اتجاه القبلة</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('qiblaModal', false)">✕</button>
+    </div>
+
+    <div class="qibla-compass-box">
+      <div class="qibla-dial">
+        <span id="qiblaArrow" class="qibla-arrow">⬆</span>
+      </div>
+      <div id="qiblaDegreeText" class="qibla-deg">--°</div>
+      <div id="qiblaDirText" class="qibla-dir">جاري حساب اتجاه الكعبة المشرفة...</div>
+    </div>
+
+    <div id="qiblaStatusText" class="prayer-status">يعتمد الحساب على إحداثيات موقعك بالنسبة للكعبة المشرفة في مكة المكرمة.</div>
+
+    <div class="quran-controls">
+      <button type="button" class="primary-gold-btn" onclick="detectQiblaFromGPS()">📍 حساب القبلة من موقعي الحالي (GPS)</button>
+      <button type="button" class="secondary-dark-btn" onclick="enableDeviceCompass()">🧭 تفعيل بوصلة الهاتف (إن توفرت)</button>
+    </div>
   </div>
 </div>
 
@@ -529,6 +607,7 @@ var td = 0, s33 = 0, bi = 0, v = 1, salawatTimer = null;
 var paperThemeOn = false;
 var customWallpaperUrl = "";
 var customWallpaperTitle = "";
+var dailyGoal = 100;
 
 var bgs = [
   ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1920&q=92"],
@@ -549,6 +628,7 @@ try {
     if ("paperThemeOn" in o) paperThemeOn = !!o.paperThemeOn;
     if (o.customWallpaperUrl) customWallpaperUrl = String(o.customWallpaperUrl);
     if (o.customWallpaperTitle) customWallpaperTitle = String(o.customWallpaperTitle);
+    if (o.dailyGoal && +o.dailyGoal > 0) dailyGoal = +o.dailyGoal;
   }
 } catch (e) {}
 
@@ -558,7 +638,8 @@ function sv() {
       d: d, c: c, td: td, s33: s33, bi: bi, v: v,
       paperThemeOn: paperThemeOn,
       customWallpaperUrl: customWallpaperUrl,
-      customWallpaperTitle: customWallpaperTitle
+      customWallpaperTitle: customWallpaperTitle,
+      dailyGoal: dailyGoal
     }));
   } catch (e) {}
 }
@@ -567,6 +648,32 @@ function tot() {
   var x = 0;
   for (var k in c) x += c[k] || 0;
   return x;
+}
+
+function updateGoalUI() {
+  var goalText = document.getElementById("goalText");
+  var goalPctText = document.getElementById("goalPctText");
+  var goalBarFill = document.getElementById("goalBarFill");
+  var safeGoal = Math.max(1, dailyGoal);
+  var pct = Math.min(100, Math.round((td / safeGoal) * 100));
+  if (goalText) goalText.textContent = "الورد اليومي: " + td + " / " + safeGoal;
+  if (goalPctText) goalPctText.textContent = pct + "%";
+  if (goalBarFill) goalBarFill.style.width = pct + "%";
+
+  var chips = document.querySelectorAll(".goal-chip");
+  chips.forEach(function (ch) {
+    var val = parseInt(ch.textContent, 10);
+    if (val === safeGoal) ch.classList.add("active");
+    else ch.classList.remove("active");
+  });
+}
+
+function setDailyGoal(newGoal) {
+  var g = parseInt(newGoal, 10);
+  if (!g || g < 1) return;
+  dailyGoal = g;
+  updateGoalUI();
+  sv();
 }
 
 function applyThemeMode() {
@@ -600,6 +707,7 @@ function up() {
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
+  updateGoalUI();
   applyThemeMode();
   sv();
 }
@@ -657,7 +765,9 @@ var ghazwatBtn = document.getElementById("ghazwatBtn");
 var quizBtn = document.getElementById("quizBtn");
 var quranBtn = document.getElementById("quranBtn");
 var salahBtn = document.getElementById("salahBtn");
+var sabahMasaBtn = document.getElementById("sabahMasaBtn");
 var prayerTimesBtn = document.getElementById("prayerTimesBtn");
+var qiblaBtn = document.getElementById("qiblaBtn");
 var wallpapersBtn = document.getElementById("wallpapersBtn");
 
 if (benefitsBtn) {
@@ -696,10 +806,24 @@ if (salahBtn) {
   });
 }
 
+if (sabahMasaBtn) {
+  sabahMasaBtn.addEventListener("click", function () {
+    toggleModal("sabahMasaModal", true);
+    renderSabahMasaList();
+  });
+}
+
 if (prayerTimesBtn) {
   prayerTimesBtn.addEventListener("click", function () {
     toggleModal("prayerTimesModal", true);
     initPrayerTimesIfNeeded();
+  });
+}
+
+if (qiblaBtn) {
+  qiblaBtn.addEventListener("click", function () {
+    toggleModal("qiblaModal", true);
+    initQiblaModal();
   });
 }
 
@@ -710,7 +834,50 @@ if (wallpapersBtn) {
   });
 }
 
-/* بنك الأسئلة (ثقافة وسيرة + اختبارات الحفظ) وشهادة التقدير */
+/* أذكار الصباح والمساء */
+var SABAH_ADHKAR = [
+  { title: "سيد الاستغفار", count: "مرة واحدة", text: "«اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت».", note: "من قالها موقناً بها حين يصبح فمات من يومه دخل الجنة." },
+  { title: "الرضا بالله", count: "3 مرات", text: "«رضيت بالله ربّاً، وبالإسلام ديناً، وبمحمد ﷺ نبيّاً».", note: "كان حقاً على الله أن يرضيه." },
+  { title: "ذكر الكفاية", count: "7 مرات", text: "«حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم».", note: "من قالها كفاه الله ما أهمه." },
+  { title: "الاستعاذة من الكسل والهم", count: "مرة واحدة", text: "«اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال».", note: "يذهب الهم ويقضي الدين بإذن الله." },
+  { title: "التهليل والتسبيح", count: "100 مرة", text: "«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير».", note: "عدل عشر رقاب، ومحو مئة سيئة، وحرز من الشيطان." }
+];
+
+var MASA_ADHKAR = [
+  { title: "أمسينا وأمسى الملك لله", count: "مرة واحدة", text: "«أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها».", note: "من أذكار المساء الجامعة." },
+  { title: "أعوذ بكلمات الله التامات", count: "3 مرات", text: "«أعوذ بكلمات الله التامات من شر ما خلق».", note: "لا يضره شيء في تلك الليلة." },
+  { title: "بسم الله الذي لا يضر", count: "3 مرات", text: "«بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم».", note: "لم يضره شيء حتى يصبح." },
+  { title: "سيد الاستغفار", count: "مرة واحدة", text: "«اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت».", note: "من قالها حين يمسي فمات من ليلته دخل الجنة." },
+  { title: "الاستغفار والتسبيح", count: "3 مرات + 33", text: "«أستغفر الله العظيم» (3 مرات) و«سبحان الله وبحمده».", note: "سكينة وطمأنينة للقلب قبل النوم." }
+];
+
+var activeSabahMasaTab = "sabah";
+
+function switchSabahMasaTab(tab) {
+  activeSabahMasaTab = tab;
+  var sBtn = document.getElementById("tabSabahBtn");
+  var mBtn = document.getElementById("tabMasaBtn");
+  if (sBtn) sBtn.className = "mode-pill" + (tab === "sabah" ? " active" : "");
+  if (mBtn) mBtn.className = "mode-pill" + (tab === "masa" ? " active" : "");
+  renderSabahMasaList();
+}
+
+function renderSabahMasaList() {
+  var box = document.getElementById("sabahMasaList");
+  if (!box) return;
+  var items = activeSabahMasaTab === "masa" ? MASA_ADHKAR : SABAH_ADHKAR;
+  var html = "";
+  items.forEach(function (it) {
+    html += "<div class=\"dhikr-item\">" +
+      "<h4><span>" + it.title + "</span><span class=\"ghazwa-year\">" + it.count + "</span></h4>" +
+      "<p class=\"salah-text\">" + it.text + "</p>" +
+      "<p class=\"salah-note\">" + it.note + "</p>" +
+      "</div>";
+  });
+  box.innerHTML = html;
+}
+
+/* بنك الأسئلة وشهادة التقدير */
 var generalQuestions = [
   {
     q: "ما الغزوة التي أشار فيها الصحابي سلمان الفارسي رضي الله عنه بحفر الخندق حول المدينة؟",
@@ -956,7 +1123,7 @@ function downloadCertificate() {
   link.click();
 }
 
-/* ركن القرآن الكريم: 114 سورة + تقليب الصفحات + شرح الآيات + حفظ القرآن */
+/* ركن القرآن الكريم */
 var ALL_SURAHS = [
   "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
   "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
@@ -1299,6 +1466,7 @@ function detectUserLocation() {
     function (pos) {
       var lat = pos.coords.latitude;
       var lng = pos.coords.longitude;
+      saveLastCoords(lat, lng);
       fetchPrayerByCoords(lat, lng, "موقعي الحالي (GPS)");
     },
     function () {
@@ -1313,7 +1481,10 @@ function loadPresetCity(val) {
   var parts = val.split("|");
   var coords = parts[0].split(",");
   var label = parts[1] || "المدينة";
-  fetchPrayerByCoords(parseFloat(coords[0]), parseFloat(coords[1]), label);
+  var lat = parseFloat(coords[0]);
+  var lng = parseFloat(coords[1]);
+  saveLastCoords(lat, lng);
+  fetchPrayerByCoords(lat, lng, label);
 }
 
 function fetchPrayerByCoords(lat, lng, label) {
@@ -1330,7 +1501,9 @@ function fetchPrayerByCoords(lat, lng, label) {
           localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify({
             timings: currentTimings,
             locationLabel: label,
-            dateReadable: dateReadable
+            dateReadable: dateReadable,
+            lat: lat,
+            lng: lng
           }));
         } catch (e) {}
         statusEl.textContent = "الموقع: " + label + (dateReadable ? " · " + dateReadable : "");
@@ -1404,6 +1577,132 @@ function startPrayerCountdown() {
   clearInterval(prayerCountdownTimer);
   updatePrayerCountdownUI();
   prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
+}
+
+/* حساب اتجاه القبلة */
+var KAABA_LAT = 21.4225;
+var KAABA_LNG = 39.8262;
+var qiblaBearingDeg = null;
+var compassHeadingDeg = 0;
+
+function saveLastCoords(lat, lng) {
+  try {
+    var prev = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "{}") || {};
+    prev.lat = lat;
+    prev.lng = lng;
+    localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify(prev));
+  } catch (e) {}
+}
+
+function calculateQiblaBearing(lat, lng) {
+  var toRad = function (d) { return d * Math.PI / 180; };
+  var toDeg = function (r) { return r * 180 / Math.PI; };
+  var phi1 = toRad(lat);
+  var phi2 = toRad(KAABA_LAT);
+  var dLambda = toRad(KAABA_LNG - lng);
+  var y = Math.sin(dLambda);
+  var x = Math.cos(phi1) * Math.tan(phi2) - Math.sin(phi1) * Math.cos(dLambda);
+  var brng = (toDeg(Math.atan2(y, x)) + 360) % 360;
+  return Math.round(brng * 10) / 10;
+}
+
+function getCardinalArabic(deg) {
+  if (deg >= 337.5 || deg < 22.5) return "شمال";
+  if (deg >= 22.5 && deg < 67.5) return "شمال شرق";
+  if (deg >= 67.5 && deg < 112.5) return "شرق";
+  if (deg >= 112.5 && deg < 157.5) return "جنوب شرق";
+  if (deg >= 157.5 && deg < 202.5) return "جنوب";
+  if (deg >= 202.5 && deg < 247.5) return "جنوب غرب";
+  if (deg >= 247.5 && deg < 292.5) return "غرب";
+  return "شمال غرب";
+}
+
+function updateQiblaArrowUI() {
+  var degEl = document.getElementById("qiblaDegreeText");
+  var dirEl = document.getElementById("qiblaDirText");
+  var arrowEl = document.getElementById("qiblaArrow");
+  if (qiblaBearingDeg === null) return;
+  if (degEl) degEl.textContent = qiblaBearingDeg + "°";
+  if (dirEl) dirEl.textContent = "الاتجاه التقريبي للكعبة: " + getCardinalArabic(qiblaBearingDeg);
+  var rot = (qiblaBearingDeg - compassHeadingDeg + 360) % 360;
+  if (arrowEl) arrowEl.style.transform = "rotate(" + rot + "deg)";
+}
+
+function initQiblaModal() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
+    if (saved && typeof saved.lat === "number" && typeof saved.lng === "number") {
+      qiblaBearingDeg = calculateQiblaBearing(saved.lat, saved.lng);
+      document.getElementById("qiblaStatusText").textContent = "محسوبة حسب آخر موقع محفوظ (" + (saved.locationLabel || "الموقع") + ").";
+      updateQiblaArrowUI();
+      return;
+    }
+  } catch (e) {}
+  detectQiblaFromGPS();
+}
+
+function detectQiblaFromGPS() {
+  var stEl = document.getElementById("qiblaStatusText");
+  if (!navigator.geolocation) {
+    if (stEl) stEl.textContent = "المتصفح لا يدعم تحديد الموقع تلقائياً.";
+    return;
+  }
+  if (stEl) stEl.textContent = "جاري تحديد موقعك لحساب زاوية القبلة...";
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      saveLastCoords(lat, lng);
+      qiblaBearingDeg = calculateQiblaBearing(lat, lng);
+      if (stEl) stEl.textContent = "تم الحساب بدقة حسب إحداثيات موقعك الحالي.";
+      updateQiblaArrowUI();
+    },
+    function () {
+      if (stEl) stEl.textContent = "تعذر الوصول للـ GPS؛ يمكنك اختيار مدينتك من نافذة مواقيت الصلاة لتحديث الإحداثيات.";
+    },
+    { enableHighAccuracy: false, timeout: 10000 }
+  );
+}
+
+function handleDeviceOrientation(e) {
+  var heading = null;
+  if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) {
+    heading = e.webkitCompassHeading;
+  } else if (e.absolute === true && typeof e.alpha === "number" && !isNaN(e.alpha)) {
+    heading = (360 - e.alpha) % 360;
+  } else if (typeof e.alpha === "number" && !isNaN(e.alpha)) {
+    heading = (360 - e.alpha) % 360;
+  }
+  if (heading !== null) {
+    compassHeadingDeg = heading;
+    updateQiblaArrowUI();
+  }
+}
+
+function enableDeviceCompass() {
+  var stEl = document.getElementById("qiblaStatusText");
+  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+    DeviceOrientationEvent.requestPermission()
+      .then(function (res) {
+        if (res === "granted") {
+          window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+          if (stEl) stEl.textContent = "تم تفعيل البوصلة؛ حرّك الهاتف ببطء في وضع أفقي.";
+        } else {
+          if (stEl) stEl.textContent = "تم رفض إذن البوصلة على الجهاز.";
+        }
+      })
+      .catch(function () {
+        if (stEl) stEl.textContent = "تعذر تفعيل البوصلة على هذا الجهاز.";
+      });
+  } else if ("ondeviceorientationabsolute" in window) {
+    window.addEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+    if (stEl) stEl.textContent = "تم تفعيل البوصلة؛ حرّك الهاتف ببطء في وضع أفقي.";
+  } else if ("ondeviceorientation" in window) {
+    window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+    if (stEl) stEl.textContent = "تم تفعيل البوصلة؛ حرّك الهاتف ببطء في وضع أفقي.";
+  } else {
+    if (stEl) stEl.textContent = "مستشعر البوصلة غير متوفر في هذا المتصفح، والزاوية ثابتة حسب الشمال.";
+  }
 }
 
 /* ركن الخلفيات الإسلامية عالية الجودة */
@@ -1519,7 +1818,9 @@ document.addEventListener("keydown", function (e) {
     toggleModal("quizModal", false);
     toggleModal("quranModal", false);
     toggleModal("salahModal", false);
+    toggleModal("sabahMasaModal", false);
     toggleModal("prayerTimesModal", false);
+    toggleModal("qiblaModal", false);
     toggleModal("wallpapersModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
