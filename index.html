@@ -40,10 +40,10 @@ select option{background:#1a1510;color:#fff}
 .credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
 .dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 
-/* نوافذ الفوائد والغزوات */
+/* نوافذ الفوائد والغزوات والاختبارات */
 .benefits-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;justify-content:center;align-items:center;padding:16px;direction:rtl}
 .benefits-modal.active{display:flex}
-.benefits-card{background:#18140f;color:#fff;width:100%;max-width:450px;max-height:84vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
+.benefits-card{background:#18140f;color:#fff;width:100%;max-width:455px;max-height:86vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
 .benefits-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(247,213,116,.22);padding-bottom:10px;margin-bottom:12px;gap:8px}
 .benefits-header h3{margin:0;color:#f7d574;font-size:1.15rem;font-family:'Amiri',Georgia,serif}
 .close-btn{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
@@ -55,6 +55,22 @@ select option{background:#1a1510;color:#fff}
 .dhikr-item p{margin:0 0 5px;font-size:.85rem;line-height:1.62;color:#e6e0d2}
 .dhikr-item p:last-child{margin-bottom:0}
 .ghazwa-label{color:#f7d574;font-weight:700}
+
+/* تنسيق الاختبار وشهادة التقدير */
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#f7d574;margin-bottom:10px;font-weight:700}
+.quiz-q{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.22);border-radius:12px;padding:12px;font-size:.96rem;line-height:1.65;margin-bottom:12px;color:#fff}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt-btn{width:100%;text-align:right;background:rgba(255,255,255,.05);border:1px solid rgba(255,213,116,.25);border-radius:12px;padding:10px 12px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.opt-btn:hover:not(:disabled){background:rgba(247,213,116,.15)}
+.opt-btn.correct{background:rgba(46,160,67,.25);border-color:#4ade80;color:#dcfce7}
+.opt-btn.wrong{background:rgba(239,68,68,.24);border-color:#f87171;color:#fee2e2}
+.quiz-feedback{background:rgba(247,213,116,.1);border-right:3px solid #f7d574;border-radius:8px;padding:10px 12px;font-size:.84rem;line-height:1.6;color:#faf6eb;margin-bottom:12px;display:none}
+.quiz-feedback.show{display:block}
+.primary-gold-btn{width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;font-family:'Cairo',Tahoma,sans-serif;font-size:.92rem;font-weight:800;padding:10px 14px;cursor:pointer}
+.secondary-dark-btn{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(247,213,116,.35);border-radius:12px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;padding:9px 12px;cursor:pointer;margin-top:8px}
+.cert-input{width:100%;background:#120f0b;border:1px solid rgba(247,213,116,.55);border-radius:10px;padding:10px 12px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.92rem;margin:10px 0;outline:0}
+.cert-canvas-wrap{margin-top:12px;text-align:center}
+#certCanvas{width:100%;max-width:410px;border-radius:14px;border:1px solid rgba(247,213,116,.5);display:none;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -68,6 +84,7 @@ select option{background:#1a1510;color:#fff}
   <div class="top-actions">
     <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
     <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
+    <button id="quizBtn" type="button" class="benefits-btn">🏆 الاختبارات</button>
   </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
@@ -213,6 +230,41 @@ select option{background:#1a1510;color:#fff}
   </div>
 </div>
 
+<!-- نافذة الاختبارات الدينية وشهادة التقدير -->
+<div id="quizModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'quizModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>الاختبارات الدينية وشهادات التقدير</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('quizModal', false)">✕</button>
+    </div>
+
+    <div id="quizStage">
+      <div class="quiz-meta">
+        <span id="qProgress">السؤال 1 من 6</span>
+        <span id="qScore">الدرجة: 0</span>
+      </div>
+      <div id="qText" class="quiz-q"></div>
+      <div id="qOpts" class="quiz-opts"></div>
+      <div id="qFeedback" class="quiz-feedback"></div>
+      <button id="nextQBtn" type="button" class="primary-gold-btn" onclick="nextQuestion()" style="display:none">السؤال التالي</button>
+    </div>
+
+    <div id="resultStage" style="display:none">
+      <p class="benefits-intro" id="resultSummary"></p>
+      <div id="certFormWrap" style="display:none">
+        <label for="userCertName" class="ghazwa-label" style="display:block;font-size:.88rem">اكتب اسمك لإصدار شهادة التقدير:</label>
+        <input id="userCertName" type="text" class="cert-input" placeholder="مثال: أحمد ضيف" maxlength="40">
+        <button type="button" class="primary-gold-btn" onclick="generateCertificate()">إصدار شهادة التقدير</button>
+      </div>
+      <div class="cert-canvas-wrap">
+        <canvas id="certCanvas" width="900" height="620"></canvas>
+        <button id="downloadCertBtn" type="button" class="primary-gold-btn" onclick="downloadCertificate()" style="display:none">تحميل الشهادة كصورة</button>
+      </div>
+      <button type="button" class="secondary-dark-btn" onclick="startQuiz()">إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
 <script>
 var STEP = 33;
 var d = "سبحان الله";
@@ -315,6 +367,7 @@ function closeModalOnBackdrop(e, modalId) {
 
 var benefitsBtn = document.getElementById("benefitsBtn");
 var ghazwatBtn = document.getElementById("ghazwatBtn");
+var quizBtn = document.getElementById("quizBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
@@ -328,10 +381,204 @@ if (ghazwatBtn) {
   });
 }
 
+if (quizBtn) {
+  quizBtn.addEventListener("click", function () {
+    startQuiz();
+    toggleModal("quizModal", true);
+  });
+}
+
+/* بنك الأسئلة وشهادة التقدير */
+var questions = [
+  {
+    q: "ما الغزوة التي أشار فيها الصحابي سلمان الفارسي رضي الله عنه بحفر الخندق حول المدينة؟",
+    opts: ["غزوة بدر", "غزوة الخندق (الأحزاب)", "غزوة خيبر", "غزوة تبوك"],
+    ans: 1,
+    note: "أشار سلمان الفارسي رضي الله عنه بحفر الخندق في غزوة الأحزاب سنة 5 هـ."
+  },
+  {
+    q: "ما الذكر الذي يغرس لصاحبه نخلة في الجنة كما ورد في السنة؟",
+    opts: ["سبحان الله وبحمده (أو سبحان الله العظيم)", "أستغفر الله", "لا حول ولا قوة إلا بالله", "الحمد لله فقط"],
+    ans: 0,
+    note: "من قال: سبحان الله العظيم وبحمده، غُرست له نخلة في الجنة."
+  },
+  {
+    q: "في أي عام هجري وقع فتح مكة الأعظم؟",
+    opts: ["2 هـ", "5 هـ", "8 هـ", "9 هـ"],
+    ans: 2,
+    note: "وقع فتح مكة في شهر رمضان من السنة الثامنة للهجرة (8 هـ)."
+  },
+  {
+    q: "أي عبارة تُعد كنزاً من كنوز الجنة؟",
+    opts: ["لا حول ولا قوة إلا بالله", "الله أكبر", "الحمد لله", "أستغفر الله"],
+    ans: 0,
+    note: "«لا حول ولا قوة إلا بالله» كنز من كنوز الجنة، وفيها تفويض الأمر لله والاستعانة به."
+  },
+  {
+    q: "ما الغزوة التي كانت في حر شديد وبعد مسافة نحو الشام سنة 9 هـ؟",
+    opts: ["غزوة أحد", "غزوة تبوك", "غزوة بدر", "غزوة خيبر"],
+    ans: 1,
+    note: "غزوة تبوك كانت في السنة التاسعة للهجرة وكانت اختباراً عظيماً للبذل والثبات."
+  },
+  {
+    q: "ما السورة التي تُعدل ثلث القرآن الكريم؟",
+    opts: ["سورة الفلق", "سورة الإخلاص", "سورة الناس", "سورة الكوثر"],
+    ans: 1,
+    note: "سورة الإخلاص تعدل ثلث القرآن لما اشتملت عليه من خالص التوحيد."
+  }
+];
+
+var qIndex = 0, qScore = 0, answered = false;
+
+function startQuiz() {
+  qIndex = 0;
+  qScore = 0;
+  answered = false;
+  document.getElementById("quizStage").style.display = "block";
+  document.getElementById("resultStage").style.display = "none";
+  document.getElementById("certCanvas").style.display = "none";
+  document.getElementById("downloadCertBtn").style.display = "none";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  var item = questions[qIndex];
+  document.getElementById("qProgress").textContent = "السؤال " + (qIndex + 1) + " من " + questions.length;
+  document.getElementById("qScore").textContent = "الدرجة: " + qScore;
+  document.getElementById("qText").textContent = item.q;
+  var fb = document.getElementById("qFeedback");
+  fb.textContent = "";
+  fb.classList.remove("show");
+  var nextBtn = document.getElementById("nextQBtn");
+  nextBtn.style.display = "none";
+  nextBtn.textContent = (qIndex === questions.length - 1) ? "عرض النتيجة" : "السؤال التالي";
+
+  var optsBox = document.getElementById("qOpts");
+  optsBox.innerHTML = "";
+  item.opts.forEach(function (optText, idx) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    btn.textContent = optText;
+    btn.onclick = function () { selectAnswer(idx, btn); };
+    optsBox.appendChild(btn);
+  });
+}
+
+function selectAnswer(chosenIdx, clickedBtn) {
+  if (answered) return;
+  answered = true;
+  var item = questions[qIndex];
+  var allBtns = document.querySelectorAll("#qOpts .opt-btn");
+  allBtns.forEach(function (b) { b.disabled = true; });
+
+  if (chosenIdx === item.ans) {
+    qScore++;
+    clickedBtn.classList.add("correct");
+  } else {
+    clickedBtn.classList.add("wrong");
+    if (allBtns[item.ans]) allBtns[item.ans].classList.add("correct");
+  }
+
+  document.getElementById("qScore").textContent = "الدرجة: " + qScore;
+  var fb = document.getElementById("qFeedback");
+  fb.textContent = item.note;
+  fb.classList.add("show");
+  document.getElementById("nextQBtn").style.display = "block";
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  qIndex++;
+  if (qIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById("quizStage").style.display = "none";
+  document.getElementById("resultStage").style.display = "block";
+  var pct = Math.round((qScore / questions.length) * 100);
+  var passed = qScore >= 4;
+  var summary = document.getElementById("resultSummary");
+  if (passed) {
+    summary.innerHTML = "<strong>ما شاء الله!</strong> أجبت على <strong>" + qScore + "</strong> من <strong>" + questions.length + "</strong> أسئلة بنسبة <strong>" + pct + "%</strong>. تستحق شهادة تقدير!";
+    document.getElementById("certFormWrap").style.display = "block";
+  } else {
+    summary.innerHTML = "أجبت على <strong>" + qScore + "</strong> من <strong>" + questions.length + "</strong> أسئلة بنسبة <strong>" + pct + "%</strong>. النجاح وإصدار الشهادة من 4 من 6 فأعلى — جرّب مرة أخرى!";
+    document.getElementById("certFormWrap").style.display = "none";
+  }
+}
+
+function generateCertificate() {
+  var nameInput = document.getElementById("userCertName");
+  var name = (nameInput.value || "").trim() || "مشارك متميز";
+  var canvas = document.getElementById("certCanvas");
+  var ctx = canvas.getContext("2d");
+  var w = canvas.width, h = canvas.height;
+
+  var grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, "#1c150c");
+  grad.addColorStop(0.5, "#281e11");
+  grad.addColorStop(1, "#140f09");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = "#f7d574";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(24, 24, w - 48, h - 48);
+
+  ctx.strokeStyle = "rgba(247, 213, 116, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(38, 38, w - 76, h - 76);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f7d574";
+  ctx.font = "bold 46px 'Amiri', serif";
+  ctx.fillText("شهادة تقدير وتميز", w / 2, 125);
+
+  ctx.fillStyle = "#faf6eb";
+  ctx.font = "bold 24px 'Cairo', sans-serif";
+  ctx.fillText("تُمنح هذه الشهادة بكل تقدير إلى", w / 2, 200);
+
+  ctx.fillStyle = "#ffe699";
+  ctx.font = "bold 50px 'Amiri', serif";
+  ctx.fillText(name, w / 2, 275);
+
+  var pct = Math.round((qScore / questions.length) * 100);
+  ctx.fillStyle = "#e6e0d2";
+  ctx.font = "bold 24px 'Cairo', sans-serif";
+  ctx.fillText("لاجتيازه الاختبار الديني في المسبحة الإلكترونية", w / 2, 345);
+
+  ctx.fillStyle = "#f7d574";
+  ctx.font = "bold 28px 'Cairo', sans-serif";
+  ctx.fillText("النتيجة: " + qScore + " / " + questions.length + " (" + pct + "%)", w / 2, 405);
+
+  var dateStr = new Date().toLocaleDateString("ar-EG");
+  ctx.fillStyle = "#d4c8a8";
+  ctx.font = "bold 20px 'Cairo', sans-serif";
+  ctx.fillText("التاريخ: " + dateStr + " · تصميم وتطوير: أحمد ضيف", w / 2, 535);
+
+  canvas.style.display = "block";
+  document.getElementById("downloadCertBtn").style.display = "block";
+}
+
+function downloadCertificate() {
+  var canvas = document.getElementById("certCanvas");
+  var link = document.createElement("a");
+  link.download = "shahadat-taqdeer-tasbeeh.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     toggleModal("benefitsModal", false);
     toggleModal("ghazwatModal", false);
+    toggleModal("quizModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
