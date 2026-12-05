@@ -80,6 +80,10 @@ select option{background:#1a1510;color:#fff}
 .ayah-num{display:inline-block;margin:0 4px;padding:0 7px;border-radius:999px;background:rgba(247,213,116,.16);color:#f7d574;font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:800;line-height:1.5}
 .quran-audio-wrap{margin-top:10px;background:rgba(247,213,116,.08);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px}
 .quran-audio-wrap audio{width:100%;margin-top:6px;height:36px}
+
+/* أذكار الصلاة */
+.salah-text{font-family:'Amiri',Georgia,serif;font-size:1.22rem;line-height:1.85;color:#fff;margin-bottom:6px}
+.salah-note{font-size:.8rem;color:#d8cfa8;line-height:1.55}
 </style>
 </head>
 <body>
@@ -95,6 +99,7 @@ select option{background:#1a1510;color:#fff}
     <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
     <button id="quizBtn" type="button" class="benefits-btn">🏆 الاختبارات</button>
     <button id="quranBtn" type="button" class="benefits-btn">📖 القرآن</button>
+    <button id="salahBtn" type="button" class="benefits-btn">🕌 أذكار الصلاة</button>
   </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
@@ -268,22 +273,13 @@ select option{background:#1a1510;color:#fff}
 <div id="quranModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'quranModal')">
   <div class="benefits-card" onclick="event.stopPropagation()">
     <div class="benefits-header">
-      <h3>ركن القرآن الكريم</h3>
+      <h3>ركن القرآن الكريم (114 سورة)</h3>
       <button type="button" class="close-btn" onclick="toggleModal('quranModal', false)">✕</button>
     </div>
 
     <div class="quran-controls">
       <select id="surahSelect" class="quran-select" onchange="loadSurah(this.value)">
         <option value="1">1. الفاتحة</option>
-        <option value="36">36. يس</option>
-        <option value="55">55. الرحمن</option>
-        <option value="56">56. الواقعة</option>
-        <option value="67">67. الملك</option>
-        <option value="93">93. الضحى</option>
-        <option value="94">94. الشرح</option>
-        <option value="112">112. الإخلاص</option>
-        <option value="113">113. الفلق</option>
-        <option value="114">114. الناس</option>
       </select>
 
       <select id="reciterSelect" class="quran-select" onchange="updateQuranAudio()">
@@ -297,8 +293,60 @@ select option{background:#1a1510;color:#fff}
     <div id="quranAyahs" class="quran-ayahs">جاري تحميل السورة...</div>
 
     <div class="quran-audio-wrap">
-      <div class="ghazwa-label" style="font-size:.84rem">استماع للسورة (يتطلب اتصالاً بالإنترنت):</div>
+      <div class="ghazwa-label" style="font-size:.84rem">استماع للسورة كاملة (يتطلب اتصالاً بالإنترنت):</div>
       <audio id="quranAudio" controls preload="none"></audio>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة أذكار الصلاة -->
+<div id="salahModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'salahModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>أذكار ما بعد الصلاة</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('salahModal', false)">✕</button>
+    </div>
+
+    <p class="benefits-intro">
+      أذكار ثابتة بعد السلام من الصلاة المفروضة تحفظ الأجر وتزيد الطمأنينة والسكينة.
+    </p>
+
+    <div class="dhikr-list">
+      <div class="dhikr-item">
+        <h4><span>الاستغفار والسلام</span><span class="ghazwa-year">3 مرات + مرة</span></h4>
+        <p class="salah-text">«أستغفر الله» (3 مرات)، ثم: «اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام».</p>
+        <p class="salah-note">يُقال فور السلام من الفريضة.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>التهليل بعد الفريضة</span><span class="ghazwa-year">مرة واحدة</span></h4>
+        <p class="salah-text">«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد».</p>
+        <p class="salah-note">من أذكار النبي ﷺ الثابتة عقب الصلاة.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>التسبيح والتحميد والتكبير</span><span class="ghazwa-year">33 لكل منها</span></h4>
+        <p class="salah-text">«سبحان الله» (33) · «الحمد لله» (33) · «الله أكبر» (33)، وتُختم بـ: «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير».</p>
+        <p class="salah-note">سبب لمغفرة الذنوب وإن كانت مثل زبد البحر.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>آية الكرسي</span><span class="ghazwa-year">دبر كل صلاة</span></h4>
+        <p class="salah-text">«اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...» إلى آخر الآية.</p>
+        <p class="salah-note">من قرأها دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>المعوذات</span><span class="ghazwa-year">مرة (3 في الفجر والمغرب)</span></h4>
+        <p class="salah-text">قراءة سورة الإخلاص، والفلق، والناس دبر كل صلاة.</p>
+        <p class="salah-note">حفظ واستعاذة بالله من كل سوء.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>دعاء الإعانة على الذكر</span><span class="ghazwa-year">مرة واحدة</span></h4>
+        <p class="salah-text">«اللهم أعني على ذكرك، وشكرك، وحُسن عبادتك».</p>
+        <p class="salah-note">وصية النبي ﷺ لمعاذ بن جبل رضي الله عنه.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -413,6 +461,7 @@ var benefitsBtn = document.getElementById("benefitsBtn");
 var ghazwatBtn = document.getElementById("ghazwatBtn");
 var quizBtn = document.getElementById("quizBtn");
 var quranBtn = document.getElementById("quranBtn");
+var salahBtn = document.getElementById("salahBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
@@ -436,7 +485,14 @@ if (quizBtn) {
 if (quranBtn) {
   quranBtn.addEventListener("click", function () {
     toggleModal("quranModal", true);
+    initQuranListIfNeeded();
     loadSurah(document.getElementById("surahSelect").value);
+  });
+}
+
+if (salahBtn) {
+  salahBtn.addEventListener("click", function () {
+    toggleModal("salahModal", true);
   });
 }
 
@@ -626,15 +682,48 @@ function downloadCertificate() {
   link.click();
 }
 
-/* ركن القرآن الكريم */
+/* ركن القرآن الكريم (114 سورة كاملة) */
+var ALL_SURAHS = [
+  "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+  "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+  "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+  "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+  "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+  "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+  "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+  "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+  "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+  "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+  "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+  "المسد","الإخلاص","الفلق","الناس"
+];
+var quranListLoaded = false;
 var surahCache = {};
 
+function initQuranListIfNeeded() {
+  if (quranListLoaded) return;
+  var sel = document.getElementById("surahSelect");
+  if (!sel) return;
+  var prevVal = sel.value || "1";
+  sel.innerHTML = "";
+  ALL_SURAHS.forEach(function (name, idx) {
+    var num = idx + 1;
+    var opt = document.createElement("option");
+    opt.value = String(num);
+    opt.textContent = num + ". " + name;
+    sel.appendChild(opt);
+  });
+  sel.value = prevVal;
+  quranListLoaded = true;
+}
+
 function loadSurah(surahNumber) {
+  initQuranListIfNeeded();
   var ayahsBox = document.getElementById("quranAyahs");
   var basmalaBox = document.getElementById("quranBasmala");
   if (!ayahsBox) return;
 
-  basmalaBox.style.display = (String(surahNumber) === "1") ? "none" : "block";
+  basmalaBox.style.display = (String(surahNumber) === "1" || String(surahNumber) === "9") ? "none" : "block";
   updateQuranAudio();
 
   if (surahCache[surahNumber]) {
@@ -688,6 +777,7 @@ document.addEventListener("keydown", function (e) {
     toggleModal("ghazwatModal", false);
     toggleModal("quizModal", false);
     toggleModal("quranModal", false);
+    toggleModal("salahModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
