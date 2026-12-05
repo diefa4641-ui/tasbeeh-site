@@ -15,7 +15,8 @@ body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:
 .app{width:100%;max-width:460px;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;text-align:center}
 h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
 p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
-.benefits-btn{align-self:center;background:rgba(0,0,0,.36);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.86rem;font-weight:700;padding:7px 16px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
+.top-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:2px}
+.benefits-btn{background:rgba(0,0,0,.38);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.85rem;font-weight:700;padding:7px 15px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
 .benefits-btn:hover{background:rgba(247,213,116,.18)}
 .benefits-btn:active{transform:scale(.96)}
 select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.96)}
@@ -39,18 +40,21 @@ select option{background:#1a1510;color:#fff}
 .credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
 .dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 
-/* نافذة فوائد الذكر */
+/* نوافذ الفوائد والغزوات */
 .benefits-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;justify-content:center;align-items:center;padding:16px;direction:rtl}
 .benefits-modal.active{display:flex}
-.benefits-card{background:#18140f;color:#fff;width:100%;max-width:440px;max-height:82vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
-.benefits-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(247,213,116,.22);padding-bottom:10px;margin-bottom:12px}
+.benefits-card{background:#18140f;color:#fff;width:100%;max-width:450px;max-height:84vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
+.benefits-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(247,213,116,.22);padding-bottom:10px;margin-bottom:12px;gap:8px}
 .benefits-header h3{margin:0;color:#f7d574;font-size:1.15rem;font-family:'Amiri',Georgia,serif}
-.close-btn{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+.close-btn{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
 .benefits-intro{background:rgba(247,213,116,.1);border-right:3px solid #f7d574;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.65;margin-bottom:14px;color:#faf6eb}
 .dhikr-list{display:flex;flex-direction:column;gap:10px}
 .dhikr-item{background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(247,213,116,.18)}
-.dhikr-item h4{margin:0 0 5px;color:#f7d574;font-size:1rem}
-.dhikr-item p{margin:0;font-size:.86rem;line-height:1.65;color:#e6e0d2}
+.dhikr-item h4{margin:0 0 6px;color:#f7d574;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ghazwa-year{font-size:.76rem;background:rgba(247,213,116,.16);color:#ffe699;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.dhikr-item p{margin:0 0 5px;font-size:.85rem;line-height:1.62;color:#e6e0d2}
+.dhikr-item p:last-child{margin-bottom:0}
+.ghazwa-label{color:#f7d574;font-weight:700}
 </style>
 </head>
 <body>
@@ -61,7 +65,10 @@ select option{background:#1a1510;color:#fff}
     <h1>المسبحة الإلكترونية</h1>
     <p class="sub">ألا بذكر الله تطمئن القلوب</p>
   </div>
-  <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
+  <div class="top-actions">
+    <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
+    <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
+  </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
       <option>سبحان الله</option>
@@ -97,11 +104,11 @@ select option{background:#1a1510;color:#fff}
 </footer>
 
 <!-- نافذة فوائد الذكر -->
-<div id="benefitsModal" class="benefits-modal" onclick="closeBenefits(event)">
+<div id="benefitsModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'benefitsModal')">
   <div class="benefits-card" onclick="event.stopPropagation()">
     <div class="benefits-header">
       <h3>فضل الذكر وفوائده</h3>
-      <button type="button" class="close-btn" onclick="toggleBenefits(false)">✕</button>
+      <button type="button" class="close-btn" onclick="toggleModal('benefitsModal', false)">✕</button>
     </div>
 
     <p class="benefits-intro">
@@ -143,6 +150,64 @@ select option{background:#1a1510;color:#fff}
       <div class="dhikr-item">
         <h4>اللهم صلِّ وسلم على نبينا محمد</h4>
         <p>سبب لصلاة الله عليك ورحمته، وتفريج للهموم، وزيادة في القرب والمحبة للنبي ﷺ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الغزوات النبوية -->
+<div id="ghazwatModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'ghazwatModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>الغزوات في عهد النبي ﷺ</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('ghazwatModal', false)">✕</button>
+    </div>
+
+    <p class="benefits-intro">
+      تعرف على أبرز الغزوات النبوية التي عزّت فيها كلمة الحق، وتعلّم منها الثبات والتوكل وحسن التدبير.
+    </p>
+
+    <div class="dhikr-list">
+      <div class="dhikr-item">
+        <h4><span>غزوة بدر الكبرى</span><span class="ghazwa-year">2 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> اعتراض قافلة لقريش وحماية الدولة الناشئة في المدينة.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> نصر عظيم للمسلمين رغم قلة العدد والعدة، وسُمّيت يوم الفرقان.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> النصر من عند الله مع الأخذ بالأسباب والصدق في الدعاء.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>غزوة أحد</span><span class="ghazwa-year">3 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> سعي قريش للثأر لهزيمتها في بدر.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> تفوّق المسلمون في البداية، ثم تغيّر الموقف بعد ترك بعض الرماة لمواقعهم، وثبت النبي ﷺ مع أصحابه.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> الالتزام بالأمر والطاعة، والثبات عند الابتلاء.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>غزوة الخندق (الأحزاب)</span><span class="ghazwa-year">5 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> تحالف قبائل متعددة وقريش لاستئصال المسلمين في المدينة.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> أشار الصحابي سلمان الفارسي رضي الله عنه بحفر خندق، فحال دون اقتحام المدينة وردّ الله الأحزاب بريح وجند خفي.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> الشورى والإبداع في الدفاع، والصبر عند اشتداد الكرب.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>غزوة خيبر</span><span class="ghazwa-year">7 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> إنهاء مراكز التآمر والتحريض ضد المسلمين شمال المدينة.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> فتح حصون خيبر وبسط الأمن للمسلمين.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> الحزم في حفظ أمن المجتمع وحسن إدارة ما بعد النصر.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>فتح مكة الأعظم</span><span class="ghazwa-year">8 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> نقض قريش عهد صلح الحديبية واعتداؤها على حلفاء المسلمين.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> دخول مكة دون إراقة دماء تقريباً، وتطهير الكعبة من الأصنام، وعفا النبي ﷺ عن أهلها.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> العفو عند المقدرة وحُسن الخلق يفتح القلوب.</p>
+      </div>
+
+      <div class="dhikr-item">
+        <h4><span>غزوة تبوك</span><span class="ghazwa-year">9 هـ</span></h4>
+        <p><span class="ghazwa-label">السبب:</span> تحرك الروم شمالاً وتهديد حدود الدولة الإسلامية في حر شديد وبعد مسافة.</p>
+        <p><span class="ghazwa-label">الحدث والنتيجة:</span> خرج المسلمون رغم المشقة وتبرعوا بسخاء، ولم يقع قتال مباشر وعادوا مهابين.</p>
+        <p><span class="ghazwa-label">الدرس المستفاد:</span> البذل في سبيل الله وتغليب المصلحة العامة على الراحة.</p>
       </div>
     </div>
   </div>
@@ -237,27 +302,37 @@ function rst() { c[d] = 0; up(); }
 function chg(val) { if (val in c) { d = val; up(); } }
 function tv() { v = v ? 0 : 1; up(); }
 
-var benefitsModal = document.getElementById("benefitsModal");
+function toggleModal(modalId, show) {
+  var modal = document.getElementById(modalId);
+  if (!modal) return;
+  if (show) modal.classList.add("active");
+  else modal.classList.remove("active");
+}
+
+function closeModalOnBackdrop(e, modalId) {
+  if (e.target && e.target.id === modalId) toggleModal(modalId, false);
+}
+
 var benefitsBtn = document.getElementById("benefitsBtn");
-
-function toggleBenefits(show) {
-  if (!benefitsModal) return;
-  if (show) benefitsModal.classList.add("active");
-  else benefitsModal.classList.remove("active");
-}
-
-function closeBenefits(e) {
-  if (e.target === benefitsModal) toggleBenefits(false);
-}
+var ghazwatBtn = document.getElementById("ghazwatBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
-    toggleBenefits(true);
+    toggleModal("benefitsModal", true);
+  });
+}
+
+if (ghazwatBtn) {
+  ghazwatBtn.addEventListener("click", function () {
+    toggleModal("ghazwatModal", true);
   });
 }
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") toggleBenefits(false);
+  if (e.key === "Escape") {
+    toggleModal("benefitsModal", false);
+    toggleModal("ghazwatModal", false);
+  }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
     if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA" || t === "BUTTON") return;
