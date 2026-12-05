@@ -96,7 +96,7 @@ select option{background:#1a1510;color:#fff}
 .cert-canvas-wrap{margin-top:12px;text-align:center}
 #certCanvas{width:100%;max-width:410px;border-radius:14px;border:1px solid rgba(247,213,116,.5);display:none;margin:0 auto 10px}
 
-/* ركن القرآن الكريم: تقليب الصفحات + شرح + حفظ + وضع القراءة */
+/* ركن القرآن الكريم: تقليب الصفحات + شرح الآيات + حفظ القرآن + وضع القراءة */
 .quran-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .quran-select{width:100%;background:#120f0b;border:1px solid rgba(247,213,116,.45);border-radius:10px;padding:9px 10px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;outline:0}
 .quran-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -135,6 +135,23 @@ select option{background:#1a1510;color:#fff}
 .prayer-name{font-weight:800;color:#f7d574;font-size:.94rem}
 .prayer-time{font-weight:800;color:#fff;font-size:.96rem;direction:ltr}
 .prayer-status{font-size:.82rem;color:#d8cfa8;margin-bottom:10px;line-height:1.55}
+
+/* ركن الخلفيات الإسلامية عالية الجودة */
+.wall-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wall-cat-btn{background:rgba(255,255,255,.05);border:1px solid rgba(247,213,116,.28);border-radius:999px;padding:6px 11px;color:#e6e0d2;font-family:'Cairo',Tahoma,sans-serif;font-size:.78rem;font-weight:700;cursor:pointer}
+.wall-cat-btn.active{background:rgba(247,213,116,.24);border-color:#f7d574;color:#f7d574}
+.wall-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wall-card{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.22);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.wall-thumb{width:100%;height:142px;object-fit:cover;display:block;cursor:pointer;background:#100c08}
+.wall-meta{padding:8px;display:flex;flex-direction:column;gap:6px}
+.wall-title{font-size:.84rem;font-weight:800;color:#f7d574}
+.wall-sub{font-size:.72rem;color:#d8cfa8}
+.wall-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wall-mini-btn{border:1px solid rgba(247,213,116,.38);background:rgba(247,213,116,.12);color:#ffe699;border-radius:8px;padding:6px 4px;font-family:'Cairo',Tahoma,sans-serif;font-size:.73rem;font-weight:700;cursor:pointer}
+.wall-mini-btn.apply{background:linear-gradient(135deg,#f7d87c,#d4a62a);color:#08231b;border:0;font-weight:800}
+.wall-preview-box{margin-top:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.35);border-radius:14px;padding:10px;display:none}
+.wall-preview-box.active{display:block}
+.wall-preview-img{width:100%;max-height:270px;object-fit:contain;border-radius:10px;background:#0e0b07;margin-bottom:8px;display:block}
 </style>
 </head>
 <body>
@@ -152,6 +169,7 @@ select option{background:#1a1510;color:#fff}
     <button id="quranBtn" type="button" class="benefits-btn">📖 القرآن</button>
     <button id="salahBtn" type="button" class="benefits-btn">🕌 أذكار الصلاة</button>
     <button id="prayerTimesBtn" type="button" class="benefits-btn">🕰️ مواقيت الصلاة</button>
+    <button id="wallpapersBtn" type="button" class="benefits-btn">🖼️ خلفيات إسلامية</button>
     <button id="themeModeBtn" type="button" class="benefits-btn" onclick="toggleThemeMode()">☀️ وضع ورقي</button>
   </div>
   <div>
@@ -463,6 +481,38 @@ select option{background:#1a1510;color:#fff}
   </div>
 </div>
 
+<!-- نافذة الخلفيات الإسلامية عالية الجودة -->
+<div id="wallpapersModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'wallpapersModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>خلفيات إسلامية عالية الجودة</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('wallpapersModal', false)">✕</button>
+    </div>
+
+    <p class="benefits-intro">
+      اختر خلفية عالية الدقة لتعيينها مباشرة للمسبحة أو معاينتها وتحميلها على هاتفك.
+    </p>
+
+    <div class="wall-cats">
+      <button type="button" class="wall-cat-btn active" onclick="filterWallpapers('all', this)">الكل</button>
+      <button type="button" class="wall-cat-btn" onclick="filterWallpapers('haram', this)">الحرمين</button>
+      <button type="button" class="wall-cat-btn" onclick="filterWallpapers('mosques', this)">مساجد وقباب</button>
+      <button type="button" class="wall-cat-btn" onclick="filterWallpapers('quran', this)">مصحف وسكينة</button>
+    </div>
+
+    <div id="wallpapersGrid" class="wall-grid"></div>
+
+    <div id="wallPreviewBox" class="wall-preview-box">
+      <img id="wallPreviewImg" class="wall-preview-img" src="" alt="معاينة الخلفية">
+      <div id="wallPreviewCaption" class="wall-title" style="margin-bottom:8px"></div>
+      <div class="wall-actions">
+        <button id="wallPreviewApplyBtn" type="button" class="wall-mini-btn apply">تعيين خلفية للمسبحة</button>
+        <a id="wallPreviewDownloadBtn" class="wall-mini-btn" style="text-align:center;text-decoration:none" href="#" download target="_blank" rel="noopener">تحميل الصورة</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 var STEP = 33;
 var d = "سبحان الله";
@@ -477,12 +527,14 @@ var c = {
 };
 var td = 0, s33 = 0, bi = 0, v = 1, salawatTimer = null;
 var paperThemeOn = false;
+var customWallpaperUrl = "";
+var customWallpaperTitle = "";
 
 var bgs = [
-  ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1400&q=85"],
-  ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=85"],
-  ["القبة", "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=85"],
-  ["ساحة الحرم", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=85"]
+  ["الكعبة المشرفة", "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1920&q=92"],
+  ["المسجد الحرام", "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1920&q=92"],
+  ["القبة", "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1920&q=92"],
+  ["ساحة الحرم", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1920&q=92"]
 ];
 
 try {
@@ -495,12 +547,19 @@ try {
     bi = (+o.bi || 0) % bgs.length;
     if ("v" in o) v = +o.v;
     if ("paperThemeOn" in o) paperThemeOn = !!o.paperThemeOn;
+    if (o.customWallpaperUrl) customWallpaperUrl = String(o.customWallpaperUrl);
+    if (o.customWallpaperTitle) customWallpaperTitle = String(o.customWallpaperTitle);
   }
 } catch (e) {}
 
 function sv() {
   try {
-    localStorage.setItem("mh_haram_silent_33", JSON.stringify({ d: d, c: c, td: td, s33: s33, bi: bi, v: v, paperThemeOn: paperThemeOn }));
+    localStorage.setItem("mh_haram_silent_33", JSON.stringify({
+      d: d, c: c, td: td, s33: s33, bi: bi, v: v,
+      paperThemeOn: paperThemeOn,
+      customWallpaperUrl: customWallpaperUrl,
+      customWallpaperTitle: customWallpaperTitle
+    }));
   } catch (e) {}
 }
 
@@ -529,13 +588,15 @@ function toggleThemeMode() {
 
 function up() {
   var el = document.getElementById("bgPhoto");
-  if (el) el.style.backgroundImage = 'url("' + bgs[bi][1] + '")';
+  var activeBgUrl = customWallpaperUrl || bgs[bi][1];
+  var activeBgLabel = customWallpaperUrl ? (customWallpaperTitle || "خلفية مختارة") : bgs[bi][0];
+  if (el) el.style.backgroundImage = 'url("' + activeBgUrl + '")';
   document.getElementById("sel").value = d;
   document.getElementById("ph").textContent = d;
   document.getElementById("n").textContent = c[d] || 0;
   document.getElementById("td").textContent = td;
   document.getElementById("gr").textContent = tot();
-  document.getElementById("bgI").textContent = bgs[bi][0] + " · تبديل كل " + STEP + " (" + s33 + "/" + STEP + ")";
+  document.getElementById("bgI").textContent = activeBgLabel + " · تبديل كل " + STEP + " (" + s33 + "/" + STEP + ")";
   var vb = document.getElementById("vb");
   vb.textContent = "الاهتزاز: " + (v ? "مفعل" : "مغلق");
   vb.className = "mini" + (v ? " on" : "");
@@ -559,7 +620,9 @@ function add() {
   s33++;
   if (s33 >= STEP) {
     s33 = 0;
-    bi = (bi + 1) % bgs.length;
+    if (!customWallpaperUrl) {
+      bi = (bi + 1) % bgs.length;
+    }
     showSalawatSentence();
     if (v && navigator.vibrate) try { navigator.vibrate([45, 60, 45]); } catch (e) {}
   } else {
@@ -595,6 +658,7 @@ var quizBtn = document.getElementById("quizBtn");
 var quranBtn = document.getElementById("quranBtn");
 var salahBtn = document.getElementById("salahBtn");
 var prayerTimesBtn = document.getElementById("prayerTimesBtn");
+var wallpapersBtn = document.getElementById("wallpapersBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
@@ -636,6 +700,13 @@ if (prayerTimesBtn) {
   prayerTimesBtn.addEventListener("click", function () {
     toggleModal("prayerTimesModal", true);
     initPrayerTimesIfNeeded();
+  });
+}
+
+if (wallpapersBtn) {
+  wallpapersBtn.addEventListener("click", function () {
+    toggleModal("wallpapersModal", true);
+    renderWallpapersGrid();
   });
 }
 
@@ -1335,6 +1406,112 @@ function startPrayerCountdown() {
   prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
 }
 
+/* ركن الخلفيات الإسلامية عالية الجودة */
+var ISLAMIC_WALLPAPERS = [
+  {
+    id: "w1",
+    cat: "haram",
+    title: "الكعبة المشرفة ليلاً",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1591604125445-52778962da1d?auto=format&fit=crop&w=1920&q=92"
+  },
+  {
+    id: "w2",
+    cat: "haram",
+    title: "رحاب المسجد الحرام",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1920&q=92"
+  },
+  {
+    id: "w3",
+    cat: "mosques",
+    title: "قبة ومآذن المسجد",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1920&q=92"
+  },
+  {
+    id: "w4",
+    cat: "mosques",
+    title: "عمارة إسلامية عند الغروب",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1920&q=92"
+  },
+  {
+    id: "w5",
+    cat: "quran",
+    title: "مصحف كريم وسكينة",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1920&q=92"
+  },
+  {
+    id: "w6",
+    cat: "quran",
+    title: "أقواس وزخارف إسلامية",
+    quality: "HD · 1920px",
+    url: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1920&q=92"
+  }
+];
+var activeWallCat = "all";
+
+function filterWallpapers(cat, btnEl) {
+  activeWallCat = cat;
+  var btns = document.querySelectorAll("#wallpapersModal .wall-cat-btn");
+  btns.forEach(function (b) { b.classList.remove("active"); });
+  if (btnEl) btnEl.classList.add("active");
+  renderWallpapersGrid();
+}
+
+function renderWallpapersGrid() {
+  var grid = document.getElementById("wallpapersGrid");
+  if (!grid) return;
+  var items = ISLAMIC_WALLPAPERS.filter(function (w) {
+    return activeWallCat === "all" || w.cat === activeWallCat;
+  });
+  var html = "";
+  items.forEach(function (w) {
+    html += "<div class=\"wall-card\">" +
+      "<img class=\"wall-thumb\" src=\"" + w.url + "\" alt=\"" + w.title + "\" onclick=\"openWallpaperPreview('" + w.id + "')\">" +
+      "<div class=\"wall-meta\">" +
+        "<div class=\"wall-title\">" + w.title + "</div>" +
+        "<div class=\"wall-sub\">" + w.quality + "</div>" +
+        "<div class=\"wall-actions\">" +
+          "<button type=\"button\" class=\"wall-mini-btn apply\" onclick=\"applyWallpaperToApp('" + w.id + "')\">تعيين</button>" +
+          "<button type=\"button\" class=\"wall-mini-btn\" onclick=\"openWallpaperPreview('" + w.id + "')\">معاينة</button>" +
+        "</div>" +
+      "</div>" +
+    "</div>";
+  });
+  grid.innerHTML = html;
+}
+
+function openWallpaperPreview(id) {
+  var item = ISLAMIC_WALLPAPERS.find(function (w) { return w.id === id; });
+  if (!item) return;
+  var box = document.getElementById("wallPreviewBox");
+  var img = document.getElementById("wallPreviewImg");
+  var cap = document.getElementById("wallPreviewCaption");
+  var applyBtn = document.getElementById("wallPreviewApplyBtn");
+  var dlBtn = document.getElementById("wallPreviewDownloadBtn");
+  if (!box || !img) return;
+  img.src = item.url;
+  if (cap) cap.textContent = item.title + " (" + item.quality + ")";
+  if (applyBtn) applyBtn.onclick = function () { applyWallpaperToApp(item.id); };
+  if (dlBtn) {
+    dlBtn.href = item.url;
+    dlBtn.setAttribute("download", item.id + "-islamic-wallpaper.jpg");
+  }
+  box.classList.add("active");
+}
+
+function applyWallpaperToApp(id) {
+  var item = ISLAMIC_WALLPAPERS.find(function (w) { return w.id === id; });
+  if (!item) return;
+  customWallpaperUrl = item.url;
+  customWallpaperTitle = item.title;
+  up();
+  toggleModal("wallpapersModal", false);
+}
+
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     toggleModal("benefitsModal", false);
@@ -1343,6 +1520,7 @@ document.addEventListener("keydown", function (e) {
     toggleModal("quranModal", false);
     toggleModal("salahModal", false);
     toggleModal("prayerTimesModal", false);
+    toggleModal("wallpapersModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
