@@ -16,7 +16,7 @@ body{min-height:100vh;font-family:'Cairo','Amiri',Tahoma,Arial,sans-serif;color:
 h1{font-family:'Amiri',Georgia,serif;font-size:2.3rem;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,.98)}
 p.sub{font-size:.92rem;color:#faf6eb;text-shadow:0 2px 12px rgba(0,0,0,.96)}
 .top-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:2px}
-.benefits-btn{background:rgba(0,0,0,.38);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.85rem;font-weight:700;padding:7px 15px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
+.benefits-btn{background:rgba(0,0,0,.38);border:1px solid rgba(247,213,116,.65);border-radius:999px;color:#f7d574;font-family:'Cairo',Tahoma,sans-serif;font-size:.82rem;font-weight:700;padding:7px 13px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.96);transition:transform .15s ease,background .2s ease}
 .benefits-btn:hover{background:rgba(247,213,116,.18)}
 .benefits-btn:active{transform:scale(.96)}
 select{width:100%;background:0 0;border:0;border-bottom:1.5px solid #f7d574;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:1rem;font-weight:700;padding:10px 6px;outline:0;text-shadow:0 2px 12px rgba(0,0,0,.96)}
@@ -40,7 +40,7 @@ select option{background:#1a1510;color:#fff}
 .credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
 .dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 
-/* نوافذ الفوائد والغزوات والاختبارات */
+/* النوافذ المنبثقة */
 .benefits-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;justify-content:center;align-items:center;padding:16px;direction:rtl}
 .benefits-modal.active{display:flex}
 .benefits-card{background:#18140f;color:#fff;width:100%;max-width:455px;max-height:86vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right}
@@ -56,11 +56,11 @@ select option{background:#1a1510;color:#fff}
 .dhikr-item p:last-child{margin-bottom:0}
 .ghazwa-label{color:#f7d574;font-weight:700}
 
-/* تنسيق الاختبار وشهادة التقدير */
+/* الاختبارات وشهادات التقدير */
 .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#f7d574;margin-bottom:10px;font-weight:700}
 .quiz-q{background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.22);border-radius:12px;padding:12px;font-size:.96rem;line-height:1.65;margin-bottom:12px;color:#fff}
 .quiz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.opt-btn{width:100%;text-align:right;background:rgba(255,255,255,.05);border:1px solid rgba(255,213,116,.25);border-radius:12px;padding:10px 12px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.opt-btn{width:100%;text-align:right;background:rgba(255,255,255,.05);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px 12px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .opt-btn:hover:not(:disabled){background:rgba(247,213,116,.15)}
 .opt-btn.correct{background:rgba(46,160,67,.25);border-color:#4ade80;color:#dcfce7}
 .opt-btn.wrong{background:rgba(239,68,68,.24);border-color:#f87171;color:#fee2e2}
@@ -71,6 +71,15 @@ select option{background:#1a1510;color:#fff}
 .cert-input{width:100%;background:#120f0b;border:1px solid rgba(247,213,116,.55);border-radius:10px;padding:10px 12px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.92rem;margin:10px 0;outline:0}
 .cert-canvas-wrap{margin-top:12px;text-align:center}
 #certCanvas{width:100%;max-width:410px;border-radius:14px;border:1px solid rgba(247,213,116,.5);display:none;margin:0 auto 10px}
+
+/* ركن القرآن الكريم */
+.quran-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.quran-select{width:100%;background:#120f0b;border:1px solid rgba(247,213,116,.45);border-radius:10px;padding:9px 10px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:.88rem;font-weight:700;outline:0}
+.quran-basmala{text-align:center;font-family:'Amiri',Georgia,serif;font-size:1.35rem;color:#f7d574;margin:8px 0 10px}
+.quran-ayahs{background:rgba(255,255,255,.03);border:1px solid rgba(247,213,116,.2);border-radius:12px;padding:12px;font-family:'Amiri',Georgia,serif;font-size:1.35rem;line-height:2.15;color:#faf6eb;text-align:justify}
+.ayah-num{display:inline-block;margin:0 4px;padding:0 7px;border-radius:999px;background:rgba(247,213,116,.16);color:#f7d574;font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:800;line-height:1.5}
+.quran-audio-wrap{margin-top:10px;background:rgba(247,213,116,.08);border:1px solid rgba(247,213,116,.25);border-radius:12px;padding:10px}
+.quran-audio-wrap audio{width:100%;margin-top:6px;height:36px}
 </style>
 </head>
 <body>
@@ -85,6 +94,7 @@ select option{background:#1a1510;color:#fff}
     <button id="benefitsBtn" type="button" class="benefits-btn">✨ فضل الذكر</button>
     <button id="ghazwatBtn" type="button" class="benefits-btn">⚔️ الغزوات</button>
     <button id="quizBtn" type="button" class="benefits-btn">🏆 الاختبارات</button>
+    <button id="quranBtn" type="button" class="benefits-btn">📖 القرآن</button>
   </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
@@ -138,32 +148,26 @@ select option{background:#1a1510;color:#fff}
         <h4>سبحان الله</h4>
         <p>تنزيه لله عن كل نقص؛ تريح القلب وقت الضيق، وتغرس لك نخلة في الجنة، وتجدد صلتك بالله في وسط الزحام.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>الحمد لله</h4>
         <p>شكر ورضا بنعم الله؛ تملأ الميزان، وتزيد البركة في الرزق، وتبدّل شعور الضيق بالامتنان.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>الله أكبر</h4>
         <p>تعظيم لله فوق كل هم أو خوف؛ تصغّر في عينك أي مشكلة وتمنحك الطمأنينة والقوة.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>أستغفر الله العظيم</h4>
         <p>طلب للمغفرة وتطهير للقلب؛ تفتح أبواب الفرج والرزق وتشرح الصدر.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>لا إله إلا الله وحده لا شريك له</h4>
         <p>أعظم الذكر وأصل التوحيد؛ تجدد الإيمان في القلب وتمنحك اليقين والسكينة.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>لا حول ولا قوة إلا بالله</h4>
         <p>تفويض الأمر لله واستعانة به؛ كنز من كنوز الجنة وتعينك على تحمل المشاق.</p>
       </div>
-
       <div class="dhikr-item">
         <h4>اللهم صلِّ وسلم على نبينا محمد</h4>
         <p>سبب لصلاة الله عليك ورحمته، وتفريج للهموم، وزيادة في القرب والمحبة للنبي ﷺ.</p>
@@ -191,35 +195,30 @@ select option{background:#1a1510;color:#fff}
         <p><span class="ghazwa-label">الحدث والنتيجة:</span> نصر عظيم للمسلمين رغم قلة العدد والعدة، وسُمّيت يوم الفرقان.</p>
         <p><span class="ghazwa-label">الدرس المستفاد:</span> النصر من عند الله مع الأخذ بالأسباب والصدق في الدعاء.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>غزوة أحد</span><span class="ghazwa-year">3 هـ</span></h4>
         <p><span class="ghazwa-label">السبب:</span> سعي قريش للثأر لهزيمتها في بدر.</p>
         <p><span class="ghazwa-label">الحدث والنتيجة:</span> تفوّق المسلمون في البداية، ثم تغيّر الموقف بعد ترك بعض الرماة لمواقعهم، وثبت النبي ﷺ مع أصحابه.</p>
         <p><span class="ghazwa-label">الدرس المستفاد:</span> الالتزام بالأمر والطاعة، والثبات عند الابتلاء.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>غزوة الخندق (الأحزاب)</span><span class="ghazwa-year">5 هـ</span></h4>
         <p><span class="ghazwa-label">السبب:</span> تحالف قبائل متعددة وقريش لاستئصال المسلمين في المدينة.</p>
         <p><span class="ghazwa-label">الحدث والنتيجة:</span> أشار الصحابي سلمان الفارسي رضي الله عنه بحفر خندق، فحال دون اقتحام المدينة وردّ الله الأحزاب بريح وجند خفي.</p>
         <p><span class="ghazwa-label">الدرس المستفاد:</span> الشورى والإبداع في الدفاع، والصبر عند اشتداد الكرب.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>غزوة خيبر</span><span class="ghazwa-year">7 هـ</span></h4>
         <p><span class="ghazwa-label">السبب:</span> إنهاء مراكز التآمر والتحريض ضد المسلمين شمال المدينة.</p>
         <p><span class="ghazwa-label">الحدث والنتيجة:</span> فتح حصون خيبر وبسط الأمن للمسلمين.</p>
         <p><span class="ghazwa-label">الدرس المستفاد:</span> الحزم في حفظ أمن المجتمع وحسن إدارة ما بعد النصر.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>فتح مكة الأعظم</span><span class="ghazwa-year">8 هـ</span></h4>
         <p><span class="ghazwa-label">السبب:</span> نقض قريش عهد صلح الحديبية واعتداؤها على حلفاء المسلمين.</p>
         <p><span class="ghazwa-label">الحدث والنتيجة:</span> دخول مكة دون إراقة دماء تقريباً، وتطهير الكعبة من الأصنام، وعفا النبي ﷺ عن أهلها.</p>
         <p><span class="ghazwa-label">الدرس المستفاد:</span> العفو عند المقدرة وحُسن الخلق يفتح القلوب.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>غزوة تبوك</span><span class="ghazwa-year">9 هـ</span></h4>
         <p><span class="ghazwa-label">السبب:</span> تحرك الروم شمالاً وتهديد حدود الدولة الإسلامية في حر شديد وبعد مسافة.</p>
@@ -261,6 +260,45 @@ select option{background:#1a1510;color:#fff}
         <button id="downloadCertBtn" type="button" class="primary-gold-btn" onclick="downloadCertificate()" style="display:none">تحميل الشهادة كصورة</button>
       </div>
       <button type="button" class="secondary-dark-btn" onclick="startQuiz()">إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة القرآن الكريم -->
+<div id="quranModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'quranModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>ركن القرآن الكريم</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('quranModal', false)">✕</button>
+    </div>
+
+    <div class="quran-controls">
+      <select id="surahSelect" class="quran-select" onchange="loadSurah(this.value)">
+        <option value="1">1. الفاتحة</option>
+        <option value="36">36. يس</option>
+        <option value="55">55. الرحمن</option>
+        <option value="56">56. الواقعة</option>
+        <option value="67">67. الملك</option>
+        <option value="93">93. الضحى</option>
+        <option value="94">94. الشرح</option>
+        <option value="112">112. الإخلاص</option>
+        <option value="113">113. الفلق</option>
+        <option value="114">114. الناس</option>
+      </select>
+
+      <select id="reciterSelect" class="quran-select" onchange="updateQuranAudio()">
+        <option value="ar.alafasy">القارئ: مشاري راشد العفاسي</option>
+        <option value="ar.husary">القارئ: محمود خليل الحصري</option>
+        <option value="ar.minshawi">القارئ: محمد صديق المنشاوي</option>
+      </select>
+    </div>
+
+    <div id="quranBasmala" class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div id="quranAyahs" class="quran-ayahs">جاري تحميل السورة...</div>
+
+    <div class="quran-audio-wrap">
+      <div class="ghazwa-label" style="font-size:.84rem">استماع للسورة (يتطلب اتصالاً بالإنترنت):</div>
+      <audio id="quranAudio" controls preload="none"></audio>
     </div>
   </div>
 </div>
@@ -358,7 +396,13 @@ function toggleModal(modalId, show) {
   var modal = document.getElementById(modalId);
   if (!modal) return;
   if (show) modal.classList.add("active");
-  else modal.classList.remove("active");
+  else {
+    modal.classList.remove("active");
+    if (modalId === "quranModal") {
+      var audioEl = document.getElementById("quranAudio");
+      if (audioEl) audioEl.pause();
+    }
+  }
 }
 
 function closeModalOnBackdrop(e, modalId) {
@@ -368,6 +412,7 @@ function closeModalOnBackdrop(e, modalId) {
 var benefitsBtn = document.getElementById("benefitsBtn");
 var ghazwatBtn = document.getElementById("ghazwatBtn");
 var quizBtn = document.getElementById("quizBtn");
+var quranBtn = document.getElementById("quranBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
@@ -385,6 +430,13 @@ if (quizBtn) {
   quizBtn.addEventListener("click", function () {
     startQuiz();
     toggleModal("quizModal", true);
+  });
+}
+
+if (quranBtn) {
+  quranBtn.addEventListener("click", function () {
+    toggleModal("quranModal", true);
+    loadSurah(document.getElementById("surahSelect").value);
   });
 }
 
@@ -574,11 +626,68 @@ function downloadCertificate() {
   link.click();
 }
 
+/* ركن القرآن الكريم */
+var surahCache = {};
+
+function loadSurah(surahNumber) {
+  var ayahsBox = document.getElementById("quranAyahs");
+  var basmalaBox = document.getElementById("quranBasmala");
+  if (!ayahsBox) return;
+
+  basmalaBox.style.display = (String(surahNumber) === "1") ? "none" : "block";
+  updateQuranAudio();
+
+  if (surahCache[surahNumber]) {
+    renderSurahAyahs(surahCache[surahNumber]);
+    return;
+  }
+
+  ayahsBox.textContent = "جاري تحميل السورة...";
+  fetch("https://api.alquran.cloud/v1/surah/" + encodeURIComponent(surahNumber) + "/quran-uthmani")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data && data.code === 200 && data.data && Array.isArray(data.data.ayahs)) {
+        surahCache[surahNumber] = data.data.ayahs;
+        renderSurahAyahs(data.data.ayahs);
+      } else {
+        ayahsBox.textContent = "تعذر تحميل الآيات حالياً، تأكد من الاتصال بالإنترنت.";
+      }
+    })
+    .catch(function () {
+      ayahsBox.textContent = "تعذر تحميل الآيات حالياً، تأكد من الاتصال بالإنترنت.";
+    });
+}
+
+function renderSurahAyahs(ayahs) {
+  var ayahsBox = document.getElementById("quranAyahs");
+  var html = "";
+  ayahs.forEach(function (a) {
+    html += "<span>" + a.text + "</span><span class=\"ayah-num\">" + a.numberInSurah + "</span> ";
+  });
+  ayahsBox.innerHTML = html;
+}
+
+function updateQuranAudio() {
+  var surahNum = parseInt(document.getElementById("surahSelect").value, 10) || 1;
+  var reciter = document.getElementById("reciterSelect").value || "ar.alafasy";
+  var audioEl = document.getElementById("quranAudio");
+  if (!audioEl) return;
+  var padded = String(surahNum).padStart(3, "0");
+  var baseMap = {
+    "ar.alafasy": "https://server8.mp3quran.net/afs/",
+    "ar.husary": "https://server13.mp3quran.net/husr/",
+    "ar.minshawi": "https://server10.mp3quran.net/minsh/"
+  };
+  var baseUrl = baseMap[reciter] || baseMap["ar.alafasy"];
+  audioEl.src = baseUrl + padded + ".mp3";
+}
+
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     toggleModal("benefitsModal", false);
     toggleModal("ghazwatModal", false);
     toggleModal("quizModal", false);
+    toggleModal("quranModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
