@@ -84,6 +84,17 @@ select option{background:#1a1510;color:#fff}
 /* أذكار الصلاة */
 .salah-text{font-family:'Amiri',Georgia,serif;font-size:1.22rem;line-height:1.85;color:#fff;margin-bottom:6px}
 .salah-note{font-size:.8rem;color:#d8cfa8;line-height:1.55}
+
+/* مواقيت الصلاة حسب الموقع الجغرافي */
+.prayer-next-box{background:rgba(247,213,116,.12);border:1px solid rgba(247,213,116,.4);border-radius:12px;padding:11px 12px;margin-bottom:12px;text-align:center}
+.prayer-next-title{font-size:.82rem;color:#e6e0d2}
+.prayer-next-name{font-size:1.15rem;font-weight:800;color:#f7d574;margin:2px 0}
+.prayer-next-timer{font-size:.86rem;color:#ffe699;font-weight:700}
+.prayer-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,213,116,.18)}
+.prayer-row.next-prayer{border-color:#f7d574;background:rgba(247,213,116,.16)}
+.prayer-name{font-weight:800;color:#f7d574;font-size:.94rem}
+.prayer-time{font-weight:800;color:#fff;font-size:.96rem;direction:ltr}
+.prayer-status{font-size:.82rem;color:#d8cfa8;margin-bottom:10px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -100,6 +111,7 @@ select option{background:#1a1510;color:#fff}
     <button id="quizBtn" type="button" class="benefits-btn">🏆 الاختبارات</button>
     <button id="quranBtn" type="button" class="benefits-btn">📖 القرآن</button>
     <button id="salahBtn" type="button" class="benefits-btn">🕌 أذكار الصلاة</button>
+    <button id="prayerTimesBtn" type="button" class="benefits-btn">🕰️ مواقيت الصلاة</button>
   </div>
   <div>
     <select id="sel" onchange="chg(this.value)">
@@ -317,37 +329,69 @@ select option{background:#1a1510;color:#fff}
         <p class="salah-text">«أستغفر الله» (3 مرات)، ثم: «اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام».</p>
         <p class="salah-note">يُقال فور السلام من الفريضة.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>التهليل بعد الفريضة</span><span class="ghazwa-year">مرة واحدة</span></h4>
         <p class="salah-text">«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد».</p>
         <p class="salah-note">من أذكار النبي ﷺ الثابتة عقب الصلاة.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>التسبيح والتحميد والتكبير</span><span class="ghazwa-year">33 لكل منها</span></h4>
         <p class="salah-text">«سبحان الله» (33) · «الحمد لله» (33) · «الله أكبر» (33)، وتُختم بـ: «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير».</p>
         <p class="salah-note">سبب لمغفرة الذنوب وإن كانت مثل زبد البحر.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>آية الكرسي</span><span class="ghazwa-year">دبر كل صلاة</span></h4>
         <p class="salah-text">«اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...» إلى آخر الآية.</p>
         <p class="salah-note">من قرأها دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>المعوذات</span><span class="ghazwa-year">مرة (3 في الفجر والمغرب)</span></h4>
         <p class="salah-text">قراءة سورة الإخلاص، والفلق، والناس دبر كل صلاة.</p>
         <p class="salah-note">حفظ واستعاذة بالله من كل سوء.</p>
       </div>
-
       <div class="dhikr-item">
         <h4><span>دعاء الإعانة على الذكر</span><span class="ghazwa-year">مرة واحدة</span></h4>
         <p class="salah-text">«اللهم أعني على ذكرك، وشكرك، وحُسن عبادتك».</p>
         <p class="salah-note">وصية النبي ﷺ لمعاذ بن جبل رضي الله عنه.</p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- نافذة مواقيت الصلاة حسب الموقع الجغرافي -->
+<div id="prayerTimesModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'prayerTimesModal')">
+  <div class="benefits-card" onclick="event.stopPropagation()">
+    <div class="benefits-header">
+      <h3>مواقيت الصلاة</h3>
+      <button type="button" class="close-btn" onclick="toggleModal('prayerTimesModal', false)">✕</button>
+    </div>
+
+    <div class="prayer-next-box">
+      <div class="prayer-next-title">الصلاة القادمة</div>
+      <div id="nextPrayerName" class="prayer-next-name">جاري التحديد...</div>
+      <div id="nextPrayerCountdown" class="prayer-next-timer">--:--</div>
+    </div>
+
+    <div id="prayerLocationStatus" class="prayer-status">يتم تحديد موقعك لحساب المواقيت بدقة...</div>
+
+    <div class="quran-controls">
+      <button type="button" class="primary-gold-btn" onclick="detectUserLocation()">📍 تحديث حسب موقعي الحالي (GPS)</button>
+      <select id="cityPresetSelect" class="quran-select" onchange="loadPresetCity(this.value)">
+        <option value="">أو اختر مدينة/محافظة يدوياً...</option>
+        <option value="27.1801,31.1837|أسيوط">أسيوط</option>
+        <option value="27.1570,31.3560|أبنوب">أبنوب</option>
+        <option value="30.0444,31.2357|القاهرة">القاهرة</option>
+        <option value="31.2001,29.9187|الإسكندرية">الإسكندرية</option>
+        <option value="30.0131,31.2089|الجيزة">الجيزة</option>
+        <option value="26.5591,31.6957|سوهاج">سوهاج</option>
+        <option value="25.6872,32.6396|الأقصر">الأقصر</option>
+        <option value="24.0889,32.8998|أسوان">أسوان</option>
+        <option value="31.0409,31.3785|المنصورة">المنصورة</option>
+        <option value="30.7865,31.0004|طنطا">طنطا</option>
+      </select>
+    </div>
+
+    <div id="prayerTimesList" class="dhikr-list"></div>
   </div>
 </div>
 
@@ -462,6 +506,7 @@ var ghazwatBtn = document.getElementById("ghazwatBtn");
 var quizBtn = document.getElementById("quizBtn");
 var quranBtn = document.getElementById("quranBtn");
 var salahBtn = document.getElementById("salahBtn");
+var prayerTimesBtn = document.getElementById("prayerTimesBtn");
 
 if (benefitsBtn) {
   benefitsBtn.addEventListener("click", function () {
@@ -493,6 +538,13 @@ if (quranBtn) {
 if (salahBtn) {
   salahBtn.addEventListener("click", function () {
     toggleModal("salahModal", true);
+  });
+}
+
+if (prayerTimesBtn) {
+  prayerTimesBtn.addEventListener("click", function () {
+    toggleModal("prayerTimesModal", true);
+    initPrayerTimesIfNeeded();
   });
 }
 
@@ -771,6 +823,169 @@ function updateQuranAudio() {
   audioEl.src = baseUrl + padded + ".mp3";
 }
 
+/* مواقيت الصلاة حسب الموقع الجغرافي */
+var PRAYER_STORAGE_KEY = "mh_tasbeeh_prayer_times_v1";
+var currentTimings = null;
+var prayerCountdownTimer = null;
+
+var PRAYER_NAMES = [
+  { key: "Fajr", label: "الفجر" },
+  { key: "Sunrise", label: "الشروق" },
+  { key: "Dhuhr", label: "الظهر" },
+  { key: "Asr", label: "العصر" },
+  { key: "Maghrib", label: "المغرب" },
+  { key: "Isha", label: "العشاء" }
+];
+
+function cleanTimeStr(raw) {
+  if (!raw) return "--:--";
+  var m = String(raw).match(/(\d{1,2}:\d{2})/);
+  return m ? m[1] : String(raw);
+}
+
+function format12hArabic(hm) {
+  var parts = hm.split(":");
+  if (parts.length < 2) return hm;
+  var h = parseInt(parts[0], 10);
+  var min = parts[1];
+  var period = h >= 12 ? "م" : "ص";
+  var h12 = h % 12;
+  if (h12 === 0) h12 = 12;
+  return h12 + ":" + min + " " + period;
+}
+
+function initPrayerTimesIfNeeded() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
+    if (saved && saved.timings) {
+      currentTimings = saved.timings;
+      document.getElementById("prayerLocationStatus").textContent = "الموقع: " + (saved.locationLabel || "موقعي") + " (" + (saved.dateReadable || "") + ")";
+      renderPrayerTimes(saved.timings);
+      startPrayerCountdown();
+      return;
+    }
+  } catch (e) {}
+  detectUserLocation();
+}
+
+function detectUserLocation() {
+  var statusEl = document.getElementById("prayerLocationStatus");
+  if (!navigator.geolocation) {
+    statusEl.textContent = "المتصفح لا يدعم تحديد الموقع تلقائياً، اختر مدينتك من القائمة.";
+    return;
+  }
+  statusEl.textContent = "جاري طلب إذن الموقع وحساب المواقيت...";
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      fetchPrayerByCoords(lat, lng, "موقعي الحالي (GPS)");
+    },
+    function () {
+      statusEl.textContent = "لم يتم السماح بالوصول للموقع أو تعذر تحديده. يمكنك اختيار مدينتك من القائمة بالأسفل.";
+    },
+    { enableHighAccuracy: false, timeout: 10000 }
+  );
+}
+
+function loadPresetCity(val) {
+  if (!val) return;
+  var parts = val.split("|");
+  var coords = parts[0].split(",");
+  var label = parts[1] || "المدينة";
+  fetchPrayerByCoords(parseFloat(coords[0]), parseFloat(coords[1]), label);
+}
+
+function fetchPrayerByCoords(lat, lng, label) {
+  var statusEl = document.getElementById("prayerLocationStatus");
+  statusEl.textContent = "جاري جلب مواقيت الصلاة لـ " + label + "...";
+  var url = "https://api.aladhan.com/v1/timings?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lng) + "&method=5";
+  fetch(url)
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data && data.code === 200 && data.data && data.data.timings) {
+        currentTimings = data.data.timings;
+        var dateReadable = (data.data.date && data.data.date.readable) ? data.data.date.readable : "";
+        try {
+          localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify({
+            timings: currentTimings,
+            locationLabel: label,
+            dateReadable: dateReadable
+          }));
+        } catch (e) {}
+        statusEl.textContent = "الموقع: " + label + (dateReadable ? " · " + dateReadable : "");
+        renderPrayerTimes(currentTimings);
+        startPrayerCountdown();
+      } else {
+        statusEl.textContent = "تعذر جلب المواقيت حالياً، تأكد من الاتصال بالإنترنت.";
+      }
+    })
+    .catch(function () {
+      statusEl.textContent = "تعذر جلب المواقيت حالياً، تأكد من الاتصال بالإنترنت.";
+    });
+}
+
+function getNextPrayerInfo(timings) {
+  var now = new Date();
+  var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+  for (var i = 0; i < PRAYER_NAMES.length; i++) {
+    var p = PRAYER_NAMES[i];
+    var hm = cleanTimeStr(timings[p.key]);
+    var parts = hm.split(":");
+    if (parts.length < 2) continue;
+    var sec = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
+    if (sec > nowSec) {
+      return { key: p.key, label: p.label, timeStr: format12hArabic(hm), diffSec: sec - nowSec };
+    }
+  }
+
+  var fajrHm = cleanTimeStr(timings.Fajr);
+  var fParts = fajrHm.split(":");
+  var fajrSec = (parseInt(fParts[0] || "5", 10) + 24) * 3600 + parseInt(fParts[1] || "0", 10) * 60;
+  return { key: "Fajr", label: "الفجر", timeStr: format12hArabic(fajrHm), diffSec: fajrSec - nowSec };
+}
+
+function renderPrayerTimes(timings) {
+  var listEl = document.getElementById("prayerTimesList");
+  if (!listEl) return;
+  var nextInfo = getNextPrayerInfo(timings);
+  var html = "";
+  PRAYER_NAMES.forEach(function (p) {
+    var hm = cleanTimeStr(timings[p.key]);
+    var isNext = (nextInfo && nextInfo.key === p.key);
+    html += "<div class=\"prayer-row" + (isNext ? " next-prayer" : "") + "\">" +
+      "<span class=\"prayer-name\">" + p.label + "</span>" +
+      "<span class=\"prayer-time\">" + format12hArabic(hm) + "</span>" +
+      "</div>";
+  });
+  listEl.innerHTML = html;
+  updatePrayerCountdownUI();
+}
+
+function updatePrayerCountdownUI() {
+  if (!currentTimings) return;
+  var info = getNextPrayerInfo(currentTimings);
+  var nameEl = document.getElementById("nextPrayerName");
+  var timerEl = document.getElementById("nextPrayerCountdown");
+  if (!nameEl || !timerEl) return;
+  nameEl.textContent = info.label + " (" + info.timeStr + ")";
+  var rem = Math.max(0, info.diffSec);
+  var hrs = Math.floor(rem / 3600);
+  var mins = Math.floor((rem % 3600) / 60);
+  var secs = rem % 60;
+  timerEl.textContent = "المتبقي: " +
+    String(hrs).padStart(2, "0") + ":" +
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+function startPrayerCountdown() {
+  clearInterval(prayerCountdownTimer);
+  updatePrayerCountdownUI();
+  prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
+}
+
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     toggleModal("benefitsModal", false);
@@ -778,6 +993,7 @@ document.addEventListener("keydown", function (e) {
     toggleModal("quizModal", false);
     toggleModal("quranModal", false);
     toggleModal("salahModal", false);
+    toggleModal("prayerTimesModal", false);
   }
   if (e.code === "Space" || e.keyCode === 32) {
     var t = document.activeElement ? document.activeElement.tagName : "";
