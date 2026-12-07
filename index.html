@@ -85,9 +85,12 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
 .benefits-card{background:#18140f;color:#fff;width:100%;max-width:455px;max-height:86vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(247,213,116,.45);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.75);text-align:right;transition:background .25s ease,color .25s ease}
 .benefits-card.paper-sheet{background:#f7efe0;color:#231b11;border-color:rgba(139,94,10,.55)}
 .benefits-card.paper-sheet .benefits-header{border-bottom-color:rgba(139,94,10,.25)}
-.benefits-card.paper-sheet .benefits-header h3,.benefits-card.paper-sheet .ghazwa-label,.benefits-card.paper-sheet .quran-basmala{color:#7c5308}
+.benefits-card.paper-sheet .benefits-header h3,.benefits-card.paper-sheet .ghazwa-label,.benefits-card.paper-sheet .quran-basmala,.benefits-card.paper-sheet .virtue-dhikr{color:#0f6b6e}
 .benefits-card.paper-sheet .close-btn{background:rgba(35,27,17,.1);color:#231b11}
 .benefits-card.paper-sheet .benefits-intro{background:rgba(139,94,10,.1);color:#2b2115;border-right-color:#8b5e0a}
+.benefits-card.paper-sheet .virtue-card{background:#fffdf8;border-color:rgba(15,107,110,.24)}
+.benefits-card.paper-sheet .virtue-benefit{color:#3b3022}
+.benefits-card.paper-sheet .virtue-prophet,.benefits-card.paper-sheet .virtue-hadith{color:#261e14}
 .benefits-card.paper-sheet .quran-select{background:#fffaf0;color:#231b11;border-color:rgba(139,94,10,.45)}
 .benefits-card.paper-sheet .quran-page-surface{background:#fcf7ec;border-color:rgba(139,94,10,.35);color:#1f180e}
 .benefits-card.paper-sheet .ayah-chip{background:rgba(255,252,244,.85);border-color:rgba(139,94,10,.22);color:#1f180e}
@@ -99,6 +102,14 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
 .close-btn{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
 .benefits-intro{background:rgba(247,213,116,.1);border-right:3px solid #f7d574;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.65;margin-bottom:14px;color:#faf6eb}
 .dhikr-list{display:flex;flex-direction:column;gap:10px}
+
+/* بطاقات فضل الذكر على نمط الصورة المرجعية */
+.virtue-card{background:rgba(255,255,255,.04);padding:14px 12px;border-radius:14px;border:1px solid rgba(247,213,116,.24);text-align:center}
+.virtue-dhikr{font-family:'Amiri',Georgia,serif;font-size:1.75rem;font-weight:700;color:#5eead4;line-height:1.5;margin-bottom:4px}
+.virtue-benefit{font-family:'Amiri',Georgia,serif;font-size:1.06rem;color:#ffe699;line-height:1.65;margin-bottom:6px}
+.virtue-prophet{font-family:'Amiri',Georgia,serif;font-size:1.05rem;font-weight:700;color:#f7d574;margin-bottom:4px}
+.virtue-hadith{font-family:'Amiri',Georgia,serif;font-size:1.12rem;line-height:1.8;color:#faf6eb}
+
 .dhikr-item{background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(247,213,116,.18)}
 .dhikr-item h4{margin:0 0 6px;color:#f7d574;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ghazwa-year{font-size:.76rem;background:rgba(247,213,116,.16);color:#ffe699;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
@@ -290,33 +301,53 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
     </p>
 
     <div class="dhikr-list">
-      <div class="dhikr-item">
-        <h4>سبحان الله</h4>
-        <p>تنزيه لله عن كل نقص؛ تريح القلب وقت الضيق، وتغرس لك نخلة في الجنة، وتجدد صلتك بالله في وسط الزحام.</p>
+      <div class="virtue-card">
+        <div class="virtue-dhikr">سبحان الله وبحمده</div>
+        <div class="virtue-benefit">غُفرت ذنوبك وإن كانت مثل زبد البحر</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«من قال سبحان الله وبحمده في يوم مئة مرة حطّت خطاياه وإن كانت مثل زبد البحر»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>الحمد لله</h4>
-        <p>شكر ورضا بنعم الله؛ تملأ الميزان، وتزيد البركة في الرزق، وتبدّل شعور الضيق بالامتنان.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">سبحان الله العظيم وبحمده</div>
+        <div class="virtue-benefit">غُرس لك بها نخلة في الجنة</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«من قال: سبحان الله العظيم وبحمده، غُرست له نخلة في الجنة»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>الله أكبر</h4>
-        <p>تعظيم لله فوق كل هم أو خوف؛ تصغّر في عينك أي مشكلة وتمنحك الطمأنينة والقوة.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">الحمد لله</div>
+        <div class="virtue-benefit">تملأ الميزان وتجدد الشكر والرضا</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«الطُّهُورُ شَطْرُ الإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>أستغفر الله العظيم</h4>
-        <p>طلب للمغفرة وتطهير للقلب؛ تفتح أبواب الفرج والرزق وتشرح الصدر.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">أستغفر الله العظيم</div>
+        <div class="virtue-benefit">مغفرة للذنوب وتفريج للهموم وفتح للأبواب</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«من لزم الاستغفار جعل الله له من كل هم فرجاً، ومن كل ضيق مخرجاً، ورزقه من حيث لا يحتسب»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>لا إله إلا الله وحده لا شريك له</h4>
-        <p>أعظم الذكر وأصل التوحيد؛ تجدد الإيمان في القلب وتمنحك اليقين والسكينة.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">لا إله إلا الله وحده لا شريك له</div>
+        <div class="virtue-benefit">حرز وأمان وعتق ومغفرة في اليوم</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«من قال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، في يوم مئة مرة كانت له عدل عشر رقاب»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>لا حول ولا قوة إلا بالله</h4>
-        <p>تفويض الأمر لله واستعانة به؛ كنز من كنوز الجنة وتعينك على تحمل المشاق.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">لا حول ولا قوة إلا بالله</div>
+        <div class="virtue-benefit">كنز من كنوز الجنة وعون على الأمور</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«يا عبد الله بن قيس، ألا أدلك على كنز من كنوز الجنة؟ لا حول ولا قوة إلا بالله»</div>
       </div>
-      <div class="dhikr-item">
-        <h4>اللهم صلِّ وسلم على نبينا محمد</h4>
-        <p>سبب لصلاة الله عليك ورحمته، وتفريج للهموم، وزيادة في القرب والمحبة للنبي ﷺ.</p>
+
+      <div class="virtue-card">
+        <div class="virtue-dhikr">اللهم صلِّ وسلم على نبينا محمد</div>
+        <div class="virtue-benefit">صلاة من الله عليك عشراً ورفعة للدرجات</div>
+        <div class="virtue-prophet">قال ﷺ:</div>
+        <div class="virtue-hadith">«من صلى عليّ صلاة واحدة صلى الله عليه بها عشراً»</div>
       </div>
     </div>
   </div>
