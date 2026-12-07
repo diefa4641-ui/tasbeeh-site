@@ -1,4 +1,4 @@
-const CACHE_NAME ="tasbeeh-pwa-v20"
+const CACHE_NAME ="tasbeeh-pwa-v21"
 const ASSETS = [
   "./",
   "./index.html",
