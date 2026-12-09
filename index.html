@@ -79,6 +79,19 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
 .credit{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.85rem;font-weight:700;color:#f7d574;text-shadow:0 3px 16px rgba(0,0,0,1)}
 .dua{font-family:'Amiri',Georgia,serif;font-size:1.12rem;color:#fff;margin-top:6px;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,1)}
 
+/* بطاقة الأذكار المنبثقة العائمة */
+.floating-dhikr-toast{position:fixed;bottom:16px;left:50%;transform:translate(-50%,24px);z-index:8500;width:calc(100% - 28px);max-width:420px;background:rgba(20,15,10,.94);color:#fff;border:1px solid rgba(247,213,116,.65);border-radius:16px;padding:11px 14px;box-shadow:0 12px 28px rgba(0,0,0,.72);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:right;direction:rtl}
+.floating-dhikr-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body.paper-mode .floating-dhikr-toast{background:rgba(255,250,238,.96);color:#231b11;border-color:rgba(139,94,10,.6)}
+body.paper-mode .floating-dhikr-toast .fd-text{color:#1b140b}
+body.paper-mode .floating-dhikr-toast .fd-sub{color:#6e4906}
+.fd-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.fd-sub{font-size:.73rem;font-weight:800;color:#f7d574}
+.fd-actions{display:flex;align-items:center;gap:6px}
+.fd-btn{background:rgba(247,213,116,.16);border:1px solid rgba(247,213,116,.42);color:#ffe699;border-radius:8px;padding:2px 8px;font-family:'Cairo',Tahoma,sans-serif;font-size:.7rem;font-weight:700;cursor:pointer}
+body.paper-mode .fd-btn{background:rgba(139,94,10,.12);color:#5c3c03}
+.fd-text{font-family:'Amiri',Georgia,serif;font-size:1.25rem;line-height:1.65;color:#fff;cursor:pointer}
+
 /* النوافذ المنبثقة */
 .benefits-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;justify-content:center;align-items:center;padding:16px;direction:rtl}
 .benefits-modal.active{display:flex}
@@ -103,7 +116,7 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
 .benefits-intro{background:rgba(247,213,116,.1);border-right:3px solid #f7d574;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.65;margin-bottom:14px;color:#faf6eb}
 .dhikr-list{display:flex;flex-direction:column;gap:10px}
 
-/* بطاقات فضل الذكر على نمط الصورة المرجعية */
+/* بطاقات فضل الذكر */
 .virtue-card{background:rgba(255,255,255,.04);padding:14px 12px;border-radius:14px;border:1px solid rgba(247,213,116,.24);text-align:center}
 .virtue-dhikr{font-family:'Amiri',Georgia,serif;font-size:1.75rem;font-weight:700;color:#5eead4;line-height:1.5;margin-bottom:4px}
 .virtue-benefit{font-family:'Amiri',Georgia,serif;font-size:1.06rem;color:#ffe699;line-height:1.65;margin-bottom:6px}
@@ -275,7 +288,7 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
     <button class="mini" type="button" onclick="rst()">تصفير الذكر</button>
     <button id="vb" class="mini on" type="button" onclick="tv()">الاهتزاز: مفعل</button>
     <button id="focusBtn" class="mini" type="button" onclick="toggleFocusWakeLock()">🕯️ إبقاء الشاشة: مغلق</button>
-    <button type="button" class="mini" onclick="shareTasbeehSite()">🔗 نسخ رابط السبحة</button>
+    <button id="popupDhikrBtn" class="mini on" type="button" onclick="toggleFloatingDhikr()">💬 أذكار منبثقة: مفعل</button>
   </div>
   <div class="stats">
     <div><div class="st-l">إجمالي اليوم</div><div id="td" class="st-v">0</div></div>
@@ -286,6 +299,18 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
   <div class="credit">تصميم وتطوير : أحمد ضيف</div>
   <p class="dua">اللهم بارك لأحمد ضيف في عمره وعمله، واغفر له ولوالديه، واجعل هذا العمل خالصاً لوجهك الكريم وفي ميزان حسناته يا رب العالمين.</p>
 </footer>
+
+<!-- بطاقة الأذكار المنبثقة -->
+<div id="floatingDhikrToast" class="floating-dhikr-toast" role="status" aria-live="polite">
+  <div class="fd-top">
+    <span class="fd-sub">💬 ذكر منبثق · اضغط للذكر</span>
+    <div class="fd-actions">
+      <button type="button" class="fd-btn" onclick="event.stopPropagation(); showNextFloatingDhikr()">التالي</button>
+      <button type="button" class="fd-btn" onclick="event.stopPropagation(); hideFloatingDhikrToast()">إخفاء</button>
+    </div>
+  </div>
+  <div id="floatingDhikrText" class="fd-text" onclick="add()">سبحان الله وبحمده</div>
+</div>
 
 <!-- نافذة فوائد الذكر -->
 <div id="benefitsModal" class="benefits-modal" onclick="closeModalOnBackdrop(event, 'benefitsModal')">
@@ -583,12 +608,12 @@ body.paper-mode .tasbeeh-open-btn{background:rgba(255,250,238,.82);color:#6e4906
         <span class="ghazwa-label" style="font-size:.86rem">تنبيه وصوت الأذان عند دخول الوقت:</span>
         <button id="adhanToggleBtn" type="button" class="wall-mini-btn apply" onclick="toggleAdhanEnabled()">الأذان: مفعل</button>
       </div>
-      <div id="adhanAlertStatus" class="salah-note" style="margin-bottom:8px">يمكنك اختيار صوت مخصص لكل صلاة وتجربته من القائمة بالأسفل.</div>
+      <div id="adhanAlertStatus" class="salah-note" style="margin-bottom:8px">اختر صوت الأذان لكل صلاة أو اضغط «تجربة» لسماعه فوراً.</div>
       <div class="adhan-btn-group">
-        <button type="button" class="wall-mini-btn apply" onclick="playAdhanForPrayer('Dhuhr')">🔊 تجربة صوت الظهر</button>
+        <button type="button" class="wall-mini-btn apply" onclick="playAdhanForPrayer('Dhuhr')">🔊 تجربة صوت الأذان</button>
         <button type="button" class="wall-mini-btn" onclick="stopAdhanAudio()">⏹ إيقاف الأذان</button>
       </div>
-      <audio id="adhanAudio" preload="none"></audio>
+      <audio id="adhanAudio" controls preload="none" style="width:100%;margin-top:8px;height:34px"></audio>
     </div>
 
     <div id="prayerLocationStatus" class="prayer-status">يتم تحديد موقعك لحساب المواقيت بدقة...</div>
@@ -696,12 +721,26 @@ var lastActiveDayStr = "";
 var goalNotifiedDayStr = "";
 var wakeLockSentinel = null;
 var focusWakeOn = false;
+var floatingDhikrEnabled = true;
+var floatingDhikrIdx = 0;
+var floatingDhikrCycleTimer = null;
+var floatingDhikrHideTimer = null;
 
-/* أصوات الأذان لكل صلاة */
+var FLOATING_ADHKAR = [
+  "سبحان الله وبحمده · سبحان الله العظيم",
+  "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه",
+  "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+  "اللهم صلِّ وسلم وبارك على نبينا محمد ﷺ",
+  "لا حول ولا قوة إلا بالله العلي العظيم",
+  "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم",
+  "ربِّ اغفر لي وتب عليّ إنك أنت التواب الرحيم"
+];
+
+/* روابط صوت أذان فعلية من MP3Quran */
 var ADHAN_VOICES = [
-  { id: "makkah", name: "أذان الحرم المكي", url: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3" },
-  { id: "madinah", name: "أذان المسجد النبوي", url: "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3" },
-  { id: "egypt", name: "أذان هادئ (تلاوة وخشوع)", url: "https://cdn.islamic.network/quran/audio/128/ar.minshawi/1.mp3" },
+  { id: "makkah", name: "أذان مكة المكرمة (ماجد الحمدان)", url: "https://server11.mp3quran.net/athan/athan_makkah.mp3" },
+  { id: "madinah", name: "أذان المدينة المنورة", url: "https://server11.mp3quran.net/athan/athan_madinah.mp3" },
+  { id: "egypt", name: "أذان مصري خاشع", url: "https://server11.mp3quran.net/athan/athan_egypt.mp3" },
   { id: "silent", name: "صامت لهذه الصلاة", url: "" }
 ];
 
@@ -749,6 +788,7 @@ try {
     if ("streakDays" in o) streakDays = Math.max(0, +o.streakDays || 0);
     if (o.lastActiveDayStr) lastActiveDayStr = String(o.lastActiveDayStr);
     if (o.goalNotifiedDayStr) goalNotifiedDayStr = String(o.goalNotifiedDayStr);
+    if ("floatingDhikrEnabled" in o) floatingDhikrEnabled = !!o.floatingDhikrEnabled;
     if (o.prayerAdhanVoices) {
       for (var pk in o.prayerAdhanVoices) {
         if (pk in prayerAdhanVoices) prayerAdhanVoices[pk] = String(o.prayerAdhanVoices[pk]);
@@ -757,7 +797,6 @@ try {
   }
 } catch (e) {}
 
-/* إعادة ضبط عداد اليوم إذا تغير اليوم التقويمي */
 (function checkCalendarDayRollover() {
   var todayKey = getLocalDayKey();
   if (lastActiveDayStr && lastActiveDayStr !== todayKey) {
@@ -782,6 +821,7 @@ function sv() {
       streakDays: streakDays,
       lastActiveDayStr: lastActiveDayStr,
       goalNotifiedDayStr: goalNotifiedDayStr,
+      floatingDhikrEnabled: floatingDhikrEnabled,
       prayerAdhanVoices: prayerAdhanVoices
     }));
   } catch (e) {}
@@ -815,6 +855,56 @@ function showBannerMessage(msgText, durationMs) {
   }, durationMs || 4500);
 }
 
+/* الأذكار المنبثقة */
+function updateFloatingDhikrButtonUI() {
+  var btn = document.getElementById("popupDhikrBtn");
+  if (!btn) return;
+  btn.textContent = floatingDhikrEnabled ? "💬 أذكار منبثقة: مفعل" : "💬 أذكار منبثقة: مغلق";
+  btn.className = "mini" + (floatingDhikrEnabled ? " on" : "");
+}
+
+function hideFloatingDhikrToast() {
+  var toast = document.getElementById("floatingDhikrToast");
+  if (toast) toast.classList.remove("show");
+  clearTimeout(floatingDhikrHideTimer);
+}
+
+function showNextFloatingDhikr() {
+  if (!floatingDhikrEnabled) return;
+  var toast = document.getElementById("floatingDhikrToast");
+  var txtEl = document.getElementById("floatingDhikrText");
+  if (!toast || !txtEl) return;
+  txtEl.textContent = FLOATING_ADHKAR[floatingDhikrIdx % FLOATING_ADHKAR.length];
+  floatingDhikrIdx = (floatingDhikrIdx + 1) % FLOATING_ADHKAR.length;
+  toast.classList.add("show");
+  clearTimeout(floatingDhikrHideTimer);
+  floatingDhikrHideTimer = setTimeout(function () {
+    toast.classList.remove("show");
+  }, 7500);
+}
+
+function startFloatingDhikrLoop() {
+  clearInterval(floatingDhikrCycleTimer);
+  if (!floatingDhikrEnabled) {
+    hideFloatingDhikrToast();
+    return;
+  }
+  showNextFloatingDhikr();
+  floatingDhikrCycleTimer = setInterval(showNextFloatingDhikr, 20000);
+}
+
+function toggleFloatingDhikr() {
+  floatingDhikrEnabled = !floatingDhikrEnabled;
+  updateFloatingDhikrButtonUI();
+  sv();
+  if (floatingDhikrEnabled) {
+    startFloatingDhikrLoop();
+  } else {
+    hideFloatingDhikrToast();
+    clearInterval(floatingDhikrCycleTimer);
+  }
+}
+
 function updateTasbeehPanelUI() {
   var panel = document.getElementById("tasbeehPanel");
   var btn = document.getElementById("openTasbeehBtn");
@@ -833,7 +923,6 @@ function toggleTasbeehPanel() {
   sv();
 }
 
-/* إبقاء الشاشة مضاءة ووضع التركيز */
 function updateFocusWakeUI() {
   var btn = document.getElementById("focusBtn");
   if (focusWakeOn) {
@@ -878,7 +967,6 @@ function toggleFocusWakeLock() {
   }
 }
 
-/* مشاركة رابط المسبحة */
 function shareTasbeehSite() {
   var shareUrl = window.location.href || "https://diefa4641-ui.github.io/tasbeeh-site/";
   var shareText = "المسبحة الإلكترونية — أذكار وتسبيح والقرآن ومواقيت الصلاة: " + shareUrl;
@@ -901,7 +989,6 @@ function shareTasbeehSite() {
   }
 }
 
-/* التاريخ الهجري والميلادي */
 function formatHijriAndGregorianDate() {
   var now = new Date();
   var gregorianStr = "";
@@ -1005,6 +1092,7 @@ function up() {
   updateGoalUI();
   applyThemeMode();
   updateFocusWakeUI();
+  updateFloatingDhikrButtonUI();
   sv();
 }
 
@@ -1757,14 +1845,16 @@ function playAdhanForPrayer(prayerKey) {
   }
 
   audioEl.src = vObj.url;
-  audioEl.currentTime = 0;
+  audioEl.load();
   var p = audioEl.play();
   if (p && typeof p.then === "function") {
     p.then(function () {
       if (stEl) stEl.textContent = "جاري تشغيل صوت أذان " + pLabel + " (" + vObj.name + ").";
     }).catch(function () {
-      if (stEl) stEl.textContent = "تعذر التشغيل التلقائي؛ اضغط زر التجربة أو تأكد من الاتصال بالإنترنت.";
+      if (stEl) stEl.textContent = "اضغط زر التشغيل في مشغل الصوت بالأسفل أو تحقق من الإنترنت.";
     });
+  } else if (stEl) {
+    stEl.textContent = "جاري تحميل صوت أذان " + pLabel + "...";
   }
 }
 
@@ -1988,7 +2078,6 @@ function startPrayerCountdown() {
   prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
 }
 
-/* مراقبة المواقيت والأذان والشاشة عند العودة للتبويب */
 (function initBackgroundPrayerWatcher() {
   try {
     var saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "null");
@@ -2002,6 +2091,7 @@ function startPrayerCountdown() {
     updateDualDateUI();
     if (!document.hidden) {
       if (focusWakeOn) requestWakeLockIfPossible();
+      if (floatingDhikrEnabled) startFloatingDhikrLoop();
       if (currentTimings) {
         renderPrayerTimes(currentTimings);
         updatePrayerCountdownUI();
@@ -2269,6 +2359,7 @@ if ("serviceWorker" in navigator) {
 }
 
 up();
+startFloatingDhikrLoop();
 </script>
 </body>
 </html>
